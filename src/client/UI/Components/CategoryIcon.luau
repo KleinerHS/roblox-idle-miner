@@ -91,6 +91,26 @@ local builders: { [string]: (Model) -> () } = {
 		end
 		part(m, Vector3.new(2.3, 0.2, 1.9), CFrame.new(0, -0.9, 0), STEEL_DARK, Enum.Material.Metal)
 	end,
+	-- Lagerwert im HUD (D-110): blaues Hochregal wie im Lager, Kisten darin, Goldmünze davor
+	StorageValue = function(m)
+		local RACK = Color3.fromRGB(40, 90, 200)
+		for _, x in { -1.2, 1.2 } do
+			part(m, Vector3.new(0.16, 2.6, 0.16), CFrame.new(x, 0, -0.5), RACK, Enum.Material.Metal)
+			part(m, Vector3.new(0.16, 2.6, 0.16), CFrame.new(x, 0, 0.5), RACK, Enum.Material.Metal)
+		end
+		for _, y in { -1.15, 0.05 } do
+			part(m, Vector3.new(2.56, 0.14, 1.16), CFrame.new(0, y, 0), ORANGE, Enum.Material.Metal)
+		end
+		for i, x in { -0.6, 0.55 } do
+			part(m, Vector3.new(0.95, 0.85, 0.9), CFrame.new(x, -0.65, 0), WOOD, Enum.Material.WoodPlanks)
+			if i == 1 then
+				part(m, Vector3.new(0.95, 0.85, 0.9), CFrame.new(x + 0.1, 0.55, 0), WOOD, Enum.Material.WoodPlanks)
+			end
+		end
+		local coin = part(m, Vector3.new(0.22, 1.3, 1.3), CFrame.new(0.85, -0.55, -0.85) * CFrame.Angles(0, math.rad(90), 0), GOLD, Enum.Material.Metal, Enum.PartType.Cylinder)
+		coin.Name = "Coin"
+		part(m, Vector3.new(0.1, 0.55, 0.12), CFrame.new(0.85, -0.55, -0.98), Color3.fromRGB(200, 150, 40), Enum.Material.Metal)
+	end,
 	Elevator = function(m)
 		for _, x in { -0.8, 0.8 } do
 			for _, z in { -0.8, 0.8 } do

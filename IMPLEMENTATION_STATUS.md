@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.68.2 (2026-11-28) – Lagerwert im HUD (D-110)
+
+| System | Dateien | Status |
+|---|---|---|
+| HUD oben rechts: unter Geld und Rucksack-Wert der Wert des Lagers (Erze und Barren × Verkaufswert × Prestige-Bonus), eigenes Symbol (blaues Hochregal mit Kisten und Goldmünze); nur sichtbar, wenn das Lager gebaut ist | `HudController.luau`, `CategoryIcon.luau` | TESTING_REQUIRED |
+
+Selbsttest (Play, Testprofil): Lager gebaut, 100 Kohle + 50 Kupfer → „$320“ (100 × 2 + 50 × 2,4); Rucksack 40 Kohle → „$80“; Anzeige ohne Lager ausgeblendet. Testmodus danach aus.
+
 ## Version 0.68.1 (2026-11-28) – Zwei weitere Drehteller im Autohaus (D-109)
 
 | System | Dateien | Status |

@@ -1,5 +1,14 @@
 # Decision Log
 
+## D-110 – Lagerwert im HUD
+
+**Source:** Felix, 2026-11-28 („oben rechts in der Ecke unter dem Geld noch hinschreiben, wie viel der Lagerwert in Geld momentan ist, such ein passendes Logo dafür raus“)
+**Decision:**
+- Dritte Zeile oben rechts unter Geld und Rucksack-Wert: Wert aller Materialien im Lager (Menge × Verkaufswert, Prestige-Geldbonus wie beim Verkauf, abgerundet).
+- Eigenes Symbol „StorageValue“: blaues Hochregal wie im Lager mit Kisten und einer Goldmünze (das alte Kisten-Symbol sah dem Rucksack zu ähnlich).
+- Nur sichtbar, wenn das Lager gebaut ist.
+**Affected systems:** HudController, CategoryIcon
+
 ## D-109 – Besondere Autos zusätzlich ausstellen
 
 **Source:** Felix, 2026-11-28 („stell noch ein paar besondere aus“; Werte der neuen Autos „jo“ = bleiben)
