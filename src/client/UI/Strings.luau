@@ -238,7 +238,7 @@ Strings.Laptop = table.freeze({
 	-- Lager-Kisten (D-037)
 	CratesTitle = "PALLET CRATES",
 	CratesLine = "%d used · %d owned · max %d",
-	CrateSizeLine = "Each crate holds %s of one material.",
+	CrateSizeLine = "Each crate adds %s space, shared by all materials.",
 	CratesMax = "All rack places are filled.",
 	BuyCrate = "BUY CRATE %s",
 

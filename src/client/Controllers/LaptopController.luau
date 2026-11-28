@@ -518,7 +518,7 @@ local function renderStorage(snapshot: Types.StateSnapshot)
 		bind(upgrade, "Maximum reached", nil)
 	else
 		local price = CrateLogic.price(crates + 1)
-		setText(`{base}/CapacityUpgrade/Subtitle`, string.format("%d / %d crates · each holds %s of one material", crates, cfg.MaxCrates, NumberFormat.withSeparators(cfg.CrateSize)))
+		setText(`{base}/CapacityUpgrade/Subtitle`, string.format("%d / %d crates · +%s space each, shared by all materials", crates, cfg.MaxCrates, NumberFormat.withSeparators(cfg.CrateSize)))
 		setText(`{base}/CapacityUpgrade/Current`, NumberFormat.withSeparators(crates * cfg.CrateSize))
 		setText(`{base}/CapacityUpgrade/Next`, NumberFormat.withSeparators((crates + 1) * cfg.CrateSize))
 		bind(upgrade, `Buy crate  ·  {NumberFormat.cash(price)}`, if built and snapshot.Cash >= price

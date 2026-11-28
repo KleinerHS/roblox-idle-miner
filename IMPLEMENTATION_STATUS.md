@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.68.6 (2026-11-28) – Gemeinsamer Lagerplatz, Kisten nur Optik (D-114)
+
+| System | Dateien | Status |
+|---|---|---|
+| Lagerplatz gemeinsam für alle Sorten (Kapazität = Kisten × 1.000); Kisten zeigen nur noch die Füllung (der Reihe nach, Farbe der größten Sorte je Kiste); gilt auch für die Ofen-Lager | `CrateLogic.luau`, `CrateRackBuilder.luau`, `HallTemplates.luau`, Texte in `LaptopController.luau`/`Strings.luau` | TESTING_REQUIRED |
+
+Selbsttest (Play, Testprofil): 2 Kisten, 900 Kohle + 300 Kupfer + 300 Zinn → Anzeige „1,500 / 2,000 · 2 of 2 crates in use“, Kiste 1 voll, Kiste 2 halb (vorher hätten drei Sorten drei Kisten gebraucht). CrateLogic-Prüfung: freier Platz 500 für jede Sorte, +500 passt, +501 nicht. Keine Skriptfehler. Testmodus danach aus.
+
 ## Version 0.68.5 (2026-11-28) – Lagerkisten ohne Beschriftung, Elevator gibt übrige Sorten ab (D-113)
 
 | System | Dateien | Status |

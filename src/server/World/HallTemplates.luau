@@ -331,13 +331,15 @@ function HallTemplates.setStorageDisplay(storageModel: Model, storage: { Crates:
 		if amount and amount:IsA("TextLabel") then
 			amount.Text = text
 		end
+		-- gemeinsamer Platz (D-114): gefüllte Kisten = Gesamtmenge / Kistengröße
 		local size = BalanceConfig.Storage.CrateSize
-		local usedCrates = 0
+		local totalItems = 0
 		for _, n in storage.Items do
 			if n > 0 then
-				usedCrates += math.ceil(n / size)
+				totalItems += n
 			end
 		end
+		local usedCrates = math.ceil(totalItems / size)
 		local cratesLabel = gui:FindFirstChild("Crates")
 		if cratesLabel and cratesLabel:IsA("TextLabel") then
 			cratesLabel.Text = `{usedCrates} of {storage.Crates} crates in use`

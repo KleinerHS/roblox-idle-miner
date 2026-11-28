@@ -1,5 +1,15 @@
 # Decision Log
 
+## D-114 – Gemeinsamer Lagerplatz, Kisten nur Optik
+
+**Source:** Felix, 2026-11-28 („der Platz im Lager soll einfach allgemein sein, die Kisten sind nur Optik für die Spieler, die Lagergröße ist für jedes Erz“)
+**Decision:**
+- Lagerkapazität = gekaufte Kisten × CrateSize (1.000), gemeinsam für alle Materialien. Früher belegte jede Sorte eigene Kisten (ceil(Menge / 1.000)); das entfällt.
+- Die Kisten im Regal füllen sich der Reihe nach mit der Gesamtmenge; jede Kiste zeigt die Farbe der Sorte, die am meisten darin liegt. „x of y crates in use“ = Gesamtmenge / 1.000 (aufgerundet).
+- Gleiche Regel für die Ofen-Lager (Erz-Eingang, Barren-Ausgang), weil sie dieselbe Kistenlogik nutzen.
+- Ersetzt die Kistenregel von Phase 13b-2 (eine Sorte je Kiste). Damit ist auch D-113 (Elevator gibt übrige Sorten ab) praktisch nur noch bei ganz vollem Lager relevant.
+**Affected systems:** CrateLogic, CrateRackBuilder, HallTemplates, StorageService/SmelterService/ConveyorService/LoadingService/TradeService (über CrateLogic), LaptopController
+
 ## D-113 – Lagerkisten ohne Beschriftung, Elevator gibt übrige Sorten ab
 
 **Source:** Felix, 2026-11-28 („ich will doch nicht, dass auf den Kisten steht, was drinnen ist, es soll nur der Inhalt unterschiedlich sein; außerdem sollen, auch wenn der Fahrstuhl voll mit anderen Sachen ist, trotzdem ins Lager abgeben“)

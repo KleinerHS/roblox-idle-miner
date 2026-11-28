@@ -129,19 +129,43 @@ function CrateRackBuilder.update(container: Instance, items: { [string]: number 
 		end
 	end
 	Materials.SortIds(ids)
+	-- Gemeinsamer Platz (D-114): die Sorten werden der Reihe nach in die Kisten gefüllt; eine Kiste
+	-- kann mehrere Sorten enthalten und zeigt die Farbe der größten Sorte darin.
 	local plan: { { name: string, color: Color3, fraction: number } } = {}
+	local current: { [string]: number } = {}
+	local filled = 0
+	local function flush()
+		if filled <= 0 then
+			return
+		end
+		local best, bestN = nil, -1
+		for id, n in current do
+			if n > bestN then
+				best, bestN = id, n
+			end
+		end
+		local mat = best and Materials.Get(best)
+		table.insert(plan, {
+			name = if mat then mat.DisplayName else (best or ""),
+			color = if mat then mat.Color else Color3.new(0.3, 0.3, 0.3),
+			fraction = filled / size,
+		})
+		table.clear(current)
+		filled = 0
+	end
 	for _, id in ids do
-		local mat = Materials.Get(id)
 		local n = items[id]
 		while n > 0 do
-			table.insert(plan, {
-				name = if mat then mat.DisplayName else id,
-				color = if mat then mat.Color else Color3.new(0.3, 0.3, 0.3),
-				fraction = math.min(n, size) / size,
-			})
-			n -= size
+			local take = math.min(n, size - filled)
+			current[id] = (current[id] or 0) + take
+			filled += take
+			n -= take
+			if filled >= size then
+				flush()
+			end
 		end
 	end
+	flush()
 	for _, slot in container:GetDescendants() do
 		if not slot:IsA("Model") then
 			continue
