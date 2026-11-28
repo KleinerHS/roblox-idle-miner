@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.68.7 (2026-11-28) – Lager-Terminal wieder da (D-115)
+
+| System | Dateien | Status |
+|---|---|---|
+| Lager-Terminal („Unload & take ore“) wieder in Felix' Hallen-Anordnung (Originalplatz vorne im Lager, frei von anderen Teilen) | Place: `HallLayout.Storage.Terminal` – **Place speichern!** Sicherung `assets/HallLayout.rbxm` (Rücktest 6.565 Objekte, 0 Abweichungen) | TESTING_REQUIRED |
+
+Selbsttest (Play, Testprofil): Rucksack 700 Kohle eingelagert (Anzeige 700 / 2,000), 100 wieder rausgeholt (600 / 2,000, Rucksack-Wert $200). Testmodus danach aus.
+
 ## Version 0.68.6 (2026-11-28) – Gemeinsamer Lagerplatz, Kisten nur Optik (D-114)
 
 | System | Dateien | Status |

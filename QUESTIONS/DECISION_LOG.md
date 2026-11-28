@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-115 – Lager-Terminal wieder da
+
+**Source:** Felix, 2026-11-28 („ja, stell das wieder hin, man soll Erz rausholen und einlagern können“)
+**Decision:** Das Lager-Terminal (Rucksack abladen / Material entnehmen) fehlte in Felix' Hallen-Anordnung. Es wurde aus der Code-Vorlage an seinem ursprünglichen Platz vorne im Lager wieder eingesetzt (steht auf dem Hallenboden, keine Überschneidung).
+**Affected systems:** HallLayout, StorageService (unverändert)
+
 ## D-114 – Gemeinsamer Lagerplatz, Kisten nur Optik
 
 **Source:** Felix, 2026-11-28 („der Platz im Lager soll einfach allgemein sein, die Kisten sind nur Optik für die Spieler, die Lagergröße ist für jedes Erz“)
