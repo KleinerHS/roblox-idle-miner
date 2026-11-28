@@ -289,8 +289,9 @@ function HallTemplates.buildStorage(plotCFrame: CFrame): Model
 	AmbientProps.waterCooler(rest, "WaterCooler", o * CFrame.new(hw - 2.2, 0, -15.5))
 	-- Arbeiter: Packplatz ↔ Regale, Pausenecke ↔ Terminal
 
-	-- Schwebende Info-Schrift vorne über dem Lager (Felix: keine Tafeln, freundliche Schrift)
-	FloatingText.create(model, "StorageDisplay", o * CFrame.new(RACK_SHIFT_X, 36, -hd + 30), 22, {
+	-- Schwebende Info-Schrift vorne über dem Lager (Felix: keine Tafeln, freundliche Schrift).
+	-- Auf halber Raumhöhe (Felix 2026-11-28, D-112: vorher 36, steckte in der Decke)
+	FloatingText.create(model, "StorageDisplay", o * CFrame.new(RACK_SHIFT_X, 17.5, -hd + 30), 22, {
 		{ Name = "Title", Text = "Storage", Size = 2.6, Color = Color3.fromRGB(255, 214, 120) },
 		{ Name = "Amount", Text = "0 / 0", Size = 3.4 },
 		{ Name = "Crates", Text = "", Size = 2 },

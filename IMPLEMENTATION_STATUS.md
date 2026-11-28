@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.68.4 (2026-11-28) – Lager-Schrift auf halber Raumhöhe (D-112)
+
+| System | Dateien | Status |
+|---|---|---|
+| Schwebende Lager-Anzeige („Storage · 0 / 0 · crates in use“) von 37,4 auf 17,5 Studs (halbe Raumhöhe, Decke ab ≈ 34) | Place: `HallLayout.Storage.StorageDisplay` – **Place speichern!** Sicherung `assets/HallLayout.rbxm` (Rücktest 6.557 Objekte, 0 Abweichungen); Rückfall-Vorlage `HallTemplates.luau` | TESTING_REQUIRED |
+
+Selbsttest (Play, Testprofil): Lager gebaut, Schrift gut lesbar vor den Regalen, nicht mehr in der Decke (Foto). Testmodus danach aus.
+
 ## Version 0.68.3 (2026-11-28) – Elevator-Upgrade ohne Level-Sperre (D-111)
 
 | System | Dateien | Status |

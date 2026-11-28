@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-112 – Lager-Schrift auf halber Raumhöhe
+
+**Source:** Felix, 2026-11-28 (Screenshot: „die Schrift vom Lager ist in der Decke, zieh das bitte ungefähr auf die Hälfte der Raumhöhe“)
+**Decision:** Die schwebende Lager-Anzeige sitzt auf 17,5 Studs über dem Hallenboden (Decke ab ≈ 34). Geändert in Felix' Hallen-Anordnung und in der Rückfall-Vorlage im Code.
+**Affected systems:** HallLayout, HallTemplates
+
 ## D-111 – Elevator-Upgrade ohne Level-Sperre
 
 **Source:** Felix, 2026-11-28 („das Elevator-Upgrade stößt zu schnell an seine Grenzen vom Level, man soll es einfach kaufen können ohne Level; das Problem soll gegen Ende nur das Geld sein, am Anfang soll man schnell hochkommen“)

@@ -4,6 +4,6 @@
 
 return {
 	Game = "Roblox Idle Miner",
-	Version = "0.68.3",
+	Version = "0.68.4",
 	Phase = "Phase 20k – Neue Autos",
 }
