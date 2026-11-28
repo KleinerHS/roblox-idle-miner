@@ -17,6 +17,7 @@ local MESSAGES: { [string]: string } = {
 	LEVEL_TOO_LOW = "Requires Mining Level {Level}.",
 	PREDECESSOR_REQUIRED = "Buy the previous tier first.",
 	OUT_OF_STOCK = "Sold out. New stock soon.",
+	SPAWN_BLOCKED = "Another vehicle is blocking the spot in front of the shop.",
 
 	-- Firma
 	NAME_INVALID = "Company name must be 3–24 characters.",
@@ -49,6 +50,7 @@ local MESSAGES: { [string]: string } = {
 	DRILL_PURCHASED = "{Name} purchased! Place it in a mine.",
 	VEHICLE_PURCHASED = "{Name} purchased! Get it at the glowing ring in your garage.",
 	TRUCK_PURCHASED = "{Name} purchased! It is waiting on the road in front of the truck shop.",
+	VEHICLE_SPAWNED = "{Name} is waiting in front of the shop. Your other vehicle was parked.",
 	GARAGE_REQUIRED = "Build the Garage first.",
 	BAYS_FULL = "Both garage bays are taken. Park one of your vehicles first.",
 	VEHICLE_FULL = "Your vehicle is full!",
@@ -155,6 +157,7 @@ Strings.Shop = table.freeze({
 	StockValue = "%d / %d (new in %s)",
 	DrillInventoryValue = "%d (placed %d)",
 	SoldOut = "SOLD OUT",
+	Spawn = "SPAWN",
 	Owned2 = "Owned",
 	Pickaxes = "PICKAXES",
 	Backpacks = "BACKPACKS",

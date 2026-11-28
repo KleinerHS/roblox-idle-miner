@@ -1,5 +1,14 @@
 # Decision Log
 
+## D-117 – SPAWN-Knopf für gekaufte Fahrzeuge
+
+**Source:** Felix, 2026-11-28 („nachdem man ein Auto gekauft hat, soll der Owned-Knopf ein Spawn-Knopf sein; wenn man es spawnt, wird das andere Auto, das ausgeparkt ist, eingeparkt“)
+**Decision:**
+- Im Autohaus und im LKW-Laden zeigt ein gekauftes Fahrzeug statt „OWNED“ den Knopf „SPAWN“.
+- SPAWN parkt alle anderen ausgeparkten Fahrzeuge des Spielers ein (Ladung bleibt gespeichert) und stellt das gewählte vor den Laden: Autos auf den Platz vor dem Autohaus (seitlich der Tür, Front vom Laden weg), LKW auf die Zufahrt vor dem LKW-Laden (wie nach dem Kauf).
+- Voraussetzungen wie beim Kauf: an der Kasse stehen, Garage gebaut. Steht ein fremdes Fahrzeug auf dem Spawnplatz → Hinweis „Another vehicle is blocking the spot…“, nichts passiert. Eigene Fahrzeuge auf dem Platz stören nicht, sie werden eingeparkt.
+**Affected systems:** ShopService (Remote `SpawnVehicle`), VehicleService (`SpawnFromShop`, `IsAreaFreeFor`), VehicleShopBuilder (`spawnCFrame`, `spawnArea`), ShopController, Remotes, Result, Strings
+
 ## D-116 – Drill-Shop-Vorrat mit Countdown
 
 **Source:** Felix, 2026-11-28 („im Drill-Shop steht bei Available, wie viele man hat; da soll es einfach 2 Stück alle 10 min zum Kaufen geben, außerdem soll hinter den Bohrern an der Wand ein Timer in einem Schild sein, wo steht: der Shop wird in *** zurückgesetzt“)

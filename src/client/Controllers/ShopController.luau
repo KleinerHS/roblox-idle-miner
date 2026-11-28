@@ -209,7 +209,7 @@ local function act(remote: string, itemId: string)
 		return
 	end
 	busy = true
-	local result = if remote == "BuyMachine" or remote == "BuyVehicle" then Net.invoke(remote, itemId) else Net.invoke(remote, currentTab, itemId)
+	local result = if remote == "BuyMachine" or remote == "BuyVehicle" or remote == "SpawnVehicle" then Net.invoke(remote, itemId) else Net.invoke(remote, currentTab, itemId)
 	busy = false
 	if not result.success then
 		local def: any = if currentTab == "pickaxe" then Pickaxes.Get(itemId) elseif currentTab == "drill" then Drills.Get(itemId) elseif currentTab == "conveyor" then Conveyors.Get(itemId) elseif currentTab == "vehicle" or currentTab == "truck" then Vehicles.Get(itemId) else Backpacks.Get(itemId)
@@ -245,7 +245,8 @@ local function actionFor(card: Card, snapshot: Types.StateSnapshot, isOwned: boo
 	elseif currentTab == "vehicle" or currentTab == "truck" then
 		-- Fahrzeuge: einmal kaufen, danach in der Garage am Ring ausparken
 		if isOwned then
-			actionText, actionColor, enabled = TEXT.Owned, UITheme.Colors.Positive, false
+			-- gekauft: vor dem Laden spawnen, das ausgeparkte Fahrzeug wird eingeparkt (D-117)
+			actionText, actionColor, enabled, remote = TEXT.Spawn, UITheme.Colors.DefaultAccent, true, "SpawnVehicle"
 		elseif not card.Available then
 			actionText, actionColor, enabled = TEXT.ComingSoon, UITheme.Colors.SurfaceRaised, false
 		elseif locked then

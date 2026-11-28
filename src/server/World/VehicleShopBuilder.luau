@@ -93,16 +93,36 @@ local function glassWall(parent: Instance, name: string, o: CFrame, from: Vector
 	part(parent, `{name}Head`, Vector3.new(length, 0.5, 0.6), o * CFrame.new((from + to).X / 2, height + 0.35, (from + to).Z / 2) * CFrame.Angles(0, yaw, 0), FRAME, Enum.Material.SmoothPlastic)
 end
 
-function VehicleShopBuilder.build(parent: Instance): Model
+local function shopFrame(): CFrame
 	local cfg = LayoutConfig.VehicleShop
 	local center = LayoutConfig.MapCenter
 	local pos = Vector3.new(center.X + cfg.Offset.X, LayoutConfig.GroundY + 1, center.Z + cfg.Offset.Y)
 	-- LookVector (= lokale -Z, Eingang) zeigt zur Platzmitte
 	-- D-057: mit SectorAngle parallel zum Sektor ausgerichtet (Eingang zum Kreisverkehr)
 	local sector = (cfg :: any).SectorAngle
-	local o = if typeof(sector) == "number"
+	return if typeof(sector) == "number"
 		then CFrame.lookAt(pos, pos - Vector3.new(math.cos(math.rad(sector)), 0, -math.sin(math.rad(sector))))
 		else CFrame.lookAt(pos, Vector3.new(center.X, pos.Y, center.Z))
+end
+
+-- Spawnpunkt für „SPAWN“ im Autohaus (Felix 2026-11-28, D-117): auf dem Platz vor dem Laden,
+-- seitlich der Tür, Front vom Laden weg. Boden-CFrame für die Fahrzeugvorlage.
+function VehicleShopBuilder.spawnCFrame(): CFrame
+	local o = shopFrame()
+	local D = LayoutConfig.VehicleShop.Size.Z
+	local p = (o * CFrame.new(18, 0, -D / 2 - 24)).Position
+	local pos = Vector3.new(p.X, LayoutConfig.GroundY + 1.09, p.Z)
+	return CFrame.lookAt(pos, pos + o.LookVector)
+end
+
+-- Bereich, den ein gespawntes Auto belegt (Prüfung vor dem Spawn)
+function VehicleShopBuilder.spawnArea(): (CFrame, Vector3)
+	return VehicleShopBuilder.spawnCFrame() * CFrame.new(0, 5, 0), Vector3.new(12, 9, 26)
+end
+
+function VehicleShopBuilder.build(parent: Instance): Model
+	local cfg = LayoutConfig.VehicleShop
+	local o = shopFrame()
 
 	local W, H, D = cfg.Size.X, cfg.Size.Y, cfg.Size.Z
 	local hw, hd = W / 2, D / 2

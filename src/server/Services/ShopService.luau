@@ -320,6 +320,55 @@ local function buyVehicle(player: Player, typeId: unknown)
 	return Result.ok(newId)
 end
 
+-- Gekauftes Fahrzeug am Laden spawnen (Felix 2026-11-28, D-117): (typeId) -> Result<vehicleId>.
+-- Das bisher ausgeparkte Fahrzeug wird dabei eingeparkt.
+local function spawnVehicle(player: Player, typeId: unknown)
+	if typeof(typeId) ~= "string" then
+		return Result.err(Result.Codes.INVALID_ARGUMENT)
+	end
+	local def = Vehicles.Get(typeId)
+	if not def then
+		return Result.err(Result.Codes.INVALID_ARGUMENT)
+	end
+	local data = DataService.Get(player)
+	if not data then
+		return Result.err(Result.Codes.DATA_NOT_LOADED)
+	end
+	local isTruck = def.Dealer == "truck"
+	if not isNearShop(player, if isTruck then "truck" else "vehicle") then
+		return Result.err(Result.Codes.TOO_FAR)
+	end
+	if not data.Buildings.build_garage then
+		return Result.err(Result.Codes.GARAGE_REQUIRED)
+	end
+	local vehicleId: string? = nil
+	for id, record in data.Vehicles.Owned do
+		if record.Type == def.Id then
+			vehicleId = id
+		end
+	end
+	if not vehicleId then
+		return Result.err(Result.Codes.NOT_OWNED)
+	end
+	local spawnCF = if isTruck then TruckShopBuilder.spawnCFrame() else VehicleShopBuilder.spawnCFrame()
+	local areaCF, areaSize
+	if isTruck then
+		areaCF, areaSize = TruckShopBuilder.spawnArea()
+	else
+		areaCF, areaSize = VehicleShopBuilder.spawnArea()
+	end
+	if not VehicleService.IsAreaFreeFor(player, areaCF, areaSize) then
+		return Result.err(Result.Codes.SPAWN_BLOCKED)
+	end
+	local model = VehicleService.SpawnFromShop(player, vehicleId, spawnCF)
+	if not model then
+		return Result.err(Result.Codes.BAYS_FULL)
+	end
+	Log.debug(TAG, `{player.Name} spawnt {def.Id} ({vehicleId}) am Laden`)
+	RemoteService.FireClient("Notify", player, { Kind = "Success", Code = "VEHICLE_SPAWNED", Args = { Name = def.DisplayName } })
+	return Result.ok(vehicleId)
+end
+
 function ShopService.Init()
 	local center = workspace:FindFirstChild("Center")
 	if not center then
@@ -371,6 +420,7 @@ function ShopService.Init()
 	RemoteService.OnInvoke("EquipItem", equip)
 	RemoteService.OnInvoke("BuyMachine", buyMachine)
 	RemoteService.OnInvoke("BuyVehicle", buyVehicle)
+	RemoteService.OnInvoke("SpawnVehicle", spawnVehicle)
 end
 
 function ShopService.Start()

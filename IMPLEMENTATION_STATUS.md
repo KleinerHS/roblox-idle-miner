@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.69.1 (2026-11-28) – SPAWN-Knopf für gekaufte Fahrzeuge (D-117)
+
+| System | Dateien | Status |
+|---|---|---|
+| Autohaus/LKW-Laden: gekauftes Fahrzeug zeigt „SPAWN“; Spawn parkt das bisher ausgeparkte Fahrzeug ein und stellt das gewählte vor den Laden | `ShopService.luau` (Remote `SpawnVehicle`), `VehicleService.luau` (`SpawnFromShop`, `IsAreaFreeFor`), `VehicleShopBuilder.luau` (`spawnCFrame`, `spawnArea`), `ShopController.luau`, `Remotes.luau`, `Result.luau` (`SPAWN_BLOCKED`), `Strings.luau` | TESTING_REQUIRED |
+
+Selbsttest (Play, Testprofil): Garage gebaut, Hypercar + Pickup gegeben, an der Autohaus-Kasse Hypercar gespawnt, dann Pickup → nur noch der Pickup draußen; danach wieder Hypercar → nur Hypercar draußen, steht auf dem Platz (126, -62) ohne Überschneidung. Testmodus danach aus.
+
 ## Version 0.69.0 (2026-11-28) – Drill-Shop-Vorrat mit Countdown (D-116), Spielstand v16
 
 | System | Dateien | Status |

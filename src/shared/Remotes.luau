@@ -68,6 +68,8 @@ local Remotes: { [string]: RemoteDefinition } = {
 	BuyMachine = { Kind = "Function", Direction = "ClientToServer", RateLimit = { Count = 6, Window = 10 } },
 	-- Fahrzeug kaufen (je Typ einmal, landet eingelagert im Fuhrpark): (vehicleTypeId: string) -> Result<vehicleId>
 	BuyVehicle = { Kind = "Function", Direction = "ClientToServer", RateLimit = { Count = 6, Window = 10 } },
+	-- gekauftes Fahrzeug am Laden spawnen (D-117)
+	SpawnVehicle = { Kind = "Function", Direction = "ClientToServer", RateLimit = { Count = 6, Window = 10 } },
 
 	-- Firmenlager: Server öffnet das Lagerfenster nach gültigem Prompt
 	OpenStorage = { Kind = "Event", Direction = "ServerToClient" },

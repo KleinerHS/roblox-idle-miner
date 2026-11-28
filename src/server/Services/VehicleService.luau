@@ -840,6 +840,58 @@ function VehicleService.IsAreaFree(area: CFrame, size: Vector3): boolean
 	return #workspace:GetPartBoundsInBox(area, size, params) == 0
 end
 
+-- Wie IsAreaFree, eigene Fahrzeuge/Anhänger des Spielers zählen aber nicht (werden gleich eingeparkt)
+function VehicleService.IsAreaFreeFor(player: Player, area: CFrame, size: Vector3): boolean
+	local params = OverlapParams.new()
+	params.FilterType = Enum.RaycastFilterType.Include
+	params.FilterDescendantsInstances = { folder() }
+	for _, p in workspace:GetPartBoundsInBox(area, size, params) do
+		local owner: Instance? = p
+		local mine = false
+		while owner and owner ~= workspace do
+			if owner:GetAttribute("OwnerUserId") == player.UserId then
+				mine = true
+				break
+			end
+			owner = owner.Parent
+		end
+		if not mine then
+			return false
+		end
+	end
+	return true
+end
+
+-- „SPAWN“ im Autohaus/LKW-Laden (Felix 2026-11-28, D-117): alle anderen ausgeparkten Fahrzeuge
+-- werden eingeparkt (Ladung bleibt gespeichert), danach steht das gewählte an floorCF.
+function VehicleService.SpawnFromShop(player: Player, vehicleId: string, floorCF: CFrame): Model?
+	local data = DataService.Get(player)
+	if not (data and data.Vehicles.Owned[vehicleId]) then
+		return nil
+	end
+	local out: { string } = {}
+	for id, record in data.Vehicles.Owned do
+		if record.Bay or (spawned[player] and spawned[player][id]) then
+			table.insert(out, id)
+		end
+	end
+	for _, id in out do
+		despawn(player, id)
+	end
+	DataService.Mutate(player, function(d)
+		for _, id in out do
+			local r = d.Vehicles.Owned[id]
+			if r then
+				r.Bay = nil
+			end
+		end
+	end)
+	DataService.RequestSave(player)
+	local model = VehicleService.SpawnPurchased(player, vehicleId, floorCF)
+	VehicleService.VehiclesChanged:Fire(player)
+	return model
+end
+
 function VehicleService.GetModel(player: Player, vehicleId: string): Model?
 	return spawned[player] and spawned[player][vehicleId]
 end

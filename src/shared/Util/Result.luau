@@ -19,6 +19,8 @@ local Codes = table.freeze({
 	PREDECESSOR_REQUIRED = "PREDECESSOR_REQUIRED",
 	-- Drill-Shop: Vorrat dieser Sorte für das aktuelle Zeitfenster aufgebraucht (D-116)
 	OUT_OF_STOCK = "OUT_OF_STOCK",
+	-- Spawnplatz vor dem Laden ist von fremden Fahrzeugen belegt (D-117)
+	SPAWN_BLOCKED = "SPAWN_BLOCKED",
 	NOT_AVAILABLE = "NOT_AVAILABLE",
 	ALREADY_DONE = "ALREADY_DONE",
 	NAME_INVALID = "NAME_INVALID",
