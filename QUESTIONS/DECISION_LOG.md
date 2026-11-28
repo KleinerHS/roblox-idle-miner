@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-111 – Elevator-Upgrade ohne Level-Sperre
+
+**Source:** Felix, 2026-11-28 („das Elevator-Upgrade stößt zu schnell an seine Grenzen vom Level, man soll es einfach kaufen können ohne Level; das Problem soll gegen Ende nur das Geld sein, am Anfang soll man schnell hochkommen“)
+**Decision:** Elevator-Kapazitätsstufen kosten nur noch Geld; die Level-Anforderung entfällt (Server und Laptop-Anzeige). Preise bleiben (200, 540, 1.600, 12.000 … 130 Mio.) – günstig am Anfang, teuer am Ende. Lager-Upgrades behalten ihre Level.
+**Affected systems:** UpgradeService, LaptopController
+
 ## D-110 – Lagerwert im HUD
 
 **Source:** Felix, 2026-11-28 („oben rechts in der Ecke unter dem Geld noch hinschreiben, wie viel der Lagerwert in Geld momentan ist, such ein passendes Logo dafür raus“)

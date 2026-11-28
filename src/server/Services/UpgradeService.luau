@@ -47,7 +47,8 @@ local function buy(player: Player, kind: unknown)
 	if not tier then
 		return Result.err(Result.Codes.ALREADY_DONE)
 	end
-	if data.MiningLevel < tier.RequiredLevel then
+	-- Elevator-Upgrades ohne Level-Sperre, nur Geld (Felix 2026-11-28, D-111)
+	if upgradeKind ~= "elevator" and data.MiningLevel < tier.RequiredLevel then
 		return Result.err(Result.Codes.LEVEL_TOO_LOW)
 	end
 	if data.Cash < tier.Cost then

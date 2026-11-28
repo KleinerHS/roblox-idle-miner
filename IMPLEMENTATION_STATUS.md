@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.68.3 (2026-11-28) – Elevator-Upgrade ohne Level-Sperre (D-111)
+
+| System | Dateien | Status |
+|---|---|---|
+| Elevator-Kapazität im Laptop nur noch gegen Geld, ohne Mining-Level (Lager-Upgrades unverändert) | `UpgradeService.luau`, `LaptopController.luau`, `BalanceConfig.luau` (Kommentar) | TESTING_REQUIRED |
+
+Selbsttest (Play, Testprofil): Level 1, 10 Mio. $ – vier Elevator-Stufen nacheinander gekauft (100 → 160 → 240 → 350, vorher ab Level 5/10/18/26). Testmodus danach aus.
+
 ## Version 0.68.2 (2026-11-28) – Lagerwert im HUD (D-110)
 
 | System | Dateien | Status |

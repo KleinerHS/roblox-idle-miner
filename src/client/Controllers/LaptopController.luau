@@ -626,7 +626,8 @@ local function renderElevator(snapshot: Types.StateSnapshot)
 		bind(upgrade, "Maximum reached", nil)
 	else
 		local t = tier
-		local levelOk = snapshot.MiningLevel >= t.RequiredLevel
+		-- ohne Level-Sperre, nur Geld (Felix 2026-11-28, D-111)
+		local levelOk = true
 		setText(`{base}/CapacityUpgrade/Subtitle`, if levelOk then "Carry more ore on every trip." else string.format("Requires mining level %d", t.RequiredLevel), if levelOk then nil else C.amber)
 		setVisible(`{base}/CapacityUpgrade/Arrow`, true)
 		setVisible(`{base}/CapacityUpgrade/Next`, true)

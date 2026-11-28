@@ -440,7 +440,8 @@ local BalanceConfig = {
 	Elevator = {
 		StartCapacity = 60, -- D-087 Erz pro Fahrt (vorher 100)
 		CycleSeconds = 10, -- Felix (D-021) eine Fahrt alle n Sekunden
-		-- Kapazitätsstufen über die Elevator-App im Laptop (D-087)
+		-- Kapazitätsstufen über die Elevator-App im Laptop (D-087). Seit D-111 ohne Level-Sperre (nur Geld);
+		-- RequiredLevel steht nur noch zur Orientierung hier.
 		Upgrades = {
 		{ Capacity = 100, Cost = 200, RequiredLevel = 5 },
 		{ Capacity = 160, Cost = 540, RequiredLevel = 10 },
