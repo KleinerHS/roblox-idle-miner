@@ -18,6 +18,7 @@ local Conveyors = require(Shared.Definitions.Conveyors)
 local Vehicles = require(Shared.Definitions.Vehicles)
 local Types = require(Shared.Types)
 local BalanceConfig = require(Shared.Config.BalanceConfig)
+local DrillShopLogic = require(Shared.Util.DrillShopLogic)
 local NumberFormat = require(Shared.Util.NumberFormat)
 
 local Net = require(script.Parent.Parent.Net)
@@ -67,7 +68,7 @@ local SHOP_TITLES: { [string]: string } = {
 local openedAt: Vector3? = nil
 local busy = false
 
-type Card = { Id: string, Name: string, Level: number, Price: number, Available: boolean, Stats: { { label: string, value: string, compare: string? } }, Multi: boolean?, Requires: string? }
+type Card = { Id: string, Name: string, Level: number, Price: number, Available: boolean, Stats: { { label: string, value: string, compare: string? } }, Multi: boolean?, Requires: string?, Stock: number? }
 
 -- Inventar je Drill-Typ: gekauft, platziert (docs/10 §38)
 local function drillCounts(snapshot: Types.StateSnapshot, typeId: string): (number, number)
@@ -162,6 +163,9 @@ local function cardsFor(tab: string, snapshot: Types.StateSnapshot): { Card }
 			local owned, placed = drillCounts(snapshot, def.Id)
 			-- Typ-Vorgänger einmal gekauft haben (D-088)
 			local previous = Drills.List[i - 1]
+			-- Vorrat: StockPerType Stück je Sorte, alle 10 Minuten neu (D-116)
+			local now = workspace:GetServerTimeNow()
+			local stock = DrillShopLogic.remaining(snapshot.DrillShopWindow, snapshot.DrillShopBought, def.Id, now)
 			table.insert(cards, {
 				Id = def.Id,
 				Name = def.DisplayName,
@@ -169,11 +173,13 @@ local function cardsFor(tab: string, snapshot: Types.StateSnapshot): { Card }
 				Price = def.Price,
 				Available = true,
 				Multi = true,
+				Stock = stock,
 				Requires = if previous and not (snapshot.BoughtDrillTypes or {})[previous.Id] then previous.DisplayName else nil,
 				Stats = {
 					{ label = TEXT.Production, value = string.format(TEXT.PerMinute, NumberFormat.withSeparators(Drills.OrePerMinute(def))) },
 					{ label = TEXT.Output, value = NumberFormat.withSeparators(def.OutputCapacity) },
-					{ label = TEXT.Inventory, value = string.format(TEXT.InventoryValue, owned, placed, owned - placed) },
+					{ label = TEXT.Stock, value = string.format(TEXT.StockValue, stock, DrillShopLogic.StockPerType, DrillShopLogic.format(DrillShopLogic.secondsLeft(now))) },
+					{ label = TEXT.Owned2, value = string.format(TEXT.DrillInventoryValue, owned, placed) },
 				},
 			})
 		end
@@ -227,6 +233,9 @@ local function actionFor(card: Card, snapshot: Types.StateSnapshot, isOwned: boo
 		-- Mehrfach kaufbar (Drills): nur Level und Geld entscheiden
 		if locked then
 			actionText, actionColor, enabled = `{TEXT.Locked}\n{lockText(card, snapshot)}`, UITheme.Colors.SurfaceRaised, false
+		elseif card.Stock ~= nil and card.Stock <= 0 then
+			-- Vorrat aufgebraucht, bis zum nächsten Auffüllen (D-116)
+			actionText, actionColor, enabled = TEXT.SoldOut, UITheme.Colors.SurfaceRaised, false
 		else
 			local affordable = snapshot.Cash >= card.Price
 			actionText = string.format(TEXT.Buy, NumberFormat.cash(card.Price))
@@ -498,6 +507,14 @@ local function renderShowcase()
 		table.insert(statLines, if stat.compare then `{stat.label}: {stat.compare} → {stat.value}` else `{stat.label}: {stat.value}`)
 	end
 	-- je Wert eine Zeile, damit nichts abgeschnitten wird (Felix 2026-11-19, BUG-022)
+	-- bei mehr als zwei Werten (Drills, D-116) je zwei Werte in einer Zeile, damit es in zwei Zeilen passt
+	if #statLines > 2 then
+		local rows = {}
+		for i = 1, #statLines, 2 do
+			table.insert(rows, if statLines[i + 1] then `{statLines[i]}     ·     {statLines[i + 1]}` else statLines[i])
+		end
+		statLines = rows
+	end
 	scStats.Text = table.concat(statLines, "\n")
 	scInfo.Text = if locked then lockText(card, snapshot) else ""
 	scCounter.Text = `{scIndex} / {#cards}`
@@ -744,10 +761,14 @@ local function buildShowcase()
 		BackgroundTransparency = 1,
 		Font = UITheme.Font,
 		TextSize = 16,
+		-- lange Zeilen (Drill-Vorrat, D-116) verkleinern sich statt abgeschnitten zu werden
+		TextScaled = true,
 		TextColor3 = UITheme.Colors.TextSecondary,
 		TextXAlignment = Enum.TextXAlignment.Left,
 		TextYAlignment = Enum.TextYAlignment.Top,
 		Parent = info,
+	}, {
+		Create("UITextSizeConstraint", { MaxTextSize = 16 }),
 	})
 	scInfo = Create("TextLabel", {
 		Position = UDim2.fromOffset(0, 76),
@@ -793,6 +814,15 @@ local function buildShowcase()
 	StateController.Changed:Connect(function()
 		if scActive then
 			renderShowcase()
+		end
+	end)
+	-- Drill-Vorrat: Countdown jede Sekunde neu zeichnen (D-116)
+	task.spawn(function()
+		while true do
+			task.wait(1)
+			if scActive and currentTab == "drill" then
+				renderShowcase()
+			end
 		end
 	end)
 	player.CharacterRemoving:Connect(exitShowcase)

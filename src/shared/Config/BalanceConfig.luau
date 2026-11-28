@@ -429,6 +429,13 @@ local BalanceConfig = {
 	-- Rucksäcke behalten ihre Level je Stufe. RequiredLevel in den Definitionen bleibt für die Preiskurve.
 	DrillShopLevel = 10, -- Felix (D-097)
 
+	-- Drill-Shop-Vorrat (Felix 2026-11-28, D-116): je Sorte und Spieler so viele Stück, alle n Sekunden
+	-- für alle gleichzeitig aufgefüllt
+	DrillShop = {
+		StockPerType = 2, -- Felix (D-116)
+		RestockSeconds = 600, -- Felix (D-116): alle 10 Minuten
+	},
+
 	Drills = {
 		MaxLevel = 10, -- Felix (D-043)
 		ProductionBonusPerLevel = 0.04, -- D-087 (Lv 10 = +36 %)

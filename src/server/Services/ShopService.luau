@@ -21,6 +21,7 @@ local Conveyors = require(Shared.Definitions.Conveyors)
 local Vehicles = require(Shared.Definitions.Vehicles)
 local Types = require(Shared.Types)
 local BalanceConfig = require(Shared.Config.BalanceConfig)
+local DrillShopLogic = require(Shared.Util.DrillShopLogic)
 local Result = require(Shared.Util.Result)
 local Log = require(Shared.Util.Log)
 local RareDropLogic = require(Shared.Util.RareDropLogic)
@@ -225,6 +226,11 @@ local function buyMachine(player: Player, typeId: unknown)
 			return Result.err(Result.Codes.PREDECESSOR_REQUIRED)
 		end
 	end
+	-- Drill-Vorrat: StockPerType Stück je Sorte und Zeitfenster (D-116)
+	local now = os.time()
+	if drill and DrillShopLogic.remaining(data.Machines.ShopWindow, data.Machines.ShopBought, def.Id, now) <= 0 then
+		return Result.err(Result.Codes.OUT_OF_STOCK)
+	end
 	if data.Cash < def.Price then
 		return Result.err(Result.Codes.NOT_ENOUGH_MONEY)
 	end
@@ -234,6 +240,14 @@ local function buyMachine(player: Player, typeId: unknown)
 	DataService.Mutate(player, function(d)
 		d.Cash -= def.Price
 		d.Machines.BoughtTypes[def.Id] = true
+		if drill then
+			local window = DrillShopLogic.window(now)
+			if d.Machines.ShopWindow ~= window or not d.Machines.ShopBought then
+				d.Machines.ShopWindow = window
+				d.Machines.ShopBought = {}
+			end
+			d.Machines.ShopBought[def.Id] = (d.Machines.ShopBought[def.Id] or 0) + 1
+		end
 		d.Machines.Seq += 1
 		if conveyor then
 			newId = `c{d.Machines.Seq}`
@@ -360,6 +374,21 @@ function ShopService.Init()
 end
 
 function ShopService.Start()
+	-- Countdown am Drill-Shop (D-116): bis zum nächsten Auffüllen des Vorrats
+	task.spawn(function()
+		local CollectionService = game:GetService("CollectionService")
+		while true do
+			local text = DrillShopLogic.format(DrillShopLogic.secondsLeft(os.time()))
+			for _, sign in CollectionService:GetTagged("DrillRestockSign") do
+				local gui = sign:FindFirstChild("RestockGui")
+				local timer = gui and gui:FindFirstChild("Timer")
+				if timer and timer:IsA("TextLabel") then
+					timer.Text = text
+				end
+			end
+			task.wait(1)
+		end
+	end)
 	ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt, player: Player)
 		local shopId = prompt:GetAttribute("ShopId")
 		if typeof(shopId) ~= "string" then

@@ -16,6 +16,7 @@ local MESSAGES: { [string]: string } = {
 	NOT_ENOUGH_MONEY = "Not enough money. You need {Price}.",
 	LEVEL_TOO_LOW = "Requires Mining Level {Level}.",
 	PREDECESSOR_REQUIRED = "Buy the previous tier first.",
+	OUT_OF_STOCK = "Sold out. New stock soon.",
 
 	-- Firma
 	NAME_INVALID = "Company name must be 3–24 characters.",
@@ -149,6 +150,12 @@ Strings.Shop = table.freeze({
 	Output = "Output buffer",
 	Inventory = "Inventory",
 	InventoryValue = "Owned %d · Placed %d · Available %d",
+	-- Drill-Shop-Vorrat (D-116)
+	Stock = "Available",
+	StockValue = "%d / %d (new in %s)",
+	DrillInventoryValue = "%d (placed %d)",
+	SoldOut = "SOLD OUT",
+	Owned2 = "Owned",
 	Pickaxes = "PICKAXES",
 	Backpacks = "BACKPACKS",
 	Power = "Mining Power",

@@ -17,7 +17,7 @@ local Drills = require(Shared.Definitions.Drills)
 local Types = require(Shared.Types)
 local Leveling = require(Shared.Util.Leveling)
 
-local CURRENT_VERSION = 15
+local CURRENT_VERSION = 16
 
 local DataSchema = {
 	CurrentVersion = CURRENT_VERSION,
@@ -104,6 +104,9 @@ local TEMPLATE: Types.PlayerData = {
 		Seq = 0,
 		-- je Maschinentyp einmal gekauft (v15, Vorgänger-Regel D-088)
 		BoughtTypes = {},
+		-- Drill-Shop-Vorrat (v16, D-116)
+		ShopWindow = 0,
+		ShopBought = {},
 	},
 
 	-- Offline-Upgrades (D-088): gekaufte Stufen Effizienz und Dauer
@@ -317,6 +320,15 @@ local MIGRATIONS: { [number]: (data: { [string]: any }) -> () } = {
 			end
 		end
 		machines.BoughtTypes = bought
+	end,
+	-- v15 → v16: Drill-Shop-Vorrat (D-116), anfangs nichts gekauft
+	[15] = function(data)
+		local machines = data.Machines
+		if typeof(machines) ~= "table" then
+			return
+		end
+		machines.ShopWindow = 0
+		machines.ShopBought = {}
 	end,
 }
 

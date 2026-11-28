@@ -17,6 +17,8 @@ local Codes = table.freeze({
 	LEVEL_TOO_LOW = "LEVEL_TOO_LOW",
 	-- Vorgänger muss erst gekauft werden (D-088)
 	PREDECESSOR_REQUIRED = "PREDECESSOR_REQUIRED",
+	-- Drill-Shop: Vorrat dieser Sorte für das aktuelle Zeitfenster aufgebraucht (D-116)
+	OUT_OF_STOCK = "OUT_OF_STOCK",
 	NOT_AVAILABLE = "NOT_AVAILABLE",
 	ALREADY_DONE = "ALREADY_DONE",
 	NAME_INVALID = "NAME_INVALID",

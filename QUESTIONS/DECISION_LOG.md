@@ -1,5 +1,15 @@
 # Decision Log
 
+## D-116 – Drill-Shop-Vorrat mit Countdown
+
+**Source:** Felix, 2026-11-28 („im Drill-Shop steht bei Available, wie viele man hat; da soll es einfach 2 Stück alle 10 min zum Kaufen geben, außerdem soll hinter den Bohrern an der Wand ein Timer in einem Schild sein, wo steht: der Shop wird in *** zurückgesetzt“)
+**Decision:**
+- Je Drill-Sorte kann jeder Spieler 2 Stück pro 10-Minuten-Fenster kaufen (`BalanceConfig.DrillShop`: StockPerType 2, RestockSeconds 600). Die Fenster sind für alle gleich (ab Unix-Zeit 0), daher zeigen alle Schilder denselben Countdown.
+- Der Kaufstand wird im Spielstand gespeichert (`Machines.ShopWindow`, `Machines.ShopBought`, Spielstand v16), damit ein Rejoin nicht auffüllt.
+- Kauffenster: „Available x / 2 (new in mm:ss)“ und „Owned n (placed m)“; bei 0 „SOLD OUT“. Förderbänder unverändert.
+- Schild „SHOP RESETS IN mm:ss“ an der Rückwand hinter dem Drill-Drehteller, der Server setzt den Text jede Sekunde.
+**Affected systems:** ShopService, DataSchema, DataService, ShopController, MachineShopBuilder
+
 ## D-115 – Lager-Terminal wieder da
 
 **Source:** Felix, 2026-11-28 („ja, stell das wieder hin, man soll Erz rausholen und einlagern können“)

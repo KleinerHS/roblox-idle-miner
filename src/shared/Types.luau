@@ -116,6 +116,9 @@ export type PlayerData = {
 		Seq: number,
 		-- ab DataVersion 14: je Maschinentyp einmal gekauft (Vorgänger-Regel, D-088)
 		BoughtTypes: { [string]: boolean },
+		-- ab DataVersion 16: Drill-Shop-Vorrat (D-116) – Zeitfenster und gekaufte Stück je Sorte darin
+		ShopWindow: number,
+		ShopBought: { [string]: number },
 	},
 
 	-- Offline-Upgrades (D-088), 0 = nichts gekauft, bei Prestige zurückgesetzt
@@ -186,6 +189,8 @@ export type StateSnapshot = {
 	PrestigeCount: number,
 	-- D-088: Vorgänger-Regel im Machine-Shop, Offline-Upgrades im Laptop
 	BoughtDrillTypes: { [string]: boolean },
+	DrillShopWindow: number,
+	DrillShopBought: { [string]: number },
 	OfflineEfficiencyLevel: number,
 	OfflineDurationLevel: number,
 }

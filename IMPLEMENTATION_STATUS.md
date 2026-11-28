@@ -1,5 +1,16 @@
 # Implementation Status
 
+## Version 0.69.0 (2026-11-28) – Drill-Shop-Vorrat mit Countdown (D-116), Spielstand v16
+
+| System | Dateien | Status |
+|---|---|---|
+| Drill-Shop: je Sorte und Spieler 2 Stück alle 10 Minuten (für alle gleichzeitig), danach „SOLD OUT“; Vorrat im Spielstand (v16) | `DrillShopLogic.luau` (neu), `BalanceConfig.luau` (`DrillShop`), `ShopService.luau`, `DataSchema.luau` (v15 → v16), `DataService.luau`, `Types.luau`, `Result.luau`, `ShopController.luau`, `Strings.luau` | TESTING_REQUIRED |
+| Schild „SHOP RESETS IN mm:ss“ an der Rückwand hinter dem Drill-Drehteller, zählt jede Sekunde | `MachineShopBuilder.luau`, `ShopService.luau` | TESTING_REQUIRED |
+
+Selbsttest (Play, Testprofil): Level 10, 2× Drill MK1 gekauft, 3. Kauf „OUT_OF_STOCK“, MK2 weiter kaufbar; nach Ablauf des Countdowns MK1 wieder kaufbar, Schild sprang auf 09:59; Kauffenster zeigt „Available 0 / 2 (new in 08:58)“ und „SOLD OUT“. Testmodus danach aus.
+
+**Wichtig:** Spielstand-Version 16 – nach dem Testen im echten Spiel sofort veröffentlichen, sonst werden Spieler auf alten Servern wegen „neuerer Spielversion“ getrennt.
+
 ## Version 0.68.7 (2026-11-28) – Lager-Terminal wieder da (D-115)
 
 | System | Dateien | Status |

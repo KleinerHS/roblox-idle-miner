@@ -89,6 +89,8 @@ local function buildSnapshot(data: Types.PlayerData): Types.StateSnapshot
 		Smelter = { Input = table.clone(data.Smelter.Input), Output = table.clone(data.Smelter.Output), Priority = data.Smelter.Priority },
 		PrestigeCount = data.Prestige.Count,
 		BoughtDrillTypes = table.clone(data.Machines.BoughtTypes),
+		DrillShopWindow = data.Machines.ShopWindow or 0,
+		DrillShopBought = table.clone(data.Machines.ShopBought or {}),
 		OfflineEfficiencyLevel = data.Offline.EfficiencyLevel,
 		OfflineDurationLevel = data.Offline.DurationLevel,
 	}

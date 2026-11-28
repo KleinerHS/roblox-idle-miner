@@ -9,6 +9,7 @@
 --   Model "MachineShop"
 --   Part  "CounterPromptPart" mit ProximityPrompt "ShopPrompt" (Attribute ShopId = "machine")
 
+local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
 
@@ -568,6 +569,41 @@ function MachineShopBuilder.build(parent: Instance): Model
 				light.Parent = lamp
 			end
 		end
+	end
+
+	-- Countdown-Schild an der Rückwand hinter dem Drill-Drehteller (Felix 2026-11-28, D-116):
+	-- „SHOP RESETS IN 07:32“, ShopService setzt den Text jede Sekunde (Tag "DrillRestockSign")
+	local restock = part(model, "RestockSign", Vector3.new(18, 4, 0.3), o * CFrame.new(0, 13, D / 2 - t - 0.35), HAZARD_BLACK, Enum.Material.SmoothPlastic)
+	part(model, "RestockSignFrame", Vector3.new(18.6, 4.6, 0.2), o * CFrame.new(0, 13, D / 2 - t - 0.15), HAZARD_YELLOW, Enum.Material.SmoothPlastic)
+	do
+		local gui = Instance.new("SurfaceGui")
+		gui.Name = "RestockGui"
+		gui.Face = Enum.NormalId.Front
+		gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		gui.PixelsPerStud = 40
+		gui.LightInfluence = 0
+		gui.Parent = restock
+		local title = Instance.new("TextLabel")
+		title.Name = "Title"
+		title.Size = UDim2.fromScale(1, 0.4)
+		title.Position = UDim2.fromScale(0, 0.06)
+		title.BackgroundTransparency = 1
+		title.Font = Enum.Font.GothamBlack
+		title.TextScaled = true
+		title.TextColor3 = HAZARD_YELLOW
+		title.Text = "SHOP RESETS IN"
+		title.Parent = gui
+		local timer = Instance.new("TextLabel")
+		timer.Name = "Timer"
+		timer.Size = UDim2.fromScale(1, 0.48)
+		timer.Position = UDim2.fromScale(0, 0.48)
+		timer.BackgroundTransparency = 1
+		timer.Font = Enum.Font.GothamBlack
+		timer.TextScaled = true
+		timer.TextColor3 = WHITE
+		timer.Text = "--:--"
+		timer.Parent = gui
+		CollectionService:AddTag(restock, "DrillRestockSign")
 	end
 
 	model.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
