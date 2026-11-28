@@ -126,8 +126,10 @@ function WoodCrate.setContent(crate: Model, name: string, color: Color3?, fracti
 	local plate = crate:FindFirstChild("LabelPlate")
 	local label = plate and plate:FindFirstChild("Label")
 	local text = label and label:FindFirstChild("Text")
+	-- Keine Beschriftung mit dem Inhalt (Felix 2026-11-28, D-113): nur die Füllung zeigt, was drin ist
+	local _ = name
 	if text and text:IsA("TextLabel") then
-		text.Text = string.upper(name)
+		text.Text = ""
 	end
 	local fill = crate:FindFirstChild("Fill")
 	local floor = crate:FindFirstChild("Floor")

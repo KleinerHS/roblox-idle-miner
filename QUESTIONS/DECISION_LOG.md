@@ -1,5 +1,14 @@
 # Decision Log
 
+## D-113 – Lagerkisten ohne Beschriftung, Elevator gibt übrige Sorten ab
+
+**Source:** Felix, 2026-11-28 („ich will doch nicht, dass auf den Kisten steht, was drinnen ist, es soll nur der Inhalt unterschiedlich sein; außerdem sollen, auch wenn der Fahrstuhl voll mit anderen Sachen ist, trotzdem ins Lager abgeben“)
+**Decision:**
+- Kisten im Lager tragen keine Inhalts-Schrift mehr; der Inhalt ist nur an der Farbe/Füllhöhe zu erkennen.
+- Elevator → Lager: Jede Sorte im Elevator wird einzeln versucht. Passt eine Sorte nicht mehr ins Lager (keine freie Kiste), werden die anderen Sorten trotzdem abgegeben, statt die ganze Fahrt abzubrechen.
+- Rückfrage an Felix, ob das gemeint ist (siehe Bericht).
+**Affected systems:** WoodCrate, ProductionService
+
 ## D-112 – Lager-Schrift auf halber Raumhöhe
 
 **Source:** Felix, 2026-11-28 (Screenshot: „die Schrift vom Lager ist in der Decke, zieh das bitte ungefähr auf die Hälfte der Raumhöhe“)

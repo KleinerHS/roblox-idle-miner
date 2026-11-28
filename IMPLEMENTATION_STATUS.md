@@ -1,5 +1,14 @@
 # Implementation Status
 
+## Version 0.68.5 (2026-11-28) – Lagerkisten ohne Beschriftung, Elevator gibt übrige Sorten ab (D-113)
+
+| System | Dateien | Status |
+|---|---|---|
+| Lagerkisten zeigen keinen Inhaltsnamen mehr, nur die farbige Füllung | `WoodCrate.luau` | TESTING_REQUIRED |
+| Elevator-Fahrt: passt eine Sorte nicht ins Lager, werden die übrigen Sorten trotzdem abgegeben (vorher stoppte die Fahrt bei der ersten vollen Sorte) | `ProductionService.luau` | TESTING_REQUIRED |
+
+Selbsttest (Play, Testprofil): Lager mit Kohle und Kupfer, Kisten-Etiketten leer, Füllung sichtbar, keine Skriptfehler. Die Elevator-Änderung ist per Code geprüft (im Executor nicht nachstellbar). Testmodus danach aus.
+
 ## Version 0.68.4 (2026-11-28) – Lager-Schrift auf halber Raumhöhe (D-112)
 
 | System | Dateien | Status |

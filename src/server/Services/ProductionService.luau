@@ -218,9 +218,8 @@ local function tickPlayer(player: Player)
 					end
 				end)
 			end
-			if added < want then
-				break -- Lager voll
-			end
+			-- Passt eine Sorte nicht mehr ins Lager, trotzdem die übrigen Sorten abgeben
+			-- (Felix 2026-11-28, D-113: vorher blockierte die erste volle Sorte die ganze Fahrt)
 		end
 	end
 
