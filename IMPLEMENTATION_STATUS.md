@@ -1,10 +1,16 @@
 # Implementation Status
 
+## Version 0.69.2 (2026-11-28) – Schmelzer kostet $35,000 (D-118)
+
+| System | Dateien | Status |
+|---|---|---|
+| Bauschritt Schmelzer: Preis $2,800 → $35,000 (Level 10 bleibt) | `BuildSteps.luau` | TESTING_REQUIRED |
+
 ## Version 0.69.1 (2026-11-28) – SPAWN-Knopf für gekaufte Fahrzeuge (D-117)
 
 | System | Dateien | Status |
 |---|---|---|
-| Autohaus/LKW-Laden: gekauftes Fahrzeug zeigt „SPAWN“; Spawn parkt das bisher ausgeparkte Fahrzeug ein und stellt das gewählte vor den Laden | `ShopService.luau` (Remote `SpawnVehicle`), `VehicleService.luau` (`SpawnFromShop`, `IsAreaFreeFor`), `VehicleShopBuilder.luau` (`spawnCFrame`, `spawnArea`), `ShopController.luau`, `Remotes.luau`, `Result.luau` (`SPAWN_BLOCKED`), `Strings.luau` | TESTING_REQUIRED |
+| Autohaus/LKW-Laden: gekauftes Fahrzeug zeigt „SPAWN“; Spawn parkt das bisher ausgeparkte Fahrzeug ein und stellt das gewählte vor den Laden | `ShopService.luau` (Remote `SpawnVehicle`), `VehicleService.luau` (`SpawnFromShop`, `IsAreaFreeFor`), `VehicleShopBuilder.luau` (`spawnCFrame`, `spawnArea`), `ShopController.luau`, `Remotes.luau`, `Result.luau` (`SPAWN_BLOCKED`), `Strings.luau` | USER_APPROVED |
 
 Selbsttest (Play, Testprofil): Garage gebaut, Hypercar + Pickup gegeben, an der Autohaus-Kasse Hypercar gespawnt, dann Pickup → nur noch der Pickup draußen; danach wieder Hypercar → nur Hypercar draußen, steht auf dem Platz (126, -62) ohne Überschneidung. Testmodus danach aus.
 

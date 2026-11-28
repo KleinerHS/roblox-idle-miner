@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-118 – Schmelzer kostet 35.000
+
+**Source:** Felix, 2026-11-28 („der Smelter in der Firma soll 35k kosten“)
+**Decision:** Bauschritt `build_smelter` kostet $35,000 statt $2,800. Level-Voraussetzung (10) bleibt.
+**Affected systems:** BuildSteps
+
 ## D-117 – SPAWN-Knopf für gekaufte Fahrzeuge
 
 **Source:** Felix, 2026-11-28 („nachdem man ein Auto gekauft hat, soll der Owned-Knopf ein Spawn-Knopf sein; wenn man es spawnt, wird das andere Auto, das ausgeparkt ist, eingeparkt“)

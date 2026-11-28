@@ -72,7 +72,7 @@ local list: { BuildStepDefinition } = {
 	{
 		Id = "build_smelter",
 		DisplayName = "Smelter",
-		Price = 2800, -- Balancing 2026-11-11 (D-087)
+		Price = 35000, -- Felix 2026-11-28 (D-118), vorher 2800
 		RequiredLevel = 10, -- Balancing 2026-11-11 (D-087)
 		Requires = "build_garage",
 		RequiresCompanySetup = true,
