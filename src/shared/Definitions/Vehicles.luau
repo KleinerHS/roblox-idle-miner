@@ -30,6 +30,8 @@ export type VehicleDefinition = {
 	PersistenceClass: Pickaxes.PersistenceClass,
 	-- im Autohaus ausgestellt (Felix 2026-10-18: nur die kleinen Fahrzeuge)
 	Showroom: boolean?,
+	-- fester Drehteller im Autohaus (1–6, siehe VehicleShopBuilder), sonst nächster freier (D-109)
+	ShowroomSlot: number?,
 	-- false = sichtbar, aber noch nicht kaufbar (Lastzüge warten auf die Anhänger-Technik)
 	Available: boolean?,
 	-- "truck" = wird im LKW-Laden verkauft und ausgestellt (D-058), sonst im Autohaus
@@ -200,6 +202,8 @@ local list: { VehicleDefinition } = {
 		MaxSpeed = 75, -- TODO_BALANCE
 		Acceleration = 1.6, -- TODO_BALANCE
 		PaintColor = Color3.fromRGB(232, 232, 228),
+		Showroom = true, -- besonderes Auto ausgestellt (Felix 2026-11-28, D-109)
+		ShowroomSlot = 5,
 		PersistenceClass = "Permanent",
 	},
 	-- Felix 2026-11-21 (D-108): fünf weitere Autos fürs Autohaus, Creator-Store-Modelle ohne Logos,
@@ -267,6 +271,8 @@ local list: { VehicleDefinition } = {
 		MaxSpeed = 75, -- TODO_BALANCE
 		Acceleration = 1.55, -- TODO_BALANCE
 		PaintColor = Color3.fromRGB(232, 232, 228),
+		Showroom = true, -- besonderes Auto ausgestellt (Felix 2026-11-28, D-109)
+		ShowroomSlot = 6,
 		PersistenceClass = "Permanent",
 	},
 	-- Felix 2026-11-20 (D-099): Sportwagen fürs Autohaus, Modell aus dem Creator Store ohne Markenlogos
@@ -280,6 +286,7 @@ local list: { VehicleDefinition } = {
 		Price = 250000, -- TODO_BALANCE
 		Capacity = 8000, -- TODO_BALANCE
 		Showroom = true,
+		ShowroomSlot = 4, -- D-109
 		MaxSpeed = 75, -- TODO_BALANCE
 		Acceleration = 1.6, -- TODO_BALANCE
 		PaintColor = Color3.fromRGB(232, 232, 228),

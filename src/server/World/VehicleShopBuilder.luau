@@ -245,13 +245,25 @@ function VehicleShopBuilder.build(parent: Instance): Model
 	-- Felix 2026-10-28: dazu ein großer Teller hinten mittig (dort war die Übergabezone), vorerst
 	-- leer ("wir platzieren später was rein"). Teller ohne Fahrzeug bleiben leer, ohne Infotafel.
 	-- Dritter Wert = Durchmesser.
-	local slotXZ = { { hw * 0.64, -hd * 0.44, 22 }, { -hw * 0.64, -hd * 0.44, 22 }, { hw * 0.64, hd * 0.66, 22 }, { 0, hd * 0.61, 30 } }
+	-- Felix 2026-11-28 (D-109): zwei weitere Teller in der Mitte links und rechts für besondere Autos
+	local slotXZ = { { hw * 0.64, -hd * 0.44, 22 }, { -hw * 0.64, -hd * 0.44, 22 }, { hw * 0.64, hd * 0.66, 22 }, { 0, hd * 0.61, 30 }, { hw * 0.64, 4.5, 20 }, { -hw * 0.64, 4.5, 20 } }
 	local slots = math.min(cfg.DisplaySlots, #slotXZ)
-	-- Nur die kleinen Fahrzeuge werden ausgestellt (Felix 2026-10-18), LKW stehen nur im Katalog
+	-- Nur die kleinen Fahrzeuge werden ausgestellt (Felix 2026-10-18), LKW stehen nur im Katalog.
+	-- Fahrzeuge mit festem ShowroomSlot stehen auf ihrem Teller, die übrigen füllen die freien in Listen-Reihenfolge.
 	local shown = {}
+	local free = {}
 	for _, def in Vehicles.List do
 		if def.Showroom then
-			table.insert(shown, def)
+			if def.ShowroomSlot then
+				shown[def.ShowroomSlot] = def
+			else
+				table.insert(free, def)
+			end
+		end
+	end
+	for i = 1, slots do
+		if not shown[i] and #free > 0 then
+			shown[i] = table.remove(free, 1)
 		end
 	end
 	for i = 1, slots do

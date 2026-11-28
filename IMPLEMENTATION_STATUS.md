@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.68.1 (2026-11-28) – Zwei weitere Drehteller im Autohaus (D-109)
+
+| System | Dateien | Status |
+|---|---|---|
+| Zwei neue Drehteller in der Mitte links/rechts; ausgestellt: Hybrid Hypercar und Supercar Spyder; Hypercar bleibt auf dem großen Teller (fester Platz je Fahrzeug über `ShowroomSlot`) | `VehicleShopBuilder.luau`, `Vehicles.luau` | TESTING_REQUIRED |
+
+Selbsttest (Play, Testprofil): 6 Teller mit Pickup, Van, High-Roof Van, Hypercar, Hybrid Hypercar, Supercar Spyder; keine Überschneidung der neuen Autos mit anderen Teilen; Foto zeigt alle sauber platziert. Testmodus danach aus.
+
 ## Version 0.68.0 (2026-11-21) – Fünf weitere Autos (D-108)
 
 | System | Dateien | Status |

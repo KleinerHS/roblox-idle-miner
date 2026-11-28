@@ -1,5 +1,15 @@
 # Decision Log
 
+## D-109 – Besondere Autos zusätzlich ausstellen
+
+**Source:** Felix, 2026-11-28 („stell noch ein paar besondere aus“; Werte der neuen Autos „jo“ = bleiben)
+**Decision:**
+- Zwei weitere Drehteller (Durchmesser 20) in der Mitte links und rechts, zwischen den vorderen und hinteren Tellern. Damit sind alle 6 `DisplaySlots` belegt.
+- Ausgestellt: Hybrid Hypercar (Teller 5) und Supercar Spyder (Teller 6); das Hypercar bleibt auf dem großen Teller hinten (4).
+- Neues optionales Feld `ShowroomSlot` je Fahrzeug: fester Teller; Fahrzeuge ohne festen Platz füllen die übrigen der Reihe nach.
+- Die vorgeschlagenen Werte der neuen Autos (D-099–D-108) bleiben so (Felix bestätigt).
+**Affected systems:** VehicleShopBuilder, Vehicles
+
 ## D-108 – Fünf weitere Autos
 
 **Source:** Felix, 2026-11-20/21 (Links Creator Store 18517158235, 12491949935, 11801816336, 18480786589, 18511078771)
