@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-123 – Laptop „Employees“: neuer Minen-Wähler
+
+**Source:** Felix, 2026-11-29 („am Laptop kann man bei den Workern nur bis zur 12. Mine auswählen, der Rest hackt ab; denk dir etwas Modernes, Einfaches und Cleanes aus“)
+**Decision:** Statt einer festen Reiter-Reihe (lief ab Mine 12 aus dem Fenster) gibt es oben eine Wähler-Leiste: ‹ / › zum Blättern, Erz-Icon, „MINE 20“, Erzname und „20 / 40“. Darunter eine waagerecht scrollbare Leiste mit runden Nummern-Chips für alle erreichbaren Minen; die gewählte Mine ist blau und wird automatisch in die Mitte gescrollt.
+**Affected systems:** LaptopController (Employees)
+
 ## D-122 – Handel Rucksack ↔ Rucksack, kinderfreundliches Handelsfenster
 
 **Source:** Felix, 2026-11-29 („beim Traden soll man Items aus dem Backpack in das Backpack vom anderen transferieren können, nicht vom Lager ins Lager; man kann nur so viel traden, wie ins andere Backpack passt; außerdem finde ich das Menü etwas schlecht, mach es mehr kinderfreundlich“)

@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.70.1 (2026-11-29) – Laptop Employees: neuer Minen-Wähler (D-123)
+
+| System | Dateien | Status |
+|---|---|---|
+| Minen-Auswahl bei den Workern: ‹ / › mit großer Anzeige der Mine + scrollbare Nummern-Leiste, alle Minen erreichbar | `LaptopController.luau` | TESTING_REQUIRED |
+
+Selbsttest (Play, Testprofil, 40 Minen frei): › wechselt zu Mine 02, Chip „20“ wählt Mine 20 (Chromium), Leiste scrollt 20 in die Mitte, Anzeige „20 / 40“. Testmodus danach aus.
+
 ## Version 0.70.0 (2026-11-29) – Handel Rucksack ↔ Rucksack, kinderfreundliches Fenster (D-122)
 
 | System | Dateien | Status |

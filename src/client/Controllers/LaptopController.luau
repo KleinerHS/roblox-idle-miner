@@ -34,6 +34,7 @@ local OfflineLogic = require(Shared.Util.OfflineLogic)
 
 local Net = require(script.Parent.Parent.Net)
 local Create = require(script.Parent.Parent.UI.Create)
+local OreIcon = require(script.Parent.Parent.UI.Components.OreIcon)
 local Strings = require(script.Parent.Parent.UI.Strings)
 local StateController = require(script.Parent.StateController)
 local PlotController = require(script.Parent.PlotController)
@@ -395,37 +396,131 @@ local function renderEmployees(snapshot: Types.StateSnapshot)
 		dynLabel(area, TEXT.NeedStorage, 15, C.amber, order)
 		order += 1
 	end
-	-- Minen-Auswahl
-	local tabs = Create("Frame", {
-		Size = UDim2.new(1, -8, 0, px(34)),
-		BackgroundTransparency = 1,
-		LayoutOrder = order,
-		Parent = area,
-	}, { Create("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, px(8)), SortOrder = Enum.SortOrder.LayoutOrder }) })
-	order += 1
-	local any = false
+	-- Minen-Auswahl (Felix 2026-11-29, D-123): statt fester Reiter-Reihe (ab Mine 12 abgeschnitten)
+	-- ein Wähler mit ‹ / › und großer Anzeige der gewählten Mine, darunter eine waagerecht
+	-- scrollbare Leiste mit allen erreichbaren Minen. Die gewählte Mine wird in die Mitte gescrollt.
+	local accessible: { any } = {}
 	for _, mine in Mines.List do
 		if Mines.IsAccessible(mine, snapshot.MiningLevel, snapshot.UnlockedMines) then
-			any = true
-			local active = mine.Id == selectedMine
-			local tab: TextButton = Create("TextButton", {
-				Size = UDim2.fromOffset(px(96), px(32)),
-				Font = Enum.Font.Gotham,
-				TextSize = px(14),
-				LayoutOrder = mine.Number,
-				Parent = tabs,
-			}, { Create("UICorner", { CornerRadius = UDim.new(0, 5) }) })
-			local id = mine.Id
-			bind(tab, Mines.Label(mine), function()
-				selectedMine = id
-				LaptopController.Render()
-			end, active)
+			table.insert(accessible, mine)
 		end
 	end
-	if not any then
+	if #accessible == 0 then
 		dynLabel(area, TEXT.NoMines, 15, C.muted, order)
 		return
 	end
+	local index = 1
+	for i, mine in accessible do
+		if mine.Id == selectedMine then
+			index = i
+		end
+	end
+	selectedMine = accessible[index].Id
+	local function select(i: number)
+		selectedMine = accessible[math.clamp(i, 1, #accessible)].Id
+		LaptopController.Render()
+	end
+	local current = accessible[index]
+	local currentOre = Materials.Get(current.OreId)
+	local picker = Create("Frame", {
+		Name = "MinePicker",
+		Size = UDim2.new(1, -8, 0, px(54)),
+		BackgroundColor3 = C.panel,
+		LayoutOrder = order,
+		Parent = area,
+	}, { Create("UICorner", { CornerRadius = UDim.new(0, px(10)) }), Create("UIStroke", { Color = C.line, Thickness = 1 }) })
+	order += 1
+	local function arrow(name: string, text: string, x: number, target: number)
+		local b: TextButton = Create("TextButton", {
+			Name = name,
+			AnchorPoint = Vector2.new(x, 0.5),
+			Position = UDim2.new(x, if x == 0 then px(6) else -px(6), 0.5, 0),
+			Size = UDim2.fromOffset(px(42), px(42)),
+			Font = Enum.Font.GothamBold,
+			TextSize = px(24),
+			Parent = picker,
+		}, { Create("UICorner", { CornerRadius = UDim.new(0, px(8)) }) })
+		bind(b, text, if target >= 1 and target <= #accessible then function()
+			select(target)
+		end else nil, true)
+	end
+	arrow("Prev", "‹", 0, index - 1)
+	arrow("Next", "›", 1, index + 1)
+	local icon = OreIcon.create(current.OreId, px(40))
+	icon.AnchorPoint = Vector2.new(0, 0.5)
+	icon.Position = UDim2.new(0, px(58), 0.5, 0)
+	icon.Parent = picker
+	Create("TextLabel", {
+		Position = UDim2.new(0, px(104), 0, px(6)),
+		Size = UDim2.new(1, -px(220), 0, px(24)),
+		BackgroundTransparency = 1,
+		Font = Enum.Font.GothamBold,
+		TextSize = px(19),
+		TextColor3 = C.text,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		Text = Mines.Label(current),
+		Parent = picker,
+	})
+	Create("TextLabel", {
+		Position = UDim2.new(0, px(104), 0, px(29)),
+		Size = UDim2.new(1, -px(220), 0, px(18)),
+		BackgroundTransparency = 1,
+		Font = Enum.Font.Gotham,
+		TextSize = px(14),
+		TextColor3 = C.muted,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		Text = if currentOre then currentOre.DisplayName else "",
+		Parent = picker,
+	})
+	Create("TextLabel", {
+		AnchorPoint = Vector2.new(1, 0.5),
+		Position = UDim2.new(1, -px(58), 0.5, 0),
+		Size = UDim2.fromOffset(px(64), px(24)),
+		BackgroundTransparency = 1,
+		Font = Enum.Font.Gotham,
+		TextSize = px(14),
+		TextColor3 = C.faint,
+		TextXAlignment = Enum.TextXAlignment.Right,
+		Text = `{index} / {#accessible}`,
+		Parent = picker,
+	})
+	-- Schnellwahl-Leiste (waagerecht scrollbar)
+	local chipW, chipGap = px(46), px(6)
+	local strip: ScrollingFrame = Create("ScrollingFrame", {
+		Name = "MineStrip",
+		Size = UDim2.new(1, -8, 0, px(40)),
+		BackgroundTransparency = 1,
+		BorderSizePixel = 0,
+		ScrollingDirection = Enum.ScrollingDirection.X,
+		ScrollBarThickness = px(4),
+		ScrollBarImageColor3 = C.line,
+		AutomaticCanvasSize = Enum.AutomaticSize.X,
+		CanvasSize = UDim2.new(),
+		LayoutOrder = order,
+		Parent = area,
+	}, { Create("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, chipGap), SortOrder = Enum.SortOrder.LayoutOrder }) })
+	order += 1
+	for i, mine in accessible do
+		local chip: TextButton = Create("TextButton", {
+			Name = `Mine{mine.Number}`,
+			Size = UDim2.fromOffset(chipW, px(32)),
+			Font = Enum.Font.GothamBold,
+			TextSize = px(14),
+			LayoutOrder = i,
+			Parent = strip,
+		}, { Create("UICorner", { CornerRadius = UDim.new(1, 0) }) })
+		local target = i
+		bind(chip, string.format("%02d", mine.Number), function()
+			select(target)
+		end, i == index)
+	end
+	-- gewählte Mine in die Mitte der Leiste scrollen
+	task.defer(function()
+		if strip.Parent then
+			local x = (index - 1) * (chipW + chipGap) + chipW / 2 - strip.AbsoluteSize.X / 2
+			strip.CanvasPosition = Vector2.new(math.max(0, x), 0)
+		end
+	end)
 	local mine = Mines.Get(selectedMine)
 	local ore = mine and Materials.Get(mine.OreId)
 	local buffer = snapshot.MineBuffers[selectedMine] or 0
