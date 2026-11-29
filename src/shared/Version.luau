@@ -4,6 +4,6 @@
 
 return {
 	Game = "Roblox Idle Miner",
-	Version = "0.70.2",
-	Phase = "Phase 21b – Drill-Manager-Terminal",
+	Version = "0.70.3",
+	Phase = "Phase 21c – Runde Kaufknöpfe",
 }

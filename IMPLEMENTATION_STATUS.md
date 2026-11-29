@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.70.3 (2026-11-29) – Runde Kaufknöpfe (D-125)
+
+| System | Dateien | Status |
+|---|---|---|
+| Claim-Knopf und alle Bau-/Upgrade-/Deko-Knöpfe am Boden rund statt eckig | `PlotService.luau`, `BuildingService.luau` | TESTING_REQUIRED |
+
+Selbsttest (Play, Testprofil): Claim-Knopf rund (Ø 10), Grundstück per Betreten übernommen; Bau-Knopf „BUILD OFFICE“ rund (Ø 7), per Betreten gekauft, Büro steht. Testmodus danach aus.
+
 ## Version 0.70.2 (2026-11-29) – Drill-Manager-Terminal (D-124)
 
 | System | Dateien | Status |

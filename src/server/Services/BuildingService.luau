@@ -172,8 +172,10 @@ local function createButton(state: PlotState, player: Player, id: string, onBuy:
 	button.Name = "BuyButton"
 	button.Anchored = true
 	button.CanCollide = false
-	button.Size = size
-	button.CFrame = plotCFrame(state.plot) * CFrame.new(position.X, LayoutConfig.HallFloorTop + size.Y / 2, position.Y)
+	-- runder Bodenknopf (Felix 2026-11-29, D-125): Zylinder, Achse senkrecht, Durchmesser = size.X
+	button.Shape = Enum.PartType.Cylinder
+	button.Size = Vector3.new(size.Y, size.X, size.Z)
+	button.CFrame = plotCFrame(state.plot) * CFrame.new(position.X, LayoutConfig.HallFloorTop + size.Y / 2, position.Y) * CFrame.Angles(0, 0, math.rad(90))
 	button.Material = Enum.Material.Neon
 	button.Color = COLOR_BUTTON_READY
 	button.Transparency = 0.15

@@ -93,8 +93,10 @@ local function makeClaimButton(plotId: number)
 	button.Name = "ClaimButton"
 	button.Anchored = true
 	button.CanCollide = false
-	button.Size = size
-	button.CFrame = PlotBuilder.getPlotCFrame(plotId) * CFrame.new(pos.X, LayoutConfig.GroundY + 1 + size.Y / 2, pos.Y)
+	-- runder Bodenknopf (Felix 2026-11-29, D-125): Zylinder, Achse senkrecht, Durchmesser = size.X
+	button.Shape = Enum.PartType.Cylinder
+	button.Size = Vector3.new(size.Y, size.X, size.Z)
+	button.CFrame = PlotBuilder.getPlotCFrame(plotId) * CFrame.new(pos.X, LayoutConfig.GroundY + 1 + size.Y / 2, pos.Y) * CFrame.Angles(0, 0, math.rad(90))
 	button.Material = Enum.Material.Neon
 	button.Color = CLAIM_COLOR
 	button.Transparency = 0.15

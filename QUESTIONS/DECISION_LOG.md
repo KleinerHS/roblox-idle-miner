@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-125 – Runde Kaufknöpfe am Boden
+
+**Source:** Felix, 2026-11-29 („die Kaufknöpfe auf dem Boden auf der ganzen Welt sollen rund sein“)
+**Decision:** Alle Bodenknöpfe (Claim-Knopf am Grundstück, Bau-, Upgrade- und Deko-Knöpfe in der Halle) sind jetzt runde Scheiben (Zylinder, Durchmesser = bisherige Kantenlänge 10 bzw. 7 Studs). Farben, Schild und Funktion unverändert.
+**Affected systems:** PlotService, BuildingService
+
 ## D-124 – Drill-Manager als richtiges Terminal
 
 **Source:** Felix, 2026-11-29 (Screenshot Mine Shaft: „der Drill-Manager soll auch schöner werden und es soll deutlich sein, dass man damit die Drills managt“)
