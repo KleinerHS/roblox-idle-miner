@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-121 – Starter-Büro: Türrahmen entfernt
+
+**Source:** Felix, 2026-11-29 (Screenshot Starter-Büro: „mach bitte den Türrahmen größer“ – „nur leicht“ – „und lösch den Türrahmen“)
+**Decision:** Der Türrahmen (Gruppe `DoorFrame` mit Rahmen, Zarge und Türblatt-Einsatz) am Wellblech-Büro `HallLayout.Office.StarterHut` ist gelöscht. Dadurch ist der Durchgang so breit wie die Wandöffnung (ca. 3,6 × 9 Studs). Die Öffnung selbst ist fest im Wand-Mesh; eine echte Vergrößerung bräuchte ein neues Modell (Rückfrage an Felix offen).
+**Affected systems:** HallLayout (Studio), Sicherung `assets/HallLayout.rbxm`
+
 ## D-120 – Spitzhacken-Wand: höhere Stufen leuchten, etwas größer
 
 **Source:** Felix, 2026-11-29 („die Spitzhacken auf den höheren Levels sollen auch leuchten, und du kannst sie noch minimal größer machen“)

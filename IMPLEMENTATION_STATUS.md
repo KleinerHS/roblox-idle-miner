@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.69.6 (2026-11-29) – Starter-Büro ohne Türrahmen (D-121)
+
+| System | Dateien | Status |
+|---|---|---|
+| Türrahmen am Starter-Büro (Wellblech-Container) gelöscht, Durchgang = volle Wandöffnung | Place: `HallLayout.Office.StarterHut` – **Place speichern!** Sicherung `assets/HallLayout.rbxm` (alte Sicherung minus `DoorFrame`, 5 Objekte; in Studio geladen und verglichen) | TESTING_REQUIRED |
+
+Hinweis: Das HallLayout in Studio enthält zusätzlich unveröffentlichte Änderungen einer anderen Arbeit (Lager-Terminal → DispatchDesk). Die sind bewusst **nicht** in dieser Sicherung.
+
 ## Version 0.69.5 (2026-11-29) – Spitzhacke in der Hand leuchtet, etwas größer (D-120)
 
 | System | Dateien | Status |
