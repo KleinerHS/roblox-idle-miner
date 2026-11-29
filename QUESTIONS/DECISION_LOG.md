@@ -6,8 +6,8 @@
 **Decision:**
 - An der Spitzhacken-Wand im Ausrüstungsladen bekommt jede Hacke mit Leucht-Element (ab Nature, Stufe 7) ein Licht in dessen Farbe am Kopf; je höher die Stufe, desto heller und weiter (Helligkeit 0,6–2,6, Reichweite 5–9).
 - Hacken an der Wand 4,1 → 4,4 Studs hoch, beide Reihen 0,2 tiefer, damit nichts an Kopfleiste oder Schilder stößt.
-- Betrifft nur die Ausstellung im Laden, nicht die Hacke in der Hand.
-**Affected systems:** EquipmentShopBuilder
+- Nachtrag (Felix: „ja, in der Hand auch“, Version 0.69.5): gleiches Leuchten auch an der Hacke in der Hand; Hand-Größe 1,04 → 1,12 der Vorlage. Die Leucht-Funktion liegt jetzt gemeinsam in `PickaxeModels.addGlow`.
+**Affected systems:** EquipmentShopBuilder, PickaxeModels, ToolBuilder
 
 ## D-119 – Schönere Schaufensterpuppen, Regalware nicht mehr in der Wand
 

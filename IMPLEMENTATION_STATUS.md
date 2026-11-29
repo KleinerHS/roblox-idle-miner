@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.69.5 (2026-11-29) – Spitzhacke in der Hand leuchtet, etwas größer (D-120)
+
+| System | Dateien | Status |
+|---|---|---|
+| Hacke in der Hand: ab Stufe 7 Licht in Akzentfarbe (wie an der Wand), Größe 1,04 → 1,12; Leucht-Funktion gemeinsam in `PickaxeModels.addGlow` | `PickaxeModels.luau`, `ToolBuilder.luau`, `EquipmentShopBuilder.luau` | TESTING_REQUIRED |
+
+Selbsttest (Play, Testprofil): Primal-King-Hacke ausgerüstet → Licht vorhanden, kein Teil verankert, Hacke sitzt normal in der Hand; Standard-Hacke ohne Licht. Testmodus danach aus.
+
 ## Version 0.69.4 (2026-11-29) – Spitzhacken-Wand leuchtet, etwas größer (D-120)
 
 | System | Dateien | Status |

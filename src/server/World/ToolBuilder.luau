@@ -13,7 +13,7 @@ local PickaxeModels = require(script.Parent.PickaxeModels)
 local ToolBuilder = {}
 
 -- Größe in der Hand relativ zur Vorlage und Haltepunkt (Anteil der Höhe von unten)
-local HAND_SCALE = 1.04
+local HAND_SCALE = 1.12 -- Felix 2026-11-29 (D-120): minimal größer, vorher 1.04
 local GRIP_HEIGHT = 0.22
 
 ToolBuilder.PickaxeToolName = "Pickaxe"
@@ -53,6 +53,8 @@ function ToolBuilder.buildPickaxe(def: Pickaxes.PickaxeDefinition): Tool
 		-- Kopf liegt in der Vorlage entlang X, im Griff zeigt er wie beim Platzhalter nach vorne/hinten (Z)
 		handle.CFrame = bottom * CFrame.new(0, h * GRIP_HEIGHT, 0) * CFrame.Angles(0, math.rad(90), 0)
 		handle.Parent = tool
+		-- höhere Stufen leuchten auch in der Hand (D-120); Lichtträger wird unten mitgeschweißt
+		PickaxeModels.addGlow(model, def)
 		for _, d in model:GetDescendants() do
 			if d:IsA("BasePart") then
 				d.Anchored = false
