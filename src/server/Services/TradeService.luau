@@ -1,6 +1,7 @@
 --!strict
 -- Direkter Handel zwischen Spielern (docs/13 §5–12, §19–21). Handelbar: Materialien aus dem
--- Firmenlager (Erze, Barren) und unplatzierte Drills. Ablauf:
+-- Rucksack, sie landen im Rucksack des anderen (Felix 2026-11-29, D-122: nicht mehr Lager ↔ Lager,
+-- keine Drills). Es geht nur so viel, wie in den anderen Rucksack passt. Ablauf:
 --   Anfrage (Prompt "Trade" am anderen Spieler) → Annahme → Fenster → beide stellen Angebote
 --   → beide sperren (LOCK) → kurze Bestätigungsphase → beide bestätigen → atomarer Tausch.
 -- Jede Angebotsänderung setzt Sperren und Bestätigungen beider Seiten zurück (§7).
@@ -16,9 +17,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local GameConfig = require(Shared.Config.GameConfig)
 local Materials = require(Shared.Definitions.Materials)
+local Backpacks = require(Shared.Definitions.Backpacks)
 local Types = require(Shared.Types)
 local Result = require(Shared.Util.Result)
-local CrateLogic = require(Shared.Util.CrateLogic)
 local Log = require(Shared.Util.Log)
 
 local DataService = require(script.Parent.DataService)
@@ -29,7 +30,7 @@ local CFG = GameConfig.Trade
 
 local TradeService = {}
 
-type Offer = { Materials: { [string]: number }, Drills: { [string]: boolean } }
+type Offer = { Materials: { [string]: number } }
 type Session = {
 	id: string,
 	a: Player,
@@ -59,15 +60,31 @@ local function other(session: Session, player: Player): Player
 	return if session.a == player then session.b else session.a
 end
 
--- Angebot für die Anzeige (Drill-Instanzen mit Typ)
-local function offerView(owner: Player, offer: Offer): { Materials: { [string]: number }, Drills: { { Id: string, Type: string } } }
-	local data = DataService.Get(owner)
-	local drills = {}
-	for id in offer.Drills do
-		local record = data and data.Machines.Drills[id]
-		table.insert(drills, { Id = id, Type = if record then record.Type else "?" })
+local function sumMaterials(m: { [string]: number }): number
+	local total = 0
+	for _, n in m do
+		total += n
 	end
-	return { Materials = table.clone(offer.Materials), Drills = drills }
+	return total
+end
+
+local function backpackCapacity(data: Types.PlayerData): number
+	local def = Backpacks.Get(data.Equipment.EquippedBackpack)
+	return if def then def.Capacity else 0
+end
+
+-- Wie viel kann dieser Spieler insgesamt bekommen? Freier Platz plus das, was er selbst abgibt.
+local function roomFor(owner: Player, ownOffer: Offer): number
+	local data = DataService.Get(owner)
+	if not data then
+		return 0
+	end
+	return math.max(0, backpackCapacity(data) - sumMaterials(data.Backpack) + sumMaterials(ownOffer.Materials))
+end
+
+-- Angebot für die Anzeige
+local function offerView(offer: Offer): { Materials: { [string]: number } }
+	return { Materials = table.clone(offer.Materials) }
 end
 
 local function push(session: Session)
@@ -77,8 +94,11 @@ local function push(session: Session)
 		RemoteService.FireClient("TradeUpdate", me, {
 			TradeId = session.id,
 			PartnerName = them.DisplayName,
-			Mine = offerView(me, session.offers[me]),
-			Theirs = offerView(them, session.offers[them]),
+			Mine = offerView(session.offers[me]),
+			Theirs = offerView(session.offers[them]),
+			-- so viel passt höchstens in den jeweiligen Rucksack (D-122)
+			MyRoom = roomFor(me, session.offers[me]),
+			TheirRoom = roomFor(them, session.offers[them]),
 			MyLocked = session.locked[me] == true,
 			TheirLocked = session.locked[them] == true,
 			MyConfirmed = session.confirmed[me] == true,
@@ -109,7 +129,7 @@ local function resetLocks(session: Session)
 	session.lockedAt = nil
 end
 
--- Prüft ein Angebot gegen den aktuellen Bestand (§8)
+-- Prüft ein Angebot gegen den aktuellen Rucksack (§8, D-122)
 local function validateOffer(owner: Player, offer: Offer): string?
 	local data = DataService.Get(owner)
 	if not data then
@@ -120,37 +140,11 @@ local function validateOffer(owner: Player, offer: Offer): string?
 		if Materials.Get(id) and not Materials.IsTradable(id) then
 			return Result.Codes.NOT_AVAILABLE
 		end
-		if not Materials.Get(id) or n < 1 or n % 1 ~= 0 or (data.Storage.Items[id] or 0) < n then
-			return Result.Codes.NOT_OWNED
-		end
-	end
-	for id in offer.Drills do
-		local record = data.Machines.Drills[id]
-		if not record or record.MineId ~= nil then
+		if not Materials.Get(id) or n < 1 or n % 1 ~= 0 or (data.Backpack[id] or 0) < n then
 			return Result.Codes.NOT_OWNED
 		end
 	end
 	return nil
-end
-
-local function sumMaterials(m: { [string]: number }): number
-	local total = 0
-	for _, n in m do
-		total += n
-	end
-	return total
-end
-
--- Passt der Tausch ins Kisten-Lager des Empfängers (D-037)? Abgaben werden zuerst abgezogen.
-local function fitsAfterTrade(data: Types.PlayerData, giving: { [string]: number }, receiving: { [string]: number }): boolean
-	local items: { [string]: number } = table.clone(data.Storage.Items)
-	for id, n in giving do
-		items[id] = (items[id] or 0) - n
-		if items[id] <= 0 then
-			items[id] = nil
-		end
-	end
-	return CrateLogic.fits(items, data.Storage.Crates, receiving)
 end
 
 -- Atomarer Tausch (§8, §20): alles erneut prüfen, dann beide Profile ohne Yield ändern
@@ -170,41 +164,27 @@ local function execute(session: Session): (boolean, string?)
 	if not (dataA and dataB) then
 		return false, Result.Codes.DATA_NOT_LOADED
 	end
-	-- Empfänger braucht ein Lager mit Platz für die Materialien
+	-- Alles muss in den Rucksack des Empfängers passen (eigene Abgaben schaffen Platz, D-122)
 	local toB, toA = sumMaterials(session.offers[a].Materials), sumMaterials(session.offers[b].Materials)
-	if toB > 0 and (not dataB.Buildings.build_storage or not fitsAfterTrade(dataB, session.offers[b].Materials, session.offers[a].Materials)) then
-		return false, Result.Codes.STORAGE_FULL
-	end
-	if toA > 0 and (not dataA.Buildings.build_storage or not fitsAfterTrade(dataA, session.offers[a].Materials, session.offers[b].Materials)) then
-		return false, Result.Codes.STORAGE_FULL
+	if toB > roomFor(b, session.offers[b]) or toA > roomFor(a, session.offers[a]) then
+		return false, Result.Codes.TRADE_NO_ROOM
 	end
 
 	local log = { TradeId = session.id, A = a.UserId, B = b.UserId, Time = os.time(), FromA = {}, FromB = {} }
 	local function transfer(from: Player, to: Player, offer: Offer, entry: { [string]: any })
-		-- Drills behalten ihren Typ, bekommen beim Empfänger eine neue, dort eindeutige Instanz-ID
-		local moved: { { Type: string, Level: number? } } = {}
+		-- Rucksack → Rucksack (D-122)
 		DataService.Mutate(from, function(d)
 			for id, n in offer.Materials do
-				d.Storage.Items[id] -= n
-				if d.Storage.Items[id] <= 0 then
-					d.Storage.Items[id] = nil
+				d.Backpack[id] -= n
+				if d.Backpack[id] <= 0 then
+					d.Backpack[id] = nil
 				end
-			end
-			for id in offer.Drills do
-				table.insert(moved, { Type = d.Machines.Drills[id].Type, Level = d.Machines.Drills[id].Level })
-				table.insert(entry, `drill {id} ({d.Machines.Drills[id].Type})`)
-				d.Machines.Drills[id] = nil
 			end
 		end)
 		DataService.Mutate(to, function(d)
 			for id, n in offer.Materials do
-				d.Storage.Items[id] = (d.Storage.Items[id] or 0) + n
+				d.Backpack[id] = (d.Backpack[id] or 0) + n
 				table.insert(entry, `{id} x{n}`)
-			end
-			for _, m in moved do
-				d.Machines.Seq += 1
-				local newId = `d{d.Machines.Seq}`
-				d.Machines.Drills[newId] = { Id = newId, Type = m.Type, Level = m.Level }
 			end
 		end)
 	end
@@ -276,7 +256,7 @@ local function respond(player: Player, requestId: unknown, accept: unknown)
 		id = HttpService:GenerateGUID(false),
 		a = req.from,
 		b = player,
-		offers = { [req.from] = { Materials = {}, Drills = {} }, [player] = { Materials = {}, Drills = {} } },
+		offers = { [req.from] = { Materials = {} }, [player] = { Materials = {} } },
 		locked = {},
 		confirmed = {},
 		lockedAt = nil,
@@ -288,16 +268,16 @@ local function respond(player: Player, requestId: unknown, accept: unknown)
 	return Result.ok(true)
 end
 
--- Komplettes eigenes Angebot setzen: (materials: {[id]=n}, drillIds: {string})
-local function setOffer(player: Player, materials: unknown, drillIds: unknown)
+-- Komplettes eigenes Angebot setzen: (materials: {[id]=n})
+local function setOffer(player: Player, materials: unknown)
 	local session = sessions[player]
 	if not session then
 		return Result.err(Result.Codes.NOT_AVAILABLE)
 	end
-	if typeof(materials) ~= "table" or typeof(drillIds) ~= "table" then
+	if typeof(materials) ~= "table" then
 		return Result.err(Result.Codes.INVALID_ARGUMENT)
 	end
-	local offer: Offer = { Materials = {}, Drills = {} }
+	local offer: Offer = { Materials = {} }
 	local count = 0
 	for id, n in materials :: { [any]: any } do
 		count += 1
@@ -306,16 +286,14 @@ local function setOffer(player: Player, materials: unknown, drillIds: unknown)
 		end
 		offer.Materials[id] = n
 	end
-	for _, id in drillIds :: { any } do
-		count += 1
-		if count > 60 or typeof(id) ~= "string" then
-			return Result.err(Result.Codes.INVALID_ARGUMENT)
-		end
-		offer.Drills[id] = true
-	end
 	local code = validateOffer(player, offer)
 	if code then
 		return Result.err(code)
+	end
+	-- nur so viel, wie in den Rucksack des anderen passt (D-122)
+	local partner = other(session, player)
+	if sumMaterials(offer.Materials) > roomFor(partner, session.offers[partner]) then
+		return Result.err(Result.Codes.TRADE_NO_ROOM)
 	end
 	session.offers[player] = offer
 	resetLocks(session) -- jede Änderung setzt Bestätigungen zurück (§7)

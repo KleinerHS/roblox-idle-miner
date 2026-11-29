@@ -21,6 +21,8 @@ local Codes = table.freeze({
 	OUT_OF_STOCK = "OUT_OF_STOCK",
 	-- Spawnplatz vor dem Laden ist von fremden Fahrzeugen belegt (D-117)
 	SPAWN_BLOCKED = "SPAWN_BLOCKED",
+	-- Handel: passt nicht in den Rucksack des Empfängers (D-122)
+	TRADE_NO_ROOM = "TRADE_NO_ROOM",
 	NOT_AVAILABLE = "NOT_AVAILABLE",
 	ALREADY_DONE = "ALREADY_DONE",
 	NAME_INVALID = "NAME_INVALID",

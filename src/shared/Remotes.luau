@@ -126,15 +126,16 @@ local Remotes: { [string]: RemoteDefinition } = {
 	TradeRequestReceived = { Kind = "Event", Direction = "ServerToClient" },
 	-- Anfrage beantworten: (requestId: string, accept: boolean) -> Result
 	TradeRespond = { Kind = "Function", Direction = "ClientToServer", RateLimit = { Count = 6, Window = 10 } },
-	-- Eigenes Angebot setzen: (materials: {[id]=n}, drillIds: {string}) -> Result
-	TradeSetOffer = { Kind = "Function", Direction = "ClientToServer", RateLimit = { Count = 15, Window = 10 } },
+	-- Eigenes Angebot aus dem Rucksack setzen (D-122): (materials: {[id]=n}) -> Result
+	-- (höheres Limit: Kinder tippen +1 schnell hintereinander)
+	TradeSetOffer = { Kind = "Function", Direction = "ClientToServer", RateLimit = { Count = 30, Window = 10 } },
 	-- Angebot sperren/entsperren: (locked: boolean) -> Result
 	TradeLock = { Kind = "Function", Direction = "ClientToServer", RateLimit = { Count = 10, Window = 10 } },
 	-- Bestätigen (nach der kurzen Bestätigungsphase): () -> Result<boolean>
 	TradeConfirm = { Kind = "Function", Direction = "ClientToServer", RateLimit = { Count = 6, Window = 10 } },
 	-- Abbrechen: () -> Result
 	TradeCancel = { Kind = "Function", Direction = "ClientToServer", RateLimit = { Count = 6, Window = 10 } },
-	-- Zustand der Sitzung an beide: { TradeId, PartnerName, Mine, Theirs, MyLocked, TheirLocked, MyConfirmed, TheirConfirmed, ConfirmIn }
+	-- Zustand der Sitzung an beide: { TradeId, PartnerName, Mine, Theirs, MyLocked, TheirLocked, MyConfirmed, TheirConfirmed, ConfirmIn, MyRoom, TheirRoom }
 	TradeUpdate = { Kind = "Event", Direction = "ServerToClient" },
 	-- Sitzung beendet: { Reason: "Completed" | "Cancelled" }
 	TradeClosed = { Kind = "Event", Direction = "ServerToClient" },

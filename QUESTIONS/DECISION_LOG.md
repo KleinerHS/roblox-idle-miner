@@ -1,5 +1,15 @@
 # Decision Log
 
+## D-122 – Handel Rucksack ↔ Rucksack, kinderfreundliches Handelsfenster
+
+**Source:** Felix, 2026-11-29 („beim Traden soll man Items aus dem Backpack in das Backpack vom anderen transferieren können, nicht vom Lager ins Lager; man kann nur so viel traden, wie ins andere Backpack passt; außerdem finde ich das Menü etwas schlecht, mach es mehr kinderfreundlich“)
+**Decision:**
+- Gehandelt werden Erze/Barren aus dem **Rucksack**, sie landen im Rucksack des anderen. Das Firmenlager ist nicht mehr beteiligt. Drills sind nicht mehr handelbar (sie liegen nicht im Rucksack).
+- Obergrenze: freier Platz im Rucksack des Empfängers plus das, was er selbst abgibt. Geprüft beim Hinzufügen (Client und Server) und noch einmal direkt vor dem Tausch. Meldung „That doesn't fit in the other backpack!“.
+- Neues Fenster: orange Kopfzeile „TRADE WITH NAME“ mit rotem X, Sprechblase mit dem nächsten Schritt, große Karten „YOU GIVE“ (blau) und „YOU GET“ (grün) mit Erz-Kacheln und READY-Abzeichen, Zeile „Fits in their backpack: N more“, eigener Rucksack als Kachel-Raster mit +1 / +10 / ALL; Antippen einer eigenen Kachel nimmt sie heraus. Knöpfe „I'M READY“ und „TRADE!“ (mit Countdown). Anfrage-Fenster mit „YES!“ / „NO“. Runde Schrift (FredokaOne), helle Farben.
+- Ablauf und Sicherheit unverändert: jede Änderung setzt READY zurück, kurze Wartezeit nach beidseitigem READY, Tausch atomar, kein XP.
+**Affected systems:** TradeService, TradeController, Strings, Result (`TRADE_NO_ROOM`), Remotes (Limit TradeSetOffer 15 → 30 / 10 s)
+
 ## D-121 – Starter-Büro: Türrahmen entfernt
 
 **Source:** Felix, 2026-11-29 (Screenshot Starter-Büro: „mach bitte den Türrahmen größer“ – „nur leicht“ – „und lösch den Türrahmen“)

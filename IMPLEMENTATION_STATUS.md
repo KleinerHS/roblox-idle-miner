@@ -1,5 +1,14 @@
 # Implementation Status
 
+## Version 0.70.0 (2026-11-29) – Handel Rucksack ↔ Rucksack, kinderfreundliches Fenster (D-122)
+
+| System | Dateien | Status |
+|---|---|---|
+| Handel: Materialien aus dem Rucksack in den Rucksack des anderen, max. so viel wie dort Platz ist (Server prüft beim Hinzufügen und vor dem Tausch); keine Drills, kein Lager | `TradeService.luau`, `Result.luau` (`TRADE_NO_ROOM`), `Remotes.luau` | TESTING_REQUIRED |
+| Neues, kinderfreundliches Handelsfenster (große Karten YOU GIVE / YOU GET, Rucksack-Kacheln mit +1/+10/ALL, Platz-Anzeige, I'M READY / TRADE!) | `TradeController.luau`, `Strings.luau` | TESTING_REQUIRED |
+
+Selbsttest (Play, Testprofil): Fenster mit Test-Daten geöffnet und per Screenshot geprüft (Kacheln, READY-Abzeichen, Platz-Anzeige, Countdown). Ein echter Tausch braucht zwei Spieler und ist noch **nicht** getestet (Studio: Test → 2 Spieler starten). Testmodus danach aus.
+
 ## Version 0.69.6 (2026-11-29) – Starter-Büro ohne Türrahmen (D-121)
 
 | System | Dateien | Status |
