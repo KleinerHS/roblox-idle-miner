@@ -1,5 +1,11 @@
 # Implementation Status
 
+## Version 0.70.4 (2026-11-29) – Showroom-Drills im Drill-Shop gedreht (D-126)
+
+| System | Dateien | Status |
+|---|---|---|
+| Deko-Drills auf den zwei runden Podesten vorne im Drill-Shop um 180° gedreht | `MachineShopBuilder.luau` | TESTING_REQUIRED |
+
 ## Version 0.70.3 (2026-11-29) – Runde Kaufknöpfe (D-125)
 
 | System | Dateien | Status |
