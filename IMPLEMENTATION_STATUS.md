@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.69.4 (2026-11-29) – Spitzhacken-Wand leuchtet, etwas größer (D-120)
+
+| System | Dateien | Status |
+|---|---|---|
+| Spitzhacken-Wand: Hacken ab Stufe 7 leuchten in ihrer Akzentfarbe (höher = heller), alle Hacken 4,1 → 4,4 Studs | `EquipmentShopBuilder.luau` | TESTING_REQUIRED |
+
+Selbsttest (Edit-Vorschau): 19 Hacken mit Licht, Farbschein auf Wand sichtbar, keine Überschneidung mit Kopfleiste oder Schildern.
+
 ## Version 0.69.3 (2026-11-29) – Schönere Schaufensterpuppen, Regal-Fix (D-119)
 
 | System | Dateien | Status |

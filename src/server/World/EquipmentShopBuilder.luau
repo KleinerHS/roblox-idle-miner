@@ -89,6 +89,42 @@ local function displayBackpack(parent: Instance, cf: CFrame, tier: number)
 	part(parent, "Pocket", Vector3.new(1 * s, 0.7 * s, 0.3), cf * CFrame.new(0, 0.7 * s, -0.55 * s), color:Lerp(Color3.new(0, 0, 0), 0.15), Enum.Material.Fabric)
 end
 
+-- Höhere Spitzhacken leuchten an der Wand (Felix 2026-11-29, D-120): jede Hacke mit Leucht-
+-- Element (ab Nature) bekommt ein Licht in dessen Farbe, je höher die Stufe, desto heller.
+local function addGlow(m: Model, tier: number, count: number)
+	local neon: BasePart? = nil
+	for _, d in m:GetDescendants() do
+		if d:IsA("BasePart") and d.Material == Enum.Material.Neon then
+			neon = d
+			break
+		end
+	end
+	if not neon then
+		return
+	end
+	local cf, size = m:GetBoundingBox()
+	local anchor = Instance.new("Part")
+	anchor.Name = "GlowAnchor"
+	anchor.Anchored = true
+	anchor.CanCollide = false
+	anchor.CanQuery = false
+	anchor.CanTouch = false
+	anchor.CastShadow = false
+	anchor.Transparency = 1
+	anchor.Size = Vector3.new(0.2, 0.2, 0.2)
+	-- obere Hälfte (Kopf)
+	anchor.CFrame = cf * CFrame.new(0, size.Y * 0.2, 0)
+	anchor.Parent = m
+	local t = math.clamp(tier / count, 0, 1)
+	local light = Instance.new("PointLight")
+	light.Name = "Glow"
+	light.Color = neon.Color
+	light.Range = 5 + 4 * t
+	light.Brightness = 0.6 + 2 * t
+	light.Shadows = false
+	light.Parent = anchor
+end
+
 function EquipmentShopBuilder.build(parent: Instance): Model
 	local cfg = LayoutConfig.EquipmentShop
 	local center = LayoutConfig.MapCenter
@@ -328,8 +364,9 @@ function EquipmentShopBuilder.build(parent: Instance): Model
 	local count = #Pickaxes.List
 	local perRow = math.ceil(count / 2)
 	local spacing = math.min(7, (W - 14) / perRow)
-	local rowBase = { 9.2, 3.6 } -- Unterkante der Hacke je Reihe
-	local rowHeight = 4.1
+	-- etwas größer (Felix 2026-11-29, D-120: 4.1 → 4.4), Reihen dafür leicht tiefer
+	local rowBase = { 9.0, 3.4 } -- Unterkante der Hacke je Reihe
+	local rowHeight = 4.4
 	for i, def in Pickaxes.List do
 		local row = if i <= perRow then 1 else 2
 		local inRow = if row == 1 then perRow else count - perRow
@@ -342,7 +379,10 @@ function EquipmentShopBuilder.build(parent: Instance): Model
 		holder.Parent = racks
 		-- Kopf zeigt vom Gang aus gesehen nach rechts oben
 		local cf = o * CFrame.new(x, y + 0.6, D / 2 - t - 1.1) * CFrame.Angles(0, math.rad(180), 0) * CFrame.Angles(0, 0, math.rad(-8))
-		if not PickaxeModels.place(def, holder, cf, rowHeight) then
+		local placed = PickaxeModels.place(def, holder, cf, rowHeight)
+		if placed then
+			addGlow(placed, i, count)
+		else
 			displayPickaxe(holder, o * CFrame.new(x, y + 2.4, D / 2 - t - 1) * CFrame.Angles(0, 0, math.rad(12)), def.HeadColor, 1.1)
 		end
 		local tag = part(holder, "Tag", Vector3.new(spacing - 0.6, 0.6, 0.1), o * CFrame.new(x, y + 0.1, D / 2 - t - 0.8), WHITE, Enum.Material.SmoothPlastic)

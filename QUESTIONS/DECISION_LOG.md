@@ -1,5 +1,14 @@
 # Decision Log
 
+## D-120 – Spitzhacken-Wand: höhere Stufen leuchten, etwas größer
+
+**Source:** Felix, 2026-11-29 („die Spitzhacken auf den höheren Levels sollen auch leuchten, und du kannst sie noch minimal größer machen“)
+**Decision:**
+- An der Spitzhacken-Wand im Ausrüstungsladen bekommt jede Hacke mit Leucht-Element (ab Nature, Stufe 7) ein Licht in dessen Farbe am Kopf; je höher die Stufe, desto heller und weiter (Helligkeit 0,6–2,6, Reichweite 5–9).
+- Hacken an der Wand 4,1 → 4,4 Studs hoch, beide Reihen 0,2 tiefer, damit nichts an Kopfleiste oder Schilder stößt.
+- Betrifft nur die Ausstellung im Laden, nicht die Hacke in der Hand.
+**Affected systems:** EquipmentShopBuilder
+
 ## D-119 – Schönere Schaufensterpuppen, Regalware nicht mehr in der Wand
 
 **Source:** Felix, 2026-11-29 (Screenshot Ausrüstungsladen: „diese Rüstungsständer müssen noch schöner werden, clean, etwas besser als das, aber nicht komplett realistisch“; „beim Regal im Hintergrund ist eine Box in der Wand vom Regal“)
