@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.70.2 (2026-11-29) – Drill-Manager-Terminal (D-124)
+
+| System | Dateien | Status |
+|---|---|---|
+| Drill-Manager an jedem Mining-Slot: Terminal mit Bildschirm „DRILL MANAGER“ statt Pfosten, Prompt „Manage Drills“ | `MineShaftBuilder.luau` | TESTING_REQUIRED |
+
+Selbsttest (Edit, Test-Mine aufgebaut): Screenshot des Terminals, beide Terminals schauen zur Raummitte, keine Überschneidung mit anderen Teilen; Test-Mine danach gelöscht.
+
 ## Version 0.70.1 (2026-11-29) – Laptop Employees: neuer Minen-Wähler (D-123)
 
 | System | Dateien | Status |

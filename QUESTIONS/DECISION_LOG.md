@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-124 – Drill-Manager als richtiges Terminal
+
+**Source:** Felix, 2026-11-29 (Screenshot Mine Shaft: „der Drill-Manager soll auch schöner werden und es soll deutlich sein, dass man damit die Drills managt“)
+**Decision:** Der schwarze Pfosten mit gelber Kappe an jedem Mining-Slot ist ersetzt durch ein Bedienpult: Fuß mit gelber Kante, dunkle Säule mit gelbem Band, schräges Pult mit drei Leuchtknöpfen, Bildschirm „DRILL MANAGER“ (Zahnrad, „Place · Upgrade / Remove drills“, „MINING SLOT n“), grüne Statuslampe, darüber schwebende Schrift „Drill Manager“. Prompt jetzt „Manage Drills“ / „Drill Manager · Slot n“. Steht an der Stelle des alten Pfostens und schaut zur Raummitte. Funktion unverändert.
+**Affected systems:** MineShaftBuilder
+
 ## D-123 – Laptop „Employees“: neuer Minen-Wähler
 
 **Source:** Felix, 2026-11-29 („am Laptop kann man bei den Workern nur bis zur 12. Mine auswählen, der Rest hackt ab; denk dir etwas Modernes, Einfaches und Cleanes aus“)

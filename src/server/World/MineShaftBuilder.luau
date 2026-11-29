@@ -80,6 +80,88 @@ local function wallCFrame(o: CFrame, wall: Wall, t: number, y: number, inset: nu
 	return o * CFrame.lookAt(pos, pos + wall.inward)
 end
 
+-- Drill-Terminal am Mining-Slot (Felix 2026-11-29, D-124): ersetzt den schlichten Pfosten aus
+-- dem Layout durch ein Bedienpult mit Bildschirm „DRILL MANAGER“, damit klar ist, dass man hier
+-- die Drills des Slots verwaltet. `floor` = Bodenpunkt, Vorderseite (-Z) zeigt zur Raummitte.
+-- Gibt den Teil zurück, an dem der Prompt sitzt.
+local TERM_DARK = Color3.fromRGB(38, 40, 46)
+local TERM_STEEL = Color3.fromRGB(92, 98, 108)
+local TERM_SCREEN = Color3.fromRGB(16, 26, 40)
+local TERM_GREEN = Color3.fromRGB(90, 230, 120)
+
+local function buildDrillTerminal(folder: Instance, floor: CFrame, slotIndex: number): BasePart
+	local m = Instance.new("Model")
+	m.Name = `DrillTerminal{slotIndex}`
+	m.Parent = folder
+	local function p(name: string, size: Vector3, cf: CFrame, color: Color3, material: Enum.Material): Part
+		return part(m, name, size, floor * cf, color, material)
+	end
+	-- Fuß mit gelb-schwarzer Kante
+	p("Foot", Vector3.new(2.6, 0.24, 2), CFrame.new(0, 0.12, 0), TERM_DARK, Enum.Material.DiamondPlate)
+	p("FootTrim", Vector3.new(2.66, 0.08, 2.06), CFrame.new(0, 0.26, 0), YELLOW, Enum.Material.SmoothPlastic).CanCollide = false
+	-- Säule
+	p("Body", Vector3.new(1.5, 2.5, 1.1), CFrame.new(0, 1.55, 0.15), TERM_DARK, Enum.Material.Metal)
+	p("BodyBand", Vector3.new(1.54, 0.28, 1.14), CFrame.new(0, 2.2, 0.15), YELLOW, Enum.Material.SmoothPlastic).CanCollide = false
+	for i, y in { 0.75, 1.15 } do
+		p(`Vent{i}`, Vector3.new(1, 0.08, 0.04), CFrame.new(0, y, -0.42), TERM_STEEL, Enum.Material.Metal).CanCollide = false
+	end
+	-- Schräges Pult mit drei Knöpfen
+	local desk = CFrame.new(0, 2.95, -0.1) * CFrame.Angles(math.rad(-22), 0, 0)
+	p("Desk", Vector3.new(2.1, 0.22, 1.4), desk, TERM_STEEL, Enum.Material.Metal)
+	for i, c in { Color3.fromRGB(90, 220, 120), YELLOW, Color3.fromRGB(230, 80, 70) } do
+		local b = p(`Button{i}`, Vector3.new(0.12, 0.26, 0.26), desk * CFrame.new(-0.55 + (i - 1) * 0.55, 0.14, 0.15) * CFrame.Angles(0, 0, math.rad(90)), c, Enum.Material.Neon)
+		b.Shape = Enum.PartType.Cylinder
+		b.CanCollide = false
+	end
+	-- Bildschirm (leicht nach hinten geneigt) mit Rahmen
+	local screenCF = CFrame.new(0, 4.25, 0.45) * CFrame.Angles(math.rad(10), 0, 0)
+	p("ScreenFrame", Vector3.new(2.5, 1.7, 0.18), screenCF * CFrame.new(0, 0, 0.05), TERM_DARK, Enum.Material.Metal)
+	local screen = p("Screen", Vector3.new(2.3, 1.5, 0.06), screenCF * CFrame.new(0, 0, -0.06), TERM_SCREEN, Enum.Material.SmoothPlastic)
+	screen.CanCollide = false
+	p("ScreenMount", Vector3.new(0.3, 0.9, 0.3), CFrame.new(0, 3.35, 0.55), TERM_DARK, Enum.Material.Metal).CanCollide = false
+	-- Statuslampe oben
+	local lamp = p("StatusLamp", Vector3.new(0.3, 0.3, 0.3), screenCF * CFrame.new(0, 0.95, 0), TERM_GREEN, Enum.Material.Neon)
+	lamp.Shape = Enum.PartType.Ball
+	lamp.CanCollide = false
+	local glow = Instance.new("PointLight")
+	glow.Color = TERM_GREEN
+	glow.Range = 6
+	glow.Brightness = 0.8
+	glow.Shadows = false
+	glow.Parent = lamp
+
+	local gui = Instance.new("SurfaceGui")
+	gui.Name = "Display"
+	gui.Face = Enum.NormalId.Front
+	gui.CanvasSize = Vector2.new(460, 300)
+	gui.LightInfluence = 0
+	gui.Brightness = 1.4
+	gui.MaxDistance = 60
+	gui.Parent = screen
+	local bar = Instance.new("Frame")
+	bar.Size = UDim2.new(1, 0, 0, 74)
+	bar.BackgroundColor3 = YELLOW
+	bar.BorderSizePixel = 0
+	bar.Parent = gui
+	local function text(parent: Instance, t: string, pos: UDim2, size: UDim2, color: Color3, bold: boolean)
+		local l = Instance.new("TextLabel")
+		l.BackgroundTransparency = 1
+		l.Position = pos
+		l.Size = size
+		l.Font = if bold then Enum.Font.GothamBlack else Enum.Font.GothamBold
+		l.TextScaled = true
+		l.TextColor3 = color
+		l.Text = t
+		l.Parent = parent
+		return l
+	end
+	text(bar, "DRILL MANAGER", UDim2.fromOffset(16, 10), UDim2.new(1, -32, 1, -20), TERM_DARK, true)
+	text(gui, "⚙", UDim2.fromOffset(18, 92), UDim2.fromOffset(120, 120), YELLOW, true)
+	text(gui, "Place · Upgrade\nRemove drills", UDim2.fromOffset(150, 98), UDim2.new(1, -166, 0, 110), Color3.fromRGB(235, 240, 245), false)
+	text(gui, `MINING SLOT {slotIndex}`, UDim2.new(0, 16, 1, -66), UDim2.new(1, -32, 0, 48), TERM_GREEN, false)
+	return screen
+end
+
 -- Abbauplatz-Funktion (Geometrie kommt aus MineShaftLayout): unsichtbare Abbauzone, Prompt
 -- zum Verwalten des Slots, schwebende Beschriftung.
 local function buildSlotGameplay(model: Model, o: CFrame, slotIndex: number, plotId: number)
@@ -102,14 +184,30 @@ local function buildSlotGameplay(model: Model, o: CFrame, slotIndex: number, plo
 	-- sitzt an einem kleinen Pfosten im Raum vor dem Slot, nicht an der Wand.
 	-- Beschriftung als schwebende Schrift über dem Stützrahmen statt Schild (wie in der Halle)
 	FloatingText.title(folder, `SlotSign{slotIndex}`, wallCFrame(o, wall, t0, TIMBER_HEIGHT + 4.6, 4), `Mining Slot {slotIndex}`, 1.8, YELLOW).CanQuery = false
-	local promptPart = part(folder, `SlotPromptPart{slotIndex}`, Vector3.new(1, 1, 1), wallCFrame(o, wall, t0 - 9.5, 3, 11), Color3.new(1, 1, 1), Enum.Material.SmoothPlastic)
+	-- Pfosten aus dem Layout durch das Drill-Terminal ersetzen (D-124)
+	local post = folder:FindFirstChild(`SlotPost{slotIndex}`)
+	local postCap = folder:FindFirstChild(`SlotPostCap{slotIndex}`)
+	local floorPos = if post and post:IsA("BasePart")
+		then post.Position - Vector3.new(0, post.Size.Y / 2, 0)
+		else (wallCFrame(o, wall, t0 - 9.5, 0, 11)).Position
+	if post then
+		post:Destroy()
+	end
+	if postCap then
+		postCap:Destroy()
+	end
+	local center = o.Position
+	local terminalFloor = CFrame.lookAt(floorPos, Vector3.new(center.X, floorPos.Y, center.Z))
+	local screen = buildDrillTerminal(folder, terminalFloor, slotIndex)
+	FloatingText.title(folder, `DrillManagerSign{slotIndex}`, terminalFloor * CFrame.new(0, 6.3, 0.45), "Drill Manager", 0.9, YELLOW).CanQuery = false
+	local promptPart = part(folder, `SlotPromptPart{slotIndex}`, Vector3.new(1, 1, 1), screen.CFrame, Color3.new(1, 1, 1), Enum.Material.SmoothPlastic)
 	promptPart.Transparency = 1
 	promptPart.CanCollide = false
 	promptPart.CanQuery = false
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "SlotPrompt"
-	prompt.ActionText = "Manage Slot"
-	prompt.ObjectText = `Mining Slot {slotIndex}`
+	prompt.ActionText = "Manage Drills"
+	prompt.ObjectText = `Drill Manager · Slot {slotIndex}`
 	prompt.HoldDuration = 0.3
 	prompt.MaxActivationDistance = 9
 	prompt.RequiresLineOfSight = false
