@@ -6,7 +6,7 @@
 |---|---|---|
 | Türrahmen am Starter-Büro (Wellblech-Container) gelöscht, Durchgang = volle Wandöffnung | Place: `HallLayout.Office.StarterHut` – **Place speichern!** Sicherung `assets/HallLayout.rbxm` (alte Sicherung minus `DoorFrame`, 5 Objekte; in Studio geladen und verglichen) | TESTING_REQUIRED |
 
-Hinweis: Das HallLayout in Studio enthält zusätzlich unveröffentlichte Änderungen einer anderen Arbeit (Lager-Terminal → DispatchDesk). Die sind bewusst **nicht** in dieser Sicherung.
+Nachtrag: Felix hat bestätigt, dass er das Lager-Terminal selbst umgebaut hat (Ausgabetisch „DispatchDesk“ mit Laptop, Klemmbrett, Scanner; Prompt unverändert). Die Sicherung `assets/HallLayout.rbxm` enthält jetzt auch diesen Stand (Terminal aus Studio exportiert und eingesetzt; Vergleich mit Studio: nur die 8 Union-Teile von Bett/Stuhl fehlen wie bisher, die das Export-Tool nicht lesen kann).
 
 ## Version 0.69.5 (2026-11-29) – Spitzhacke in der Hand leuchtet, etwas größer (D-120)
 
