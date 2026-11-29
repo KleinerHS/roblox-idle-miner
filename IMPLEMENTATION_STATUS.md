@@ -1,5 +1,14 @@
 # Implementation Status
 
+## Version 0.69.3 (2026-11-29) – Schönere Schaufensterpuppen, Regal-Fix (D-119)
+
+| System | Dateien | Status |
+|---|---|---|
+| Schaufensterpuppen im Ausrüstungsladen: stilisiert-clean (runder Fuß, Schultern/Taille/Hüfte, Arme, Kragen, Helm mit Krempe und Stirnlampe) | `ShopInterior.luau` | TESTING_REQUIRED |
+| Wandregale: keine Ware mehr im Seitenpfosten | `ShopInterior.luau` | TESTING_REQUIRED |
+
+Selbsttest (Edit-Vorschau): Puppen per Screenshot geprüft, Rucksäcke sitzen weiter am Rücken; Regal-Prüfung beider Shop-Regale: 0 Waren über den Pfosten.
+
 ## Version 0.69.2 (2026-11-28) – Schmelzer kostet $35,000 (D-118)
 
 | System | Dateien | Status |

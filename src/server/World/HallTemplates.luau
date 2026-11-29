@@ -15,6 +15,7 @@ local CrateRackBuilder = require(script.Parent.CrateRackBuilder)
 local FloatingText = require(script.Parent.FloatingText)
 local AmbientProps = require(script.Parent.AmbientProps)
 local ForkliftBuilder = require(script.Parent.ForkliftBuilder)
+local StorageDesk = require(script.Parent.StorageDesk)
 
 local HallTemplates = {}
 
@@ -300,9 +301,7 @@ function HallTemplates.buildStorage(plotCFrame: CFrame): Model
 	-- Terminal vorne links im Lagerbereich: Rucksack abladen / Material entnehmen
 	local terminal = group(model, "Terminal")
 	local terminalCF = o * CFrame.new(hw - 30, 0, -hd + 8)
-	part(terminal, "TerminalPost", Vector3.new(1.4, 3.6, 1.4), terminalCF * CFrame.new(0, 1.8, 0), STEEL, Enum.Material.Metal)
-	local screen = part(terminal, "TerminalScreen", Vector3.new(3, 2, 0.4), terminalCF * CFrame.new(0, 4.2, 0) * CFrame.Angles(math.rad(-15), 0, 0), Color3.fromRGB(90, 170, 255), Enum.Material.Neon)
-	screen.Transparency = 0.1
+	StorageDesk.build(terminal, terminalCF)
 	FloatingText.title(terminal, "TerminalLabel", terminalCF * CFrame.new(0, 7.5, 0), "Unload & take ore", 1.3)
 	local promptPart = part(terminal, "StorageTerminalPart", Vector3.new(3, 4, 3), terminalCF * CFrame.new(0, 3, -1.5), WALL, Enum.Material.SmoothPlastic)
 	promptPart.Transparency = 1

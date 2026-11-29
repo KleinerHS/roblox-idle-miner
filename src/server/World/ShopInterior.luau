@@ -213,10 +213,14 @@ function ShopInterior.wallShelf(parent: Instance, name: string, cf: CFrame, leng
 		part(m, `Shelf{level}`, Vector3.new(length, 0.15, 1.8), cf * CFrame.new(0, y, 0), STEEL_LIGHT, Enum.Material.Metal)
 		local x = -length / 2 + 0.4
 		local k = 0
-		while x < length / 2 - 0.8 do
-			k += 1
+		while true do
 			local w = rng:NextNumber(0.8, 1.6)
 			local h = rng:NextNumber(0.7, 1.6)
+			-- Ware endet vor dem Seitenpfosten (ragte sonst durch die Regalwand, Felix 2026-11-29)
+			if x + w > length / 2 - 0.25 then
+				break
+			end
+			k += 1
 			deco(part(m, `Item{level}_{k}`, Vector3.new(w, h, 1.2), cf * CFrame.new(x + w / 2, y + 0.08 + h / 2, -0.1), colors[rng:NextInteger(1, #colors)]))
 			x += w + 0.2
 		end
@@ -321,18 +325,50 @@ function ShopInterior.queue(parent: Instance, name: string, cf: CFrame, posts: n
 	end
 end
 
--- Schaufensterpuppe (stilisiert) mit Helm; gibt die Rücken-CFrame zurück (für Rucksack)
+-- Schaufensterpuppe (stilisiert, clean) mit Grubenhelm; gibt die Rücken-CFrame zurück (für Rucksack).
+-- Felix 2026-11-29 (D-119): runder Chromfuß, schlanke Stange, Torso mit Schultern/Taille/Hüfte,
+-- Hals, Helm mit Krempe und Stirnlampe. Rücken bleibt bei lokal (0, 3.7, 0.5).
+local MANNEQUIN_SKIN = Color3.fromRGB(236, 232, 224)
+local PANTS = Color3.fromRGB(48, 50, 58)
+local UPRIGHT = CFrame.Angles(0, 0, math.rad(90)) -- Zylinder-Achse senkrecht
+
 function ShopInterior.mannequin(parent: Instance, name: string, cf: CFrame, shirt: Color3, helmet: Color3?): CFrame
 	local m = model(parent, name)
-	part(m, "Stand", Vector3.new(1.6, 0.2, 1.6), cf * CFrame.new(0, 0.1, 0), STEEL_DARK)
-	part(m, "Pole", Vector3.new(0.2, 2.4, 0.2), cf * CFrame.new(0, 1.3, 0), STEEL_LIGHT, Enum.Material.Metal)
-	part(m, "Torso", Vector3.new(2, 2.4, 1), cf * CFrame.new(0, 3.7, 0), shirt, Enum.Material.Fabric)
-	local head = part(m, "Head", Vector3.new(1.2, 1.2, 1.2), cf * CFrame.new(0, 5.6, 0), Color3.fromRGB(230, 226, 218))
+	local shirtDark = shirt:Lerp(Color3.new(0, 0, 0), 0.25)
+	-- Fuß: dunkle Scheibe mit Chromdeckel, Stange mit Manschette
+	local foot = part(m, "Stand", Vector3.new(0.22, 1.9, 1.9), cf * CFrame.new(0, 0.11, 0) * UPRIGHT, STEEL_DARK, Enum.Material.Metal)
+	foot.Shape = Enum.PartType.Cylinder
+	deco(part(m, "StandCap", Vector3.new(0.05, 1.55, 1.55), cf * CFrame.new(0, 0.245, 0) * UPRIGHT, STEEL_LIGHT, Enum.Material.Metal)).Shape = Enum.PartType.Cylinder
+	local pole = part(m, "Pole", Vector3.new(2.1, 0.2, 0.2), cf * CFrame.new(0, 1.3, 0) * UPRIGHT, STEEL_LIGHT, Enum.Material.Metal)
+	pole.Shape = Enum.PartType.Cylinder
+	deco(part(m, "Collar", Vector3.new(0.2, 0.36, 0.36), cf * CFrame.new(0, 2.3, 0) * UPRIGHT, STEEL_DARK, Enum.Material.Metal)).Shape = Enum.PartType.Cylinder
+	-- Körper: Hüfte (Hose), Taille, Brust, runde Schultern
+	part(m, "Hips", Vector3.new(1.55, 0.55, 0.9), cf * CFrame.new(0, 2.65, 0), PANTS, Enum.Material.Fabric)
+	deco(part(m, "Belt", Vector3.new(1.57, 0.14, 0.92), cf * CFrame.new(0, 2.92, 0), BLACK))
+	part(m, "Waist", Vector3.new(1.45, 0.55, 0.88), cf * CFrame.new(0, 3.26, 0), shirt, Enum.Material.Fabric)
+	part(m, "Torso", Vector3.new(1.95, 1.2, 1), cf * CFrame.new(0, 4.1, 0), shirt, Enum.Material.Fabric)
+	for _, sx in { -1, 1 } do
+		local sh = deco(part(m, `Shoulder{sx}`, Vector3.new(0.8, 0.8, 0.8), cf * CFrame.new(sx * 0.98, 4.42, 0), shirt, Enum.Material.Fabric))
+		sh.Shape = Enum.PartType.Ball
+		-- kurzer Armansatz (stilisiert, ohne Hände)
+		deco(part(m, `Arm{sx}`, Vector3.new(0.55, 1.1, 0.6), cf * CFrame.new(sx * 1.12, 3.85, 0) * CFrame.Angles(0, 0, math.rad(sx * 6)), shirt, Enum.Material.Fabric))
+	end
+	-- Reißverschluss vorne
+	deco(part(m, "Zip", Vector3.new(0.08, 1.7, 0.03), cf * CFrame.new(0, 3.65, -0.5), shirtDark))
+	-- Kragen, Hals, Kopf
+	deco(part(m, "Collar2", Vector3.new(0.12, 0.8, 0.8), cf * CFrame.new(0, 4.73, 0) * UPRIGHT, shirtDark, Enum.Material.Fabric)).Shape = Enum.PartType.Cylinder
+	deco(part(m, "Neck", Vector3.new(0.4, 0.42, 0.42), cf * CFrame.new(0, 4.95, 0) * UPRIGHT, MANNEQUIN_SKIN)).Shape = Enum.PartType.Cylinder
+	local head = part(m, "Head", Vector3.new(1.1, 1.1, 1.1), cf * CFrame.new(0, 5.6, 0), MANNEQUIN_SKIN)
 	head.Shape = Enum.PartType.Ball
 	if helmet then
-		local hat = part(m, "Helmet", Vector3.new(1.5, 1.1, 1.5), cf * CFrame.new(0, 6, 0), helmet)
+		local hat = deco(part(m, "Helmet", Vector3.new(1.25, 1.25, 1.25), cf * CFrame.new(0, 6, 0), helmet))
 		hat.Shape = Enum.PartType.Ball
-		deco(part(m, "Lamp", Vector3.new(0.5, 0.4, 0.2), cf * CFrame.new(0, 6.1, -0.75), Color3.fromRGB(255, 240, 200), Enum.Material.Neon))
+		deco(part(m, "Brim", Vector3.new(0.08, 1.6, 1.6), cf * CFrame.new(0, 5.84, -0.05) * UPRIGHT, helmet)).Shape = Enum.PartType.Cylinder
+		-- Stirnlampe: Gehäuse + leuchtende Linse nach vorne (-Z)
+		local housing = deco(part(m, "LampHousing", Vector3.new(0.14, 0.24, 0.24), cf * CFrame.new(0, 6.12, -0.62) * CFrame.Angles(0, math.rad(90), 0), helmet:Lerp(Color3.new(0, 0, 0), 0.35)))
+		housing.Shape = Enum.PartType.Cylinder
+		local lens = deco(part(m, "Lamp", Vector3.new(0.04, 0.16, 0.16), cf * CFrame.new(0, 6.12, -0.7) * CFrame.Angles(0, math.rad(90), 0), Color3.fromRGB(255, 226, 150), Enum.Material.Neon))
+		lens.Shape = Enum.PartType.Cylinder
 	end
 	return cf * CFrame.new(0, 3.7, 0.5)
 end

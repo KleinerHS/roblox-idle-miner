@@ -1,5 +1,13 @@
 # Decision Log
 
+## D-119 – Schönere Schaufensterpuppen, Regalware nicht mehr in der Wand
+
+**Source:** Felix, 2026-11-29 (Screenshot Ausrüstungsladen: „diese Rüstungsständer müssen noch schöner werden, clean, etwas besser als das, aber nicht komplett realistisch“; „beim Regal im Hintergrund ist eine Box in der Wand vom Regal“)
+**Decision:**
+- Puppen (Rucksack-Abteilung) stilisiert-clean: runder Fuß mit Chromdeckel, runde Stange mit Manschette, Hose mit Gürtel, Taille, Brust mit runden Schultern und kurzen Armansätzen, Reißverschluss, Kragen, Hals, Kopf; Grubenhelm mit Krempe und kleiner Stirnlampe. Rucksack-Befestigung unverändert.
+- Wandregale: Waren werden nur noch gesetzt, wenn sie vor dem Seitenpfosten enden (vorher konnte die letzte Box durch den Pfosten ragen). Gilt für Ausrüstungs- und Maschinenladen.
+**Affected systems:** ShopInterior (mannequin, wallShelf)
+
 ## D-118 – Schmelzer kostet 35.000
 
 **Source:** Felix, 2026-11-28 („der Smelter in der Firma soll 35k kosten“)

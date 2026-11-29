@@ -19,6 +19,7 @@ local OfficeUpgrades = require(Shared.Definitions.OfficeUpgrades)
 local ElevatorCageBuilder = require(script.Parent.ElevatorCageBuilder)
 local HallLayout = require(script.Parent.HallLayout)
 local HallTemplates = require(script.Parent.HallTemplates)
+local StorageDesk = require(script.Parent.StorageDesk)
 local GarageTemplate = require(script.Parent.GarageTemplate)
 local SmelterTemplate = require(script.Parent.SmelterTemplate)
 
@@ -218,7 +219,11 @@ function BuildTemplates.build(stepId: string, plotCFrame: CFrame): Model?
 		return nil
 	end
 	-- von Hand angepasstes Layout (Workspace.HallLayout) hat Vorrang vor dem Code-Bau
-	local model = HallLayout.cloneStep(stepId, plotCFrame) or builder(plotCFrame)
+	local fromLayout = HallLayout.cloneStep(stepId, plotCFrame)
+	if fromLayout and stepId == "build_storage" then
+		StorageDesk.upgrade(fromLayout)
+	end
+	local model = fromLayout or builder(plotCFrame)
 	model:SetAttribute("BuildStepId", stepId)
 	return model
 end
