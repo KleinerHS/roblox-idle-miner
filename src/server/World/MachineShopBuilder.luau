@@ -504,9 +504,9 @@ function MachineShopBuilder.build(parent: Instance): Model
 	for k, tier in { 5, 12 } do
 		local def = Drills.List[math.min(tier, #Drills.List)]
 		local x = W / 2 - 34 + (k - 1) * 16
-		local top = ShopDecor.podium(inside, `DrillPodium{k}`, o * CFrame.new(x, 0.6, -D / 2 + 16), 6, ORANGE, H - 3)
-		-- um 180° gedreht, Bohrkopf zeigt in den Laden statt zum Fenster (Felix 2026-11-29, D-126)
-		local d = DrillModelBuilder.build(def, top * CFrame.new(0, 0.2, 0) * CFrame.Angles(0, math.rad(-90), 0))
+		-- ganzer Drehteller samt Drill und Namensschild um 180° gedreht, Schild zeigt in den Laden (D-126)
+		local top = ShopDecor.podium(inside, `DrillPodium{k}`, o * CFrame.new(x, 0.6, -D / 2 + 16) * CFrame.Angles(0, math.rad(180), 0), 6, ORANGE, H - 3)
+		local d = DrillModelBuilder.build(def, top * CFrame.new(0, 0.2, 0) * CFrame.Angles(0, math.rad(90), 0))
 		d.Parent = inside
 		local plate = part(inside, `DrillPlate{k}`, Vector3.new(5, 1.1, 0.2), top * CFrame.new(0, -0.4, -6.4) * CFrame.Angles(math.rad(-20), 0, 0), STEEL_DARK, Enum.Material.SmoothPlastic)
 		surfaceText(plate, def.DisplayName:upper(), WHITE)

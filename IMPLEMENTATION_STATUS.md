@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.70.5 (2026-11-30) – Showroom-Drehteller komplett gedreht (Korrektur D-126)
+
+| System | Dateien | Status |
+|---|---|---|
+| Beide Drehteller im Drill-Shop samt Drill und Namensschild um 180° gedreht (0.70.4 drehte nur die Drills) | `MachineShopBuilder.luau` | TESTING_REQUIRED |
+
+Selbsttest (Edit-Vorschau): per Screenshot geprüft, Schilder MK5 und MK12 vom Laden aus lesbar, ohne Überschneidung.
+
 ## Version 0.70.4 (2026-11-29) – Showroom-Drills im Drill-Shop gedreht (D-126)
 
 | System | Dateien | Status |

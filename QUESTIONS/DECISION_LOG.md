@@ -4,6 +4,7 @@
 
 **Source:** Felix, 2026-11-29 (Screenshot Drill-Shop: „die zwei Drehteller müssen um 180 Grad gedreht werden“)
 **Decision:** Die beiden Deko-Drills auf den runden Podesten vorne im Drill-Shop (MK5 und MK12) stehen jetzt um 180° gedreht. Podeste und Namensschilder bleiben, wo sie sind.
+**Korrektur (Felix 2026-11-30: „du hast nur die Drills gedreht, nicht die Drehteller“, Version 0.70.5):** Der ganze Drehteller samt Drill und Namensschild ist um 180° gegenüber dem Ursprung gedreht; die Schilder zeigen in den Laden.
 **Affected systems:** MachineShopBuilder
 
 ## D-125 – Runde Kaufknöpfe am Boden
