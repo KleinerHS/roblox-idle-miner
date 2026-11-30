@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-130 – UI-Vorschau in Studio (Robux-Menü)
+
+**Source:** Felix, 2026-11-30 („wo kann ich mir denn die UIs direkt anschauen, ohne einen Spieltest zu starten“ – „nur Robux-Shop“)
+**Decision:** Plugin-Knopf „Robux UI“ in der Leiste „Idle Miner“ blendet das Robux-Menü im Bearbeitungsmodus ein und aus (CoreGui, wird nicht gespeichert). Das Aussehen liegt dafür in `UI/RobuxShopView`, Spiel und Plugin nutzen dieselbe Datei.
+**Affected systems:** plugin/EditPreview, RobuxShopView (neu), RobuxShopController
+
 ## D-129 – Robux-Menü (nur Oberfläche)
 
 **Source:** Felix, 2026-11-30 („ins Angebot nehmen wir erst mal auf: 1. Auto Sell, 2. Teleporter, 3. 3 Stk. Spezialautos, 4. Huckelberrys Hacke, 5. Blackhole Backpack, 6. Geld von 10.000–10.000.000, 7. Futonen Drill … mach schon mal das Menü dafür fertig, Funktionen und Preise machen wir dann, das Menü soll sehr kinderfreundlich und clean aussehen“)

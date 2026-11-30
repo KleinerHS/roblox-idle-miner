@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.72.2 (2026-11-30) – Robux-Menü ohne Spieltest ansehen (D-130)
+
+| System | Dateien | Status |
+|---|---|---|
+| Studio-Plugin: Knopf „Robux UI“ zeigt das Robux-Menü im Bearbeitungsmodus | `plugin/EditPreview.server.luau` (Plugin neu gebaut und installiert), `RobuxShopView.luau` (neu), `RobuxShopController.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Builds (Spiel und Plugin), in Studio nicht getestet (Felix prüft selbst).
+
 ## Version 0.72.1 (2026-11-30) – Robux-Menü als eine scrollbare Seite (D-129)
 
 | System | Dateien | Status |

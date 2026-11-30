@@ -349,3 +349,150 @@ end)
 workspace.ChildAdded:Connect(refreshButton)
 workspace.ChildRemoved:Connect(refreshButton)
 refreshButton()
+
+-- UI-Vorschau (D-130, Felix 2026-11-30): Knopf „Robux UI“ zeigt das Robux-Menü ohne Spieltest.
+-- Liegt in CoreGui: wird nicht gespeichert und nicht ins Spiel kopiert. Neuer Code baut die offene
+-- Vorschau neu auf. Gleiche Ansicht wie im Spiel (UI/RobuxShopView), gleiche Skalierung wie
+-- UIPolishController.
+local UI_PREVIEW_NAME = "IdleMinerUiPreview"
+local UI_SHARED_NAME = "_PreviewUiShared"
+local CoreGui = game:GetService("CoreGui")
+local ServerStorage = game:GetService("ServerStorage")
+local StarterPlayer = game:GetService("StarterPlayer")
+
+local uiButton = toolbar:CreateButton(
+	"IdleMinerRobuxUi",
+	"Zeigt das Robux-Menü direkt in Studio an bzw. blendet es aus (ohne Spieltest)",
+	"",
+	"Robux UI"
+)
+uiButton.ClickableWhenViewportHidden = true
+
+local uiGui: ScreenGui? = nil
+local uiConnection: RBXScriptConnection? = nil
+
+local function closeUi()
+	if uiConnection then
+		uiConnection:Disconnect()
+		uiConnection = nil
+	end
+	if uiGui then
+		uiGui:Destroy()
+		uiGui = nil
+	end
+	uiButton:SetActive(false)
+end
+
+local function openUi()
+	closeUi()
+	local scripts = StarterPlayer:FindFirstChild("StarterPlayerScripts")
+	local ui = scripts and scripts:FindFirstChild("UI")
+	local original = ReplicatedStorage:FindFirstChild("Shared")
+	if not (ui and original) then
+		warn("[Idle Miner UI] StarterPlayerScripts.UI oder ReplicatedStorage.Shared fehlt – ist Rojo verbunden?")
+		return
+	end
+	-- frische Module wie bei der Welt-Vorschau
+	local shared = original:Clone()
+	shared.Name = UI_SHARED_NAME
+	shared.Archivable = false
+	local clone = ui:Clone()
+	clone.Name = "_PreviewUi"
+	clone.Archivable = false
+	local template = clone:FindFirstChild("MineOS_Laptop")
+	if template then
+		template:Destroy()
+	end
+	local ok, err = pcall(function()
+		for _, root in { clone, shared } do
+			for _, d in root:GetDescendants() do
+				if d:IsA("ModuleScript") then
+					local source = string.gsub(d.Source, 'ReplicatedStorage:WaitForChild%("Shared"%)', `game:GetService("ServerStorage"):WaitForChild("{UI_SHARED_NAME}")`)
+					if source ~= d.Source then
+						d.Source = source
+					end
+				end
+			end
+		end
+		shared.Parent = ServerStorage
+		clone.Parent = ServerStorage
+		local view = require(clone:FindFirstChild("RobuxShopView") :: ModuleScript) :: any
+		local gui, page = view.create(closeUi)
+		uiGui = gui
+		gui.Name = UI_PREVIEW_NAME
+		gui.Archivable = false
+		view.fill(page)
+		-- Skalierung nach Bildschirmhöhe wie im Spiel
+		local theme = require(shared:FindFirstChild("Config"):FindFirstChild("UITheme") :: ModuleScript) :: any
+		local panel = gui:FindFirstChild("Panel") :: Frame
+		local scale = Instance.new("UIScale")
+		scale.Parent = panel
+		local function rescale()
+			local camera = workspace.CurrentCamera
+			local height = if camera then camera.ViewportSize.Y else theme.Scale.ReferenceHeight
+			scale.Scale = math.clamp(height / theme.Scale.ReferenceHeight, theme.Scale.Min, theme.Scale.Max)
+		end
+		rescale()
+		local camera = workspace.CurrentCamera
+		if camera then
+			uiConnection = camera:GetPropertyChangedSignal("ViewportSize"):Connect(rescale)
+		end
+		gui.Enabled = true
+		gui.Parent = CoreGui
+	end)
+	clone:Destroy()
+	shared:Destroy()
+	if ok then
+		uiButton:SetActive(true)
+	else
+		closeUi()
+		warn(`[Idle Miner UI] Vorschau fehlgeschlagen: {err}`)
+	end
+end
+
+uiButton.Click:Connect(function()
+	if uiGui then
+		closeUi()
+	else
+		openUi()
+	end
+end)
+
+-- Offene Vorschau bei neuem Code aktualisieren (gesammelt nach kurzer Ruhe)
+local uiPending = false
+local function onUiCodeChanged()
+	if not uiGui or uiPending then
+		return
+	end
+	uiPending = true
+	task.delay(1.5, function()
+		uiPending = false
+		if uiGui then
+			openUi()
+		end
+	end)
+end
+local function watchUiRoot(root: Instance?)
+	if not root then
+		return
+	end
+	local function watch(d: Instance)
+		if d:IsA("LuaSourceContainer") then
+			d:GetPropertyChangedSignal("Source"):Connect(onUiCodeChanged)
+		end
+	end
+	for _, d in root:GetDescendants() do
+		watch(d)
+	end
+	root.DescendantAdded:Connect(function(d)
+		watch(d)
+		onUiCodeChanged()
+	end)
+end
+task.spawn(function()
+	local scripts = StarterPlayer:WaitForChild("StarterPlayerScripts", 60)
+	watchUiRoot(scripts and scripts:WaitForChild("UI", 60))
+	watchUiRoot(ReplicatedStorage:WaitForChild("Shared", 60))
+end)
+
+plugin.Unloading:Connect(closeUi)
