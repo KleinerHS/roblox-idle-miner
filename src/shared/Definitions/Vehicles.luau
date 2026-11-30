@@ -34,6 +34,8 @@ export type VehicleDefinition = {
 	ShowroomSlot: number?,
 	-- false = sichtbar, aber noch nicht kaufbar (Lastzüge warten auf die Anhänger-Technik)
 	Available: boolean?,
+	-- true = nur über den Robux-Stand zu bekommen, nicht für Spielgeld (D-132)
+	RobuxOnly: boolean?,
 	-- "truck" = wird im LKW-Laden verkauft und ausgestellt (D-058), sonst im Autohaus
 	Dealer: string?,
 }
@@ -283,10 +285,9 @@ local list: { VehicleDefinition } = {
 		Tier = 20, -- Sortierung hinter allen Nutzfahrzeugen
 		Style = "Pickup",
 		RequiredLevel = 30, -- nur Bezug für die Preiskurve (Fahrzeuge ohne Level-Sperre, D-097)
-		Price = 250000, -- TODO_BALANCE
+		Price = 250000, -- ungenutzt: gibt es nur noch für Robux (D-132)
+		RobuxOnly = true,
 		Capacity = 8000, -- TODO_BALANCE
-		Showroom = true,
-		ShowroomSlot = 4, -- D-109
 		MaxSpeed = 75, -- TODO_BALANCE
 		Acceleration = 1.6, -- TODO_BALANCE
 		PaintColor = Color3.fromRGB(232, 232, 228),

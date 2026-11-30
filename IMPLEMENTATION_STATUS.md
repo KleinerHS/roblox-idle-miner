@@ -1,5 +1,14 @@
 # Implementation Status
 
+## Version 0.74.0 (2026-11-30) – Hypercar nur für Robux, Auto Clicker im Menü (D-132)
+
+| System | Dateien | Status |
+|---|---|---|
+| Hypercar nicht mehr für Spielgeld (Katalog, Ausstellung, Server) | `Vehicles.luau`, `ShopService.luau`, `ShopController.luau` | TESTING_REQUIRED |
+| Robux-Menü: Hypercar mit echtem Modell, Auto Clicker (ohne Funktion) | `RobuxProducts.luau`, `RobuxIcon.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, in Studio nicht getestet (Felix prüft selbst).
+
 ## Version 0.73.0 (2026-11-30) – Robux-Menü bunt und verspielt (D-131)
 
 | System | Dateien | Status |

@@ -122,6 +122,18 @@ local function cardsFor(tab: string, snapshot: Types.StateSnapshot): { Card }
 			if (def.Dealer == "truck") ~= (tab == "truck") then
 				continue
 			end
+			-- Robux-Fahrzeuge stehen nur im Katalog, wenn man sie schon besitzt (für SPAWN, D-132)
+			if def.RobuxOnly then
+				local has = false
+				for _, vehicle in snapshot.Vehicles do
+					if vehicle.Type == def.Id then
+						has = true
+					end
+				end
+				if not has then
+					continue
+				end
+			end
 			table.insert(cards, {
 				Id = def.Id,
 				Name = def.DisplayName,

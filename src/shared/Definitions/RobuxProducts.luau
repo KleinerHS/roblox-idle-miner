@@ -15,6 +15,8 @@ export type RobuxProduct = {
 	Color: Color3,
 	-- rotes Schildchen an der Kartenecke
 	Badge: string?,
+	-- nur Autos: Fahrzeug-ID aus Definitions/Vehicles
+	VehicleId: string?,
 	-- nur Geldpakete: Betrag in Spielgeld
 	CashAmount: number?,
 }
@@ -30,9 +32,11 @@ local GOLD = Color3.fromRGB(250, 200, 70)
 
 local list: { RobuxProduct } = {
 	{ Id = "robux_auto_sell", Category = "helpers", DisplayName = "Auto Sell", Description = "Sells your ore for you!", Icon = "AutoSell", Color = Color3.fromRGB(64, 190, 110), Badge = "TOP!" },
+	{ Id = "robux_auto_clicker", Category = "helpers", DisplayName = "Auto Clicker", Description = "Mines for you!", Icon = "AutoClicker", Color = Color3.fromRGB(255, 120, 80) },
 	{ Id = "robux_teleporter", Category = "helpers", DisplayName = "Teleporter", Description = "Travel in a blink!", Icon = "Teleporter", Color = Color3.fromRGB(70, 170, 255) },
-	-- Drei Spezialautos: Namen und Modelle legt Felix noch fest
-	{ Id = "robux_car_1", Category = "cars", DisplayName = "Special Car 1", Description = "One of a kind!", Icon = "Car", Color = Color3.fromRGB(236, 64, 64) },
+	-- Drei Spezialautos: das erste ist das Hypercar (nur noch für Robux, D-132), die anderen legt
+	-- Felix noch fest. Icon „Vehicle:<Id>“ zeigt das echte Fahrzeugmodell.
+	{ Id = "robux_car_1", Category = "cars", DisplayName = "Hypercar", Description = "The fastest of them all!", Icon = "Vehicle:vehicle_hypercar", Color = Color3.fromRGB(232, 232, 228), VehicleId = "vehicle_hypercar" },
 	{ Id = "robux_car_2", Category = "cars", DisplayName = "Special Car 2", Description = "One of a kind!", Icon = "Car", Color = Color3.fromRGB(60, 120, 240) },
 	{ Id = "robux_car_3", Category = "cars", DisplayName = "Special Car 3", Description = "One of a kind!", Icon = "Car", Color = Color3.fromRGB(250, 196, 48) },
 	{ Id = "robux_pickaxe_huckleberry", Category = "gear", DisplayName = "Huckleberry's Pickaxe", Description = "A legendary pickaxe!", Icon = "Pickaxe", Color = Color3.fromRGB(110, 70, 200), Badge = "LEGENDARY" },

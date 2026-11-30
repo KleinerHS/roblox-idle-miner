@@ -115,6 +115,15 @@ local builders: { [string]: (Model, Color3) -> () } = {
 			disc(m, 1.5 - i * 0.28, 0.42, CFrame.new(0, 0.2, 0.2 + i * 0.4) * CFrame.Angles(math.rad(90), 0, 0), if light then color else STEEL, if light then NEON else PLASTIC)
 		end
 	end,
+	AutoClicker = function(m, color)
+		-- Mauszeiger über einem großen Knopf
+		disc(m, 3, 0.5, CFrame.new(0, -0.6, 0), DARK)
+		disc(m, 2.4, 0.5, CFrame.new(0, -0.3, 0), color)
+		local tilt = CFrame.new(0.2, 1.1, 0.3) * CFrame.Angles(0, math.rad(40), math.rad(25))
+		part(m, Vector3.new(0.5, 1.5, 0.4), tilt, WHITE)
+		part(m, Vector3.new(1.5, 0.5, 0.42), tilt * CFrame.new(0, 0.7, 0), WHITE)
+		part(m, Vector3.new(0.85, 0.85, 0.4), tilt * CFrame.new(0, -0.75, 0) * CFrame.Angles(0, 0, math.rad(45)), WHITE)
+	end,
 	Money1 = function(m)
 		coins(m, { Vector3.new(0, 0, 3) })
 	end,
@@ -130,6 +139,17 @@ local builders: { [string]: (Model, Color3) -> () } = {
 }
 
 function RobuxIcon.create(icon: string, color: Color3, size: number): ViewportFrame
+	-- „Vehicle:<Id>“: echtes Fahrzeugmodell (im Spiel), sonst das einfache Auto (z. B. Studio-Vorschau)
+	local vehicleId = string.match(icon, "^Vehicle:(.+)$")
+	if vehicleId then
+		local showcase = game:GetService("ReplicatedStorage"):FindFirstChild("ShowcaseModels")
+		local folder = showcase and showcase:FindFirstChild("vehicle")
+		local template = folder and folder:FindFirstChild(vehicleId)
+		if template and template:IsA("Model") then
+			return ModelIcon.frame(template, size, "RobuxIcon", 0.8)
+		end
+		icon = "Car"
+	end
 	local model: Model? = nil
 	local build = builders[icon]
 	if build then

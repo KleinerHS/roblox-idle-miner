@@ -272,7 +272,8 @@ local function buyVehicle(player: Player, typeId: unknown)
 	if not def then
 		return Result.err(Result.Codes.INVALID_ARGUMENT)
 	end
-	if def.Available == false then
+	-- Robux-Fahrzeuge gibt es nie für Spielgeld (D-132)
+	if def.Available == false or def.RobuxOnly then
 		return Result.err(Result.Codes.NOT_AVAILABLE)
 	end
 	local data = DataService.Get(player)

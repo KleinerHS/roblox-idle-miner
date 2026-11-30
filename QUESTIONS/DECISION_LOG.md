@@ -1,5 +1,13 @@
 # Decision Log
 
+## D-132 – Hypercar nur noch für Robux, Auto Clicker im Angebot
+
+**Source:** Felix, 2026-11-30 („als erstes Spezialauto nehmen wir das Hypercar, das gibt es dann nur noch für Robux; außerdem würde ich einen Autoclicker in den Shop einfügen“; zur Gestaltung D-131: „das sieht schon viel besser aus“)
+**Decision:**
+- `vehicle_hypercar` ist `RobuxOnly`: nicht mehr im Autohaus-Katalog, nicht mehr ausgestellt, der Server lehnt den Kauf für Spielgeld ab. Wer es schon besitzt, behält es und sieht die Karte weiter für SPAWN.
+- Robux-Menü: „Hypercar“ ersetzt „Special Car 1“ (echtes Modell als Bild), „Auto Clicker“ neu unter HELPERS. Weiterhin ohne Preis und Kauf.
+**Affected systems:** Vehicles, ShopService, ShopController, RobuxProducts, RobuxIcon
+
 ## D-131 – Robux-Menü bunt und verspielt
 
 **Source:** Felix, 2026-11-30 (Beispielbild eines bunten Spiel-Shops: „das sieht sehr schlicht und trocken aus, hier ist ein Beispielbild, es soll nicht genau so sein, aber so ähnlich“)
