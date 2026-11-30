@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.70.6 (2026-11-30) – Windrad neben dem Autohaus entfernt (D-127)
+
+| System | Dateien | Status |
+|---|---|---|
+| Windrad entfernt, übrige Umgebung unverändert | `EnvironmentBuilder.luau`, `LayoutConfig.luau` (Kommentar) | TESTING_REQUIRED |
+
+Selbsttest (Edit): alte und neue Umgebung gebaut und verglichen, 7.742 → 7.724 Teile, es fehlen genau die 18 Windrad-Teile. Screenshot der Stelle geprüft.
+
 ## Version 0.70.5 (2026-11-30) – Showroom-Drehteller komplett gedreht (Korrektur D-126)
 
 | System | Dateien | Status |

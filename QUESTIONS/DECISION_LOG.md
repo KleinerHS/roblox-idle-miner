@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-127 – Windrad neben dem Autohaus entfernt
+
+**Source:** Felix, 2026-11-30 (Screenshot: „lösch das Windrad neben dem Autohaus“)
+**Decision:** Das Windrad (18 Teile) wird nicht mehr gebaut. Seine Freifläche in LayoutConfig bleibt belegt, damit sich Bäume, Felsen und Zaun nicht verschieben.
+**Affected systems:** EnvironmentBuilder, LayoutConfig (nur Kommentar)
+
 ## D-126 – Drills auf den Showroom-Drehtellern um 180° gedreht
 
 **Source:** Felix, 2026-11-29 (Screenshot Drill-Shop: „die zwei Drehteller müssen um 180 Grad gedreht werden“)

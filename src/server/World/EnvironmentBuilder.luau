@@ -2,7 +2,7 @@
 -- Umgebung der Map (Phase 13a, docs/19 §4, MAP_MASTERPLAN_TOPDOWN.png, CENTRAL_AREA_REFERENCE.png):
 -- Wiese statt Baseplate, Bergkette mit Schneegipfeln rund um die Map, Nadelwald, Felsen, Seen
 -- zwischen den Plots, Straßenmarkierungen und Laternen an den Zufahrten, Platz mit Verkaufskreis (D-056),
--- Wasserturm und Windrad. Reine Optik: keine Spiellogik hängt davon ab.
+-- Wasserturm. Reine Optik: keine Spiellogik hängt davon ab.
 --
 -- Alles wird deterministisch (fester Zufalls-Seed) aus LayoutConfig abgeleitet, damit jeder Server
 -- dieselbe Welt baut. Bäume/Felsen meiden Plots, Straßen, Platz, Seen und die Bergkette.
@@ -451,7 +451,8 @@ local function cabin(parent: Instance, index: number, pos: Vector2)
 	m.Parent = parent
 end
 
--- Wasserturm (hinter dem Machine-Shop) und Windrad (hinter dem Fahrzeughaus), wie im Referenzbild
+-- Wasserturm (hinter dem Machine-Shop), wie im Referenzbild. Das Windrad hinter dem Fahrzeughaus
+-- ist entfernt (Felix 2026-11-30, D-127).
 local function landmarks(parent: Instance)
 	local folder = Instance.new("Folder")
 	folder.Name = "Landmarks"
@@ -475,17 +476,6 @@ local function landmarks(parent: Instance)
 		part(folder, `TowerBand{y}`, Vector3.new(0.4, 13.3, 13.3), tower * CFrame.new(0, y, 0) * CFrame.Angles(0, 0, math.rad(90)), STEEL, Enum.Material.Metal, Enum.PartType.Cylinder)
 	end
 	part(folder, "TowerRoof", Vector3.new(8, 8, 8), tower * CFrame.new(0, 38.5, 0) * CFrame.Angles(math.rad(45), math.rad(45), 0), Color3.fromRGB(110, 90, 72), Enum.Material.WoodPlanks)
-	-- Windrad
-	local w = CFrame.lookAt(Vector3.new(c.X + env.Windmill.X, TOP, c.Z + env.Windmill.Y), Vector3.new(c.X, TOP, c.Z))
-	for _, dx in { -3, 3 } do
-		part(folder, `MillLeg{dx}`, Vector3.new(0.6, 34, 0.6), w * CFrame.new(dx, 17, 0) * CFrame.Angles(0, 0, math.rad(-dx * 1.2)), STEEL, Enum.Material.Metal)
-		part(folder, `MillLegB{dx}`, Vector3.new(0.6, 34, 0.6), w * CFrame.new(0, 17, dx) * CFrame.Angles(math.rad(dx * 1.2), 0, 0), STEEL, Enum.Material.Metal)
-	end
-	part(folder, "MillHub", Vector3.new(1.4, 1.6, 1.6), w * CFrame.new(0, 34, -1.6) * CFrame.Angles(0, math.rad(90), 0), STEEL, Enum.Material.Metal, Enum.PartType.Cylinder)
-	for i = 0, 11 do
-		part(folder, `MillBlade{i}`, Vector3.new(0.2, 7, 1.4), w * CFrame.new(0, 34, -2.1) * CFrame.Angles(0, 0, math.rad(i * 30)) * CFrame.new(0, 4.4, 0) * CFrame.Angles(0, math.rad(20), 0), Color3.fromRGB(200, 196, 188), Enum.Material.Metal)
-	end
-	part(folder, "MillTail", Vector3.new(0.2, 3, 5), w * CFrame.new(0, 34, 3), Color3.fromRGB(200, 196, 188), Enum.Material.Metal)
 end
 
 function EnvironmentBuilder.build(parent: Instance): Folder

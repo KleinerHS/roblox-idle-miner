@@ -250,7 +250,8 @@ local LayoutConfig = {
 		ForestOuter = 1400,
 		RockCount = 220,
 		-- Wahrzeichen wie im Referenzbild (X/Z): Wasserturm hinter dem Machine-Shop,
-		-- Windrad hinter dem Fahrzeughaus; Holzhütten in den freien Sektoren
+		-- Holzhütten in den freien Sektoren. Das Windrad ist entfernt (D-127); sein Platz bleibt als
+		-- Freifläche belegt, damit sich Bäume und Felsen (fester Seed) nicht verschieben.
 		WaterTower = Vector2.new(120, -210),
 		Windmill = Vector2.new(255, 60),
 		Cabins = { Vector2.new(-75, -150), Vector2.new(-150, 190), Vector2.new(-80, -178) },
