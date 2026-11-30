@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.70.7 (2026-11-30) – Zaunlücke am früheren Windrad geschlossen (D-127)
+
+| System | Dateien | Status |
+|---|---|---|
+| Zaun neben dem Autohaus läuft an der Windrad-Stelle durch | `CenterBuilder.luau` | TESTING_REQUIRED |
+
+Selbsttest (Edit): alten und neuen Platz gebaut und verglichen, genau 2 Pfosten und 4 Latten dazu, sonst unverändert, keine Überschneidung. Screenshot geprüft.
+
 ## Version 0.70.6 (2026-11-30) – Windrad neben dem Autohaus entfernt (D-127)
 
 | System | Dateien | Status |

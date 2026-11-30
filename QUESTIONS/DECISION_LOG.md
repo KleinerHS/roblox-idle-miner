@@ -4,7 +4,8 @@
 
 **Source:** Felix, 2026-11-30 (Screenshot: „lösch das Windrad neben dem Autohaus“)
 **Decision:** Das Windrad (18 Teile) wird nicht mehr gebaut. Seine Freifläche in LayoutConfig bleibt belegt, damit sich Bäume, Felsen und Zaun nicht verschieben.
-**Affected systems:** EnvironmentBuilder, LayoutConfig (nur Kommentar)
+**Nachtrag (Felix 2026-11-30: „ja“, Version 0.70.7):** Die Zaunlücke am früheren Windrad ist geschlossen (2 Pfosten, 4 Latten). Nur der Zaun ignoriert die Freifläche, Deko bleibt draußen.
+**Affected systems:** EnvironmentBuilder, CenterBuilder, LayoutConfig (nur Kommentar)
 
 ## D-126 – Drills auf den Showroom-Drehtellern um 180° gedreht
 

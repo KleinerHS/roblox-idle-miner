@@ -242,8 +242,12 @@ local rects: { Rect } = {}
 local function occupy(cf: CFrame, size: Vector2, margin: number)
 	table.insert(rects, { cf = cf, half = size / 2 + Vector2.new(margin, margin) })
 end
-local function inRect(p: Vector3): boolean
+-- `ignore` = Mittelpunkt einer Fläche, die nicht zählen soll (Zaun am früheren Windrad, D-127)
+local function inRect(p: Vector3, ignore: Vector3?): boolean
 	for _, r in rects do
+		if ignore and r.cf.Position == ignore then
+			continue
+		end
 		local l = r.cf:PointToObjectSpace(Vector3.new(p.X, r.cf.Y, p.Z))
 		if math.abs(l.X) <= r.half.X and math.abs(l.Z) <= r.half.Y then
 			return true
@@ -647,10 +651,12 @@ local function fence(parent: Instance)
 	local R = cfg.Center.FenceRadius
 	local segLen = 8
 	local segments = math.floor(2 * math.pi * R / segLen)
+	-- Windrad ist weg (D-127): der Zaun läuft dort durch, für Deko bleibt die Fläche gesperrt
+	local mill = Vector3.new(c.X + cfg.Environment.Windmill.X, TOP, c.Z + cfg.Environment.Windmill.Y)
 	for i = 1, segments do
 		local a = (i - 0.5) / segments * math.pi * 2
 		local p = Vector3.new(c.X + math.cos(a) * R, TOP, c.Z + math.sin(a) * R)
-		if spokeDistance(p) < cfg.RoadWidth / 2 + cfg.Center.SidewalkWidth + 2 or inRect(p) then
+		if spokeDistance(p) < cfg.RoadWidth / 2 + cfg.Center.SidewalkWidth + 2 or inRect(p, mill) then
 			continue
 		end
 		local cf = CFrame.new(p) * CFrame.Angles(0, -a, 0)
