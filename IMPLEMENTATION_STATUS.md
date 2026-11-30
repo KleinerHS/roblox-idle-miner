@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.71.1 (2026-11-30) – Robux-Stand ohne Gems und Ware (D-128)
+
+| System | Dateien | Status |
+|---|---|---|
+| Alle Edelsteine, Auslage-Kisten und Regal-Schachteln am Robux-Stand entfernt | `RobuxStandBuilder.luau` | TESTING_REQUIRED |
+
+Selbsttest (Edit-Vorschau): 0 Edelsteine, 0 Warenteile, Kasse, Regal und Tresensperre vorhanden, Screenshot von vorne geprüft.
+
 ## Version 0.71.0 (2026-11-30) – Robux-Stand, erster Wurf (D-128)
 
 | System | Dateien | Status |
