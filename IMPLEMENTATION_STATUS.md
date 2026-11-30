@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.71.0 (2026-11-30) – Robux-Stand, erster Wurf (D-128)
+
+| System | Dateien | Status |
+|---|---|---|
+| Offener Robux-Stand am großen Parkplatz statt Holzhütte 2 (nur Optik, keine Käufe) | `RobuxStandBuilder.luau` (neu), `CenterBuilder.luau`, `EnvironmentBuilder.luau`, `LayoutConfig.luau` (`RobuxStand`) | TESTING_REQUIRED |
+
+Selbsttest: Edit-Vorschau per Screenshot von vorne und hinten; Vergleich alt/neu: nur die 12 Teile der Hütte fehlen, sonst nichts verschoben. Play (Testprofil): Stand wird gebaut, keine Skriptfehler, Tresen blockiert von vorne, seitlich begehbar. Testmodus danach aus.
+
 ## Version 0.70.7 (2026-11-30) – Zaunlücke am früheren Windrad geschlossen (D-127)
 
 | System | Dateien | Status |

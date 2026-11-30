@@ -557,7 +557,10 @@ function EnvironmentBuilder.build(parent: Instance): Folder
 
 	plazaRoads(folder)
 	for i, pos in env.Cabins do
-		cabin(folder, i, pos)
+		-- an dieser Stelle steht der Robux-Stand (D-128)
+		if i ~= LayoutConfig.RobuxStand.CabinIndex then
+			cabin(folder, i, pos)
+		end
 	end
 	landmarks(folder)
 

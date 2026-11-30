@@ -228,6 +228,10 @@ local LayoutConfig = {
 	-- Elevator: maximale Entfernung zum Käfig, um ihn zu benutzen
 	ElevatorUseDistance = 16,
 
+	-- Robux-Stand (D-128): ersetzt die Holzhütte mit diesem Index aus Environment.Cabins, Front zur
+	-- Gasse des großen Parkplatzes. Die Aussparung der Hütte bleibt unverändert.
+	RobuxStand = { CabinIndex = 2 },
+
 	-- Umgebung (Phase 13a, docs/19 §4): Wiese, Seen zwischen den Plots, Bergkette, Wald, Felsen.
 	-- Rein optisch; Zahlen sind Gestaltungswerte (TODO_LAYOUT), keine Balance.
 	Environment = {

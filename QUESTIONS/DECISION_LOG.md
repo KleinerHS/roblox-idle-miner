@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-128 – Robux-Stand (erster Wurf, nur Optik)
+
+**Source:** Felix, 2026-11-30 (Screenshot mit blau markiertem Feld: „ich will so einen kleinen Straßenstand in dem blau markierten Feld … kein geschlossenes Haus … bau das erst mal, dann verbessern wir es“)
+**Decision:** Offener Marktstand am großen Parkplatz anstelle von Holzhütte 2: Plattform, vier Pfosten, gestreiftes Stoffdach, Tresen mit Auslage, offenes Regal, Verkäufer, Schild „ROBUX SHOP“. Kein Robux-Logo, eigener Edelstein (D-026). Noch keine Produkte, Käufe oder Prompt; die Produkte sind nicht festgelegt (docs/10 §51).
+**Affected systems:** RobuxStandBuilder (neu), CenterBuilder, EnvironmentBuilder, LayoutConfig
+
 ## D-127 – Windrad neben dem Autohaus entfernt
 
 **Source:** Felix, 2026-11-30 (Screenshot: „lösch das Windrad neben dem Autohaus“)

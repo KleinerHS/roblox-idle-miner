@@ -20,6 +20,7 @@ local GameConfig = require(Shared.Config.GameConfig)
 
 local EnvironmentBuilder = require(script.Parent.EnvironmentBuilder)
 local TruckShopBuilder = require(script.Parent.TruckShopBuilder)
+local RobuxStandBuilder = require(script.Parent.RobuxStandBuilder)
 
 local CenterBuilder = {}
 
@@ -986,6 +987,13 @@ function CenterBuilder.build(parent: Instance): Folder
 		label.TextColor3 = Color3.new(1, 1, 1)
 		label.Text = "P"
 		label.Parent = gui
+	end
+
+	-- Robux-Stand am großen Parkplatz (D-128), parallel zu den Stellplätzen, Front zur Platzmitte
+	do
+		local pos = cfg.Environment.Cabins[cfg.RobuxStand.CabinIndex]
+		local at = Vector3.new(c.X + pos.X, TOP, c.Z + pos.Y)
+		RobuxStandBuilder.build(folder, CFrame.lookAt(at, at - sectorFrame(cc.BigLotAngle).LookVector))
 	end
 
 	-- Park mit Teich und Garten mit Pavillon
