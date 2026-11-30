@@ -1,7 +1,7 @@
 --!strict
 -- Robux-Stand (D-128, Felix 2026-11-30: „ein kleiner Straßenstand … kein geschlossenes Haus“).
 -- Offener Marktstand am großen Parkplatz, an der Stelle von Holzhütte 2 (LayoutConfig.RobuxStand).
--- Erster Wurf: reine Optik, noch keine Käufe und kein Prompt. Kein Robux-Logo (D-026),
+-- Optik und Prompt für das Menü (D-129), noch keine Käufe. Kein Robux-Logo (D-026),
 -- keine ausgelegte Ware (Angebot kommt später).
 --
 -- build(parent, cf): cf = Bodenpunkt in der Mitte, Vorderseite = -Z (zur Gasse des Parkplatzes).
@@ -90,6 +90,22 @@ function RobuxStandBuilder.build(parent: Instance, cf: CFrame): Model
 	block.Transparency = 1
 	block.CanQuery = false
 	block.CastShadow = false
+
+	-- Prompt vor dem Tresen: öffnet auf dem Client das Menü (RobuxShopController)
+	local promptPart = part("PromptPart", Vector3.new(2, 2, 1), CFrame.new(0, DECK + 2.6, counterZ - 1.4), WOOD, Enum.Material.SmoothPlastic)
+	promptPart.Transparency = 1
+	promptPart.CanCollide = false
+	promptPart.CanQuery = false
+	promptPart.CastShadow = false
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = "RobuxShopPrompt"
+	prompt.ActionText = "Shop"
+	prompt.ObjectText = "Robux Shop"
+	prompt.HoldDuration = 0
+	prompt.MaxActivationDistance = 10
+	prompt.RequiresLineOfSight = false
+	prompt:SetAttribute("RobuxShop", true)
+	prompt.Parent = promptPart
 
 	-- Nur die Kasse: auf Felix' Wunsch (2026-11-30) liegt nichts zum Verkauf aus
 	deco("CashBox", Vector3.new(1.3, 0.7, 0.9), CFrame.new(1.4, top + 0.35, counterZ), GREEN_DARK, Enum.Material.Metal)

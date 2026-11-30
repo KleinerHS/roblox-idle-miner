@@ -1,5 +1,12 @@
 # Decision Log
 
+## D-129 – Robux-Menü (nur Oberfläche)
+
+**Source:** Felix, 2026-11-30 („ins Angebot nehmen wir erst mal auf: 1. Auto Sell, 2. Teleporter, 3. 3 Stk. Spezialautos, 4. Huckelberrys Hacke, 5. Blackhole Backpack, 6. Geld von 10.000–10.000.000, 7. Futonen Drill … mach schon mal das Menü dafür fertig, Funktionen und Preise machen wir dann, das Menü soll sehr kinderfreundlich und clean aussehen“)
+**Decision:** Menü am Robux-Stand (Prompt „Shop“) mit vier Reitern HELPERS, CARS, GEAR, MONEY und Karten mit 3D-Symbol. Alles „COMING SOON“, keine Preise, keine Käufe. Daten in `Definitions/RobuxProducts`.
+**Annahmen (offen):** „Futonen Drill“ = Photon Drill; Autos vorerst „Special Car 1–3“; Geldstufen $10,000 / $100,000 / $1,000,000 / $10,000,000 (Zwischenstufen TODO_BALANCE).
+**Affected systems:** RobuxProducts, RobuxShopController, RobuxIcon (neu), RobuxStandBuilder, Strings, Bootstrap (Client)
+
 ## D-128 – Robux-Stand (erster Wurf, nur Optik)
 
 **Source:** Felix, 2026-11-30 (Screenshot mit blau markiertem Feld: „ich will so einen kleinen Straßenstand in dem blau markierten Feld … kein geschlossenes Haus … bau das erst mal, dann verbessern wir es“)

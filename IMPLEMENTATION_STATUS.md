@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.72.0 (2026-11-30) – Robux-Menü, nur Oberfläche (D-129)
+
+| System | Dateien | Status |
+|---|---|---|
+| Prompt am Robux-Stand öffnet das Menü mit vier Reitern und 12 Karten, alles „COMING SOON“ | `RobuxProducts.luau`, `RobuxShopController.luau`, `RobuxIcon.luau` (neu), `RobuxStandBuilder.luau`, `Strings.luau`, `Bootstrap.client.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, in Studio nicht getestet (Felix prüft selbst).
+
 ## Version 0.71.1 (2026-11-30) – Robux-Stand ohne Gems und Ware (D-128)
 
 | System | Dateien | Status |

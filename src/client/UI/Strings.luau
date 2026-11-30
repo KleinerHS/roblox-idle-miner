@@ -410,6 +410,12 @@ Strings.Trade = table.freeze({
 	TheyConfirmed = "%s pressed TRADE – your turn!",
 })
 
+-- Menü des Robux-Stands (D-129)
+Strings.RobuxShop = table.freeze({
+	Title = "ROBUX SHOP",
+	ComingSoon = "COMING SOON",
+})
+
 Strings.Hud = table.freeze({
 	MiningLevel = "MINING LEVEL %d",
 	XP = "%s / %s XP",

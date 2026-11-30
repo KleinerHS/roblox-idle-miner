@@ -1,0 +1,55 @@
+--!strict
+-- Angebot des Robux-Stands (D-129, Felix 2026-11-30). Bisher nur Daten für das Menü: noch keine
+-- Preise, Produkt-IDs und Funktionen. Das Menü zeigt überall „COMING SOON“ und kann nichts
+-- auslösen. Neue Angebote einfach hier anhängen.
+
+export type RobuxCategory = { Id: string, Title: string, Color: Color3 }
+export type RobuxProduct = {
+	Id: string,
+	Category: string,
+	DisplayName: string,
+	Description: string,
+	-- Symbol (RobuxIcon) und Grundfarbe des Symbols
+	Icon: string,
+	Color: Color3,
+	-- nur Geldpakete: Betrag in Spielgeld
+	CashAmount: number?,
+}
+
+local categories: { RobuxCategory } = {
+	{ Id = "helpers", Title = "HELPERS", Color = Color3.fromRGB(64, 140, 255) },
+	{ Id = "cars", Title = "CARS", Color = Color3.fromRGB(240, 84, 84) },
+	{ Id = "gear", Title = "GEAR", Color = Color3.fromRGB(148, 92, 236) },
+	{ Id = "money", Title = "MONEY", Color = Color3.fromRGB(44, 176, 92) },
+}
+
+local GOLD = Color3.fromRGB(250, 200, 70)
+
+local list: { RobuxProduct } = {
+	{ Id = "robux_auto_sell", Category = "helpers", DisplayName = "Auto Sell", Description = "Sells your ore for you!", Icon = "AutoSell", Color = Color3.fromRGB(64, 190, 110) },
+	{ Id = "robux_teleporter", Category = "helpers", DisplayName = "Teleporter", Description = "Travel in a blink!", Icon = "Teleporter", Color = Color3.fromRGB(70, 170, 255) },
+	-- Drei Spezialautos: Namen und Modelle legt Felix noch fest
+	{ Id = "robux_car_1", Category = "cars", DisplayName = "Special Car 1", Description = "One of a kind!", Icon = "Car", Color = Color3.fromRGB(236, 64, 64) },
+	{ Id = "robux_car_2", Category = "cars", DisplayName = "Special Car 2", Description = "One of a kind!", Icon = "Car", Color = Color3.fromRGB(60, 120, 240) },
+	{ Id = "robux_car_3", Category = "cars", DisplayName = "Special Car 3", Description = "One of a kind!", Icon = "Car", Color = Color3.fromRGB(250, 196, 48) },
+	{ Id = "robux_pickaxe_huckleberry", Category = "gear", DisplayName = "Huckleberry's Pickaxe", Description = "A legendary pickaxe!", Icon = "Pickaxe", Color = Color3.fromRGB(110, 70, 200) },
+	{ Id = "robux_backpack_black_hole", Category = "gear", DisplayName = "Black Hole Backpack", Description = "Swallows tons of ore!", Icon = "BlackHole", Color = Color3.fromRGB(150, 80, 255) },
+	{ Id = "robux_drill_photon", Category = "gear", DisplayName = "Photon Drill", Description = "Drills with light!", Icon = "Drill", Color = Color3.fromRGB(40, 210, 255) },
+	-- Geld: Felix' Spanne 10.000 bis 10.000.000; die Stufen dazwischen sind TODO_BALANCE
+	{ Id = "robux_money_10k", Category = "money", DisplayName = "Small Cash", Description = "A small bag!", Icon = "Money1", Color = GOLD, CashAmount = 10_000 },
+	{ Id = "robux_money_100k", Category = "money", DisplayName = "Nice Cash", Description = "A nice pile!", Icon = "Money2", Color = GOLD, CashAmount = 100_000 },
+	{ Id = "robux_money_1m", Category = "money", DisplayName = "Big Cash", Description = "A big pile!", Icon = "Money3", Color = GOLD, CashAmount = 1_000_000 },
+	{ Id = "robux_money_10m", Category = "money", DisplayName = "Giant Cash", Description = "A mountain of money!", Icon = "Money4", Color = GOLD, CashAmount = 10_000_000 },
+}
+
+local byId: { [string]: RobuxProduct } = {}
+for _, p in list do
+	assert(byId[p.Id] == nil, `Doppelte Robux-Produkt-ID {p.Id}`)
+	byId[p.Id] = p
+end
+
+return table.freeze({
+	Categories = table.freeze(categories),
+	List = table.freeze(list),
+	ById = table.freeze(byId),
+})
