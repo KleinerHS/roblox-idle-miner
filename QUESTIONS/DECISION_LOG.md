@@ -4,6 +4,7 @@
 
 **Source:** Felix, 2026-11-30 („ins Angebot nehmen wir erst mal auf: 1. Auto Sell, 2. Teleporter, 3. 3 Stk. Spezialautos, 4. Huckelberrys Hacke, 5. Blackhole Backpack, 6. Geld von 10.000–10.000.000, 7. Futonen Drill … mach schon mal das Menü dafür fertig, Funktionen und Preise machen wir dann, das Menü soll sehr kinderfreundlich und clean aussehen“)
 **Decision:** Menü am Robux-Stand (Prompt „Shop“) mit vier Reitern HELPERS, CARS, GEAR, MONEY und Karten mit 3D-Symbol. Alles „COMING SOON“, keine Preise, keine Käufe. Daten in `Definitions/RobuxProducts`.
+**Nachtrag (Felix 2026-11-30: „der Shop soll eine Seite sein, in der man einfach runterscrollen kann“, Version 0.72.1):** Reiter entfernt, eine scrollbare Seite mit farbiger Überschrift je Kategorie.
 **Annahmen (offen):** „Futonen Drill“ = Photon Drill; Autos vorerst „Special Car 1–3“; Geldstufen $10,000 / $100,000 / $1,000,000 / $10,000,000 (Zwischenstufen TODO_BALANCE).
 **Affected systems:** RobuxProducts, RobuxShopController, RobuxIcon (neu), RobuxStandBuilder, Strings, Bootstrap (Client)
 

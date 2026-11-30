@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.72.1 (2026-11-30) – Robux-Menü als eine scrollbare Seite (D-129)
+
+| System | Dateien | Status |
+|---|---|---|
+| Reiter entfernt, alle Angebote auf einer Seite zum Runterscrollen | `RobuxShopController.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, in Studio nicht getestet (Felix prüft selbst).
+
 ## Version 0.72.0 (2026-11-30) – Robux-Menü, nur Oberfläche (D-129)
 
 | System | Dateien | Status |
