@@ -1,9 +1,11 @@
 --!strict
--- Aussehen des Robux-Menüs (D-129): eine Seite zum Runterscrollen, je Kategorie eine farbige
--- Überschrift und Karten mit 3D-Symbol, Name und kurzem Satz. Reine Darstellung ohne Spiellogik,
--- genutzt vom RobuxShopController und vom Studio-Plugin (Knopf „Robux UI“, D-130).
+-- Aussehen des Robux-Menüs (D-129, D-131): bunt und verspielt, eine Seite zum Runterscrollen.
+-- Überstehender Titel mit Symbol, links Sprungknöpfe, je Kategorie eine gestreifte Tafel mit großen
+-- Karten, dicken Umrissen und wippenden 3D-Symbolen. Reine Darstellung ohne Spiellogik, genutzt vom
+-- RobuxShopController und vom Studio-Plugin (Knopf „Robux UI“, D-130).
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local RobuxProducts = require(Shared.Definitions.RobuxProducts)
@@ -17,110 +19,280 @@ local TEXT = Strings.RobuxShop
 
 local RobuxShopView = {}
 
--- Farben passend zum Stand: Grün und Creme
 local FONT = Font.new("rbxasset://fonts/families/FredokaOne.json")
-local INK = Color3.fromRGB(44, 48, 60)
-local SOFT = Color3.fromRGB(112, 116, 130)
 local WHITE = Color3.fromRGB(255, 255, 255)
-local PANEL = Color3.fromRGB(255, 250, 238)
-local HEADER = Color3.fromRGB(36, 160, 98)
-local RED = Color3.fromRGB(236, 82, 82)
-local BUTTON_OFF = Color3.fromRGB(230, 230, 234)
+local BLACK = Color3.new(0, 0, 0)
+local INK = Color3.fromRGB(38, 30, 62) -- dunkle Umrisse
+local BODY_TOP = Color3.fromRGB(74, 214, 168)
+local BODY_BOTTOM = Color3.fromRGB(22, 132, 140)
+local GOLD = Color3.fromRGB(255, 206, 58)
+local GOLD_DARK = Color3.fromRGB(246, 150, 28)
+local RED = Color3.fromRGB(255, 84, 92)
+local RED_DARK = Color3.fromRGB(206, 36, 62)
+
+-- Maße (Pixel vor der Skalierung)
+local SIDE = 96 -- Platz für die Sprungknöpfe
+local TOP = 40 -- so weit ragt der Titel über das Fenster
+local GAP = 18
+local HEADING = 62
+local CARD_HEIGHT = 286
+local WIDE_HEIGHT = 196
 
 local function corner(radius: number): Instance
 	return Create("UICorner", { CornerRadius = UDim.new(0, radius) })
 end
 
--- Text, der sich der Fläche anpasst, aber nie größer als maxSize wird
-local function label(maxSize: number, props: { [string]: any }): TextLabel
-	props.BackgroundTransparency = props.BackgroundTransparency or 1
-	props.FontFace = FONT
-	props.TextColor3 = props.TextColor3 or INK
-	props.TextScaled = true
-	return Create("TextLabel", props, {
-		Create("UITextSizeConstraint", { MinTextSize = 8, MaxTextSize = maxSize }),
+local function outline(thickness: number, color: Color3?): Instance
+	return Create("UIStroke", {
+		Color = color or INK,
+		Thickness = thickness,
+		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
 	})
 end
 
-local function productCard(parent: Instance, product: RobuxProducts.RobuxProduct, color: Color3, order: number)
+local function gradient(top: Color3, bottom: Color3): Instance
+	return Create("UIGradient", { Color = ColorSequence.new(top, bottom), Rotation = 90 })
+end
+
+-- Schräge Bonbon-Streifen als Farbverlauf
+local function stripes(a: Color3, b: Color3): Instance
+	local keys = {}
+	local bands = 8
+	for i = 0, bands - 1 do
+		local color = if i % 2 == 0 then a else b
+		table.insert(keys, ColorSequenceKeypoint.new(i / bands + (if i == 0 then 0 else 0.002), color))
+		table.insert(keys, ColorSequenceKeypoint.new((i + 1) / bands, color))
+	end
+	return Create("UIGradient", { Color = ColorSequence.new(keys), Rotation = 25 })
+end
+
+-- Dicke weiße Schrift mit dunklem Umriss
+local function label(maxSize: number, stroke: number, props: { [string]: any }): TextLabel
+	props.BackgroundTransparency = 1
+	props.FontFace = FONT
+	props.TextColor3 = props.TextColor3 or WHITE
+	props.TextScaled = true
+	return Create("TextLabel", props, {
+		Create("UITextSizeConstraint", { MinTextSize = 6, MaxTextSize = maxSize }),
+		Create("UIStroke", { Color = INK, Thickness = stroke }),
+	})
+end
+
+-- Symbol, das sanft auf und ab wippt
+local function bob(target: GuiObject, delay: number)
+	local goal = target.Position - UDim2.fromOffset(0, 8)
+	local info = TweenInfo.new(1.1, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true, delay)
+	TweenService:Create(target, info, { Position = goal }):Play()
+end
+
+-- Heller Schein aus zwei Kreisen hinter dem Symbol
+local function icon(parent: Instance, product: RobuxProducts.RobuxProduct, center: UDim2, size: number, order: number)
+	for k, f in { 1.02, 0.78 } do
+		Create("Frame", {
+			Name = `Glow{k}`,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = center,
+			Size = UDim2.fromOffset(size * f, size * f),
+			BackgroundColor3 = WHITE,
+			BackgroundTransparency = 0.72,
+			Parent = parent,
+		}, { Create("UICorner", { CornerRadius = UDim.new(1, 0) }) })
+	end
+	local view = RobuxIcon.create(product.Icon, product.Color, size)
+	view.AnchorPoint = Vector2.new(0.5, 0.5)
+	view.Position = center + UDim2.fromOffset(0, 4)
+	view.ZIndex = 2
+	view.Parent = parent
+	bob(view, (order % 4) * 0.25)
+end
+
+-- Goldenes Band statt Kaufknopf: noch kein Kauf möglich, löst nichts aus
+local function soonPill(parent: Instance, position: UDim2, size: UDim2)
+	local pill = Create("Frame", {
+		Name = "Soon",
+		Position = position,
+		Size = size,
+		BackgroundColor3 = WHITE,
+		Parent = parent,
+	}, { corner(16), outline(3), gradient(GOLD, GOLD_DARK) })
+	-- Glanzkante oben
+	Create("Frame", {
+		Position = UDim2.new(0, 8, 0, 5),
+		Size = UDim2.new(1, -16, 0, 9),
+		BackgroundColor3 = WHITE,
+		BackgroundTransparency = 0.6,
+		Parent = pill,
+	}, { corner(6) })
+	label(25, 2.5, {
+		Position = UDim2.fromOffset(8, 5),
+		Size = UDim2.new(1, -16, 1, -10),
+		ZIndex = 2,
+		Text = TEXT.ComingSoon,
+		Parent = pill,
+	})
+end
+
+local function badge(parent: Instance, text: string)
+	local tag = Create("Frame", {
+		Name = "Badge",
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, 8, 0, -8),
+		Size = UDim2.fromOffset(112, 36),
+		Rotation = 6,
+		BackgroundColor3 = WHITE,
+		ZIndex = 4,
+		Parent = parent,
+	}, { corner(12), outline(3), gradient(RED, RED_DARK) })
+	label(22, 2, {
+		Position = UDim2.fromOffset(6, 4),
+		Size = UDim2.new(1, -12, 1, -8),
+		ZIndex = 5,
+		Text = text,
+		Parent = tag,
+	})
+end
+
+local function productCard(parent: Instance, product: RobuxProducts.RobuxProduct, color: Color3, order: number, wide: boolean)
 	local card = Create("Frame", {
 		Name = product.Id,
 		BackgroundColor3 = WHITE,
 		LayoutOrder = order,
 		Parent = parent,
-	}, { corner(22), Create("UIStroke", { Color = color:Lerp(WHITE, 0.55), Thickness = 3 }) })
-	-- Bühne in zarter Farbe mit großem Symbol
-	local stage = Create("Frame", {
-		Position = UDim2.fromOffset(10, 10),
-		Size = UDim2.new(1, -20, 0, 132),
-		BackgroundColor3 = color:Lerp(WHITE, 0.82),
+	}, { corner(22), outline(4), gradient(color:Lerp(WHITE, 0.5), color:Lerp(BLACK, 0.18)) })
+	-- helle Innenkante
+	Create("Frame", {
+		Position = UDim2.fromOffset(5, 5),
+		Size = UDim2.new(1, -10, 1, -10),
+		BackgroundTransparency = 1,
 		Parent = card,
-	}, { corner(16) })
-	local icon = RobuxIcon.create(product.Icon, product.Color, 124)
-	icon.AnchorPoint = Vector2.new(0.5, 0.5)
-	icon.Position = UDim2.fromScale(0.5, 0.5)
-	icon.Parent = stage
+	}, { corner(18), Create("UIStroke", { Color = WHITE, Thickness = 2.5, Transparency = 0.45 }) })
 
-	label(25, {
-		Position = UDim2.fromOffset(12, 148),
-		Size = UDim2.new(1, -24, 0, 32),
-		Text = if product.CashAmount then "$" .. NumberFormat.withSeparators(product.CashAmount) else product.DisplayName,
-		Parent = card,
-	})
-	label(17, {
-		Position = UDim2.fromOffset(12, 180),
-		Size = UDim2.new(1, -24, 0, 24),
-		TextColor3 = SOFT,
-		Text = product.Description,
-		Parent = card,
-	})
-	-- Noch kein Kauf möglich: bewusst kein Knopf
-	local soon = label(21, {
-		Position = UDim2.new(0, 12, 1, -56),
-		Size = UDim2.new(1, -24, 0, 44),
-		BackgroundTransparency = 0,
-		BackgroundColor3 = BUTTON_OFF,
-		TextColor3 = SOFT,
-		Text = TEXT.ComingSoon,
-		Parent = card,
-	})
-	corner(16).Parent = soon
+	local title = if product.CashAmount then "$" .. NumberFormat.withSeparators(product.CashAmount) else product.DisplayName
+	if wide then
+		icon(card, product, UDim2.new(0.22, 0, 0.5, 0), 158, order)
+		label(36, 3, {
+			Position = UDim2.new(0.43, 0, 0, 16),
+			Size = UDim2.new(0.57, -18, 0, 48),
+			Text = title,
+			Parent = card,
+		})
+		label(21, 2, {
+			Position = UDim2.new(0.43, 0, 0, 66),
+			Size = UDim2.new(0.57, -18, 0, 44),
+			TextWrapped = true,
+			Text = product.Description,
+			Parent = card,
+		})
+		soonPill(card, UDim2.new(0.43, 0, 1, -72), UDim2.new(0.57, -20, 0, 54))
+	else
+		icon(card, product, UDim2.new(0.5, 0, 0, 84), 136, order)
+		label(30, 3, {
+			Position = UDim2.new(0, 10, 0, 156),
+			Size = UDim2.new(1, -20, 0, 38),
+			Text = title,
+			Parent = card,
+		})
+		label(19, 2, {
+			Position = UDim2.new(0, 12, 0, 194),
+			Size = UDim2.new(1, -24, 0, 26),
+			Text = product.Description,
+			Parent = card,
+		})
+		soonPill(card, UDim2.new(0, 14, 1, -62), UDim2.new(1, -28, 0, 48))
+	end
+	if product.Badge then
+		badge(card, product.Badge)
+	end
 end
 
--- Überschrift einer Kategorie und darunter ihre Karten
-local function section(page: Instance, category: RobuxProducts.RobuxCategory, order: number)
-	local heading = label(26, {
-		Name = `{category.Id}Title`,
-		LayoutOrder = order * 2 - 1,
-		Size = UDim2.new(1, -20, 0, 46),
-		BackgroundTransparency = 0,
-		BackgroundColor3 = category.Color,
-		TextColor3 = WHITE,
-		Text = category.Title,
-		Parent = page,
-	})
-	corner(18).Parent = heading
-	local cards = Create("Frame", {
-		Name = category.Id,
-		LayoutOrder = order * 2,
-		Size = UDim2.new(1, -20, 0, 0),
-		AutomaticSize = Enum.AutomaticSize.Y,
-		BackgroundTransparency = 1,
-		Parent = page,
-	}, {
-		Create("UIGridLayout", {
-			CellSize = UDim2.fromOffset(212, 276),
-			CellPadding = UDim2.fromOffset(16, 16),
-			HorizontalAlignment = Enum.HorizontalAlignment.Center,
-			SortOrder = Enum.SortOrder.LayoutOrder,
-		}),
-		Create("UIPadding", { PaddingTop = UDim.new(0, 4), PaddingBottom = UDim.new(0, 12) }),
-	})
-	for i, product in RobuxProducts.List do
+-- Bunte Tafel einer Kategorie; gibt ihre Höhe zurück
+local function section(page: Instance, category: RobuxProducts.RobuxCategory, order: number): number
+	local products = {}
+	for _, product in RobuxProducts.List do
 		if product.Category == category.Id then
-			productCard(cards, product, category.Color, i)
+			table.insert(products, product)
 		end
 	end
+	local columns = math.min(math.max(#products, 1), 4)
+	local wide = columns <= 2
+	local cardHeight = if wide then WIDE_HEIGHT else CARD_HEIGHT
+	local rows = math.ceil(#products / columns)
+	local height = HEADING + 10 + rows * cardHeight + (rows - 1) * GAP + 20
+
+	local board = Create("Frame", {
+		Name = category.Id,
+		LayoutOrder = order,
+		Size = UDim2.new(1, -30, 0, height),
+		BackgroundColor3 = WHITE,
+		Parent = page,
+	}, { corner(26), outline(4), stripes(category.Color, category.Color:Lerp(WHITE, 0.14)) })
+	-- Überschrift mit Unterzeile
+	label(44, 4, {
+		Position = UDim2.fromOffset(22, 6),
+		Size = UDim2.new(0.55, -22, 0, HEADING - 8),
+		TextXAlignment = Enum.TextXAlignment.Left,
+		Text = category.Title,
+		Parent = board,
+	})
+	label(25, 2.5, {
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, -22, 0, 14),
+		Size = UDim2.new(0.45, -22, 0, HEADING - 24),
+		TextXAlignment = Enum.TextXAlignment.Right,
+		TextColor3 = GOLD,
+		Text = category.Subtitle,
+		Parent = board,
+	})
+	local cards = Create("Frame", {
+		Name = "Cards",
+		Position = UDim2.fromOffset(20, HEADING + 10),
+		Size = UDim2.new(1, -40, 1, -HEADING - 30),
+		BackgroundTransparency = 1,
+		Parent = board,
+	}, {
+		Create("UIGridLayout", {
+			CellSize = UDim2.new(1 / columns, -GAP * (columns - 1) / columns, 0, cardHeight),
+			CellPadding = UDim2.fromOffset(GAP, GAP),
+			FillDirectionMaxCells = columns,
+			SortOrder = Enum.SortOrder.LayoutOrder,
+		}),
+	})
+	for i, product in products do
+		productCard(cards, product, category.CardColor, i, wide)
+	end
+	return height
+end
+
+-- Sprungknopf links neben dem Fenster
+local function jumpButton(parent: Instance, page: ScrollingFrame, category: RobuxProducts.RobuxCategory, order: number)
+	local b: TextButton = Create("TextButton", {
+		Name = category.Id,
+		LayoutOrder = order,
+		Size = UDim2.fromOffset(82, 92),
+		BackgroundColor3 = WHITE,
+		AutoButtonColor = true,
+		Text = "",
+		Parent = parent,
+	}, { corner(20), outline(4), gradient(category.Color:Lerp(WHITE, 0.35), category.Color) })
+	local view = RobuxIcon.create(category.Icon, category.CardColor, 60)
+	view.AnchorPoint = Vector2.new(0.5, 0)
+	view.Position = UDim2.new(0.5, 0, 0, 4)
+	view.Parent = b
+	label(19, 2, {
+		Position = UDim2.new(0, 4, 1, -30),
+		Size = UDim2.new(1, -8, 0, 26),
+		Text = category.Title,
+		Parent = b,
+	})
+	b.Activated:Connect(function()
+		local board = page:FindFirstChild(category.Id)
+		if board and board:IsA("GuiObject") then
+			local y = board.AbsolutePosition.Y - page.AbsolutePosition.Y + page.CanvasPosition.Y - 10
+			TweenService:Create(page, TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+				CanvasPosition = Vector2.new(0, math.max(0, y)),
+			}):Play()
+		end
+	end)
 end
 
 -- Baut das Fenster (noch ohne Karten, ausgeschaltet, ohne Parent)
@@ -132,77 +304,115 @@ function RobuxShopView.create(onClose: () -> ()): (ScreenGui, ScrollingFrame)
 		DisplayOrder = 36,
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 	})
+	-- Unsichtbarer Rahmen um alles (Fenster, Titel, Sprungknöpfe), wird als Ganzes skaliert
 	local panel = Create("Frame", {
 		Name = "Panel",
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.5),
-		Size = UDim2.fromScale(0.94, 0.92),
-		BackgroundColor3 = PANEL,
+		Size = UDim2.fromScale(0.96, 0.92),
+		BackgroundTransparency = 1,
 		Parent = gui,
 	}, {
-		corner(28),
-		Create("UIStroke", { Color = HEADER, Thickness = 5 }),
-		Create("UISizeConstraint", { MaxSize = Vector2.new(980, 680) }),
+		Create("UISizeConstraint", { MaxSize = Vector2.new(1120, 760) }),
 	})
-
-	-- Kopf: Titel und großes rotes X
-	local header = Create("Frame", {
-		Position = UDim2.fromOffset(14, 14),
-		Size = UDim2.new(1, -28, 0, 64),
-		BackgroundColor3 = HEADER,
+	local body = Create("Frame", {
+		Name = "Body",
+		Position = UDim2.fromOffset(SIDE, TOP),
+		Size = UDim2.new(1, -SIDE - 20, 1, -TOP),
+		BackgroundColor3 = WHITE,
+		Active = true,
 		Parent = panel,
-	}, { corner(20) })
-	label(38, {
-		Position = UDim2.fromOffset(24, 8),
-		Size = UDim2.new(1, -110, 1, -16),
-		TextColor3 = WHITE,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		Text = TEXT.Title,
-		Parent = header,
-	})
-	local closeButton: TextButton = Create("TextButton", {
-		Name = "Close",
-		AnchorPoint = Vector2.new(1, 0.5),
-		Position = UDim2.new(1, -8, 0.5, 0),
-		Size = UDim2.fromOffset(50, 50),
-		BackgroundColor3 = RED,
-		FontFace = FONT,
-		TextSize = 28,
-		TextColor3 = WHITE,
-		Text = "X",
-		Parent = header,
-	}, { corner(16) })
-	closeButton.Activated:Connect(onClose)
+	}, { corner(34), outline(7), gradient(BODY_TOP, BODY_BOTTOM) })
+	Create("Frame", {
+		Position = UDim2.fromOffset(6, 6),
+		Size = UDim2.new(1, -12, 1, -12),
+		BackgroundTransparency = 1,
+		Parent = body,
+	}, { corner(28), Create("UIStroke", { Color = WHITE, Thickness = 4, Transparency = 0.25 }) })
 
 	-- Eine Seite zum Runterscrollen (es kommen später weitere Angebote dazu)
 	local page: ScrollingFrame = Create("ScrollingFrame", {
 		Name = "Page",
-		Position = UDim2.fromOffset(14, 90),
-		Size = UDim2.new(1, -28, 1, -104),
+		Position = UDim2.fromOffset(16, 62),
+		Size = UDim2.new(1, -32, 1, -78),
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
-		ScrollBarThickness = 10,
-		ScrollBarImageColor3 = HEADER,
+		ScrollBarThickness = 12,
+		ScrollBarImageColor3 = GOLD,
 		ScrollingDirection = Enum.ScrollingDirection.Y,
-		AutomaticCanvasSize = Enum.AutomaticSize.Y,
 		CanvasSize = UDim2.new(),
-		Parent = panel,
+		Parent = body,
 	}, {
 		Create("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			HorizontalAlignment = Enum.HorizontalAlignment.Center,
-			Padding = UDim.new(0, 10),
+			Padding = UDim.new(0, GAP),
 		}),
-		Create("UIPadding", { PaddingTop = UDim.new(0, 4), PaddingBottom = UDim.new(0, 8) }),
+		Create("UIPadding", { PaddingTop = UDim.new(0, 10), PaddingBottom = UDim.new(0, 14) }),
 	})
+
+	-- Titel ragt oben heraus, leicht schräg, mit großem Symbol
+	local titleIcon = RobuxIcon.create("Money4", GOLD, 128)
+	titleIcon.Name = "TitleIcon"
+	titleIcon.AnchorPoint = Vector2.new(0.5, 0.5)
+	titleIcon.Position = UDim2.fromOffset(SIDE + 50, 50)
+	titleIcon.ZIndex = 5
+	titleIcon.Parent = panel
+	label(70, 6, {
+		Name = "Title",
+		Position = UDim2.fromOffset(SIDE + 112, 2),
+		Size = UDim2.new(1, -SIDE - 250, 0, 86),
+		Rotation = -1.5,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		ZIndex = 5,
+		Text = TEXT.Title,
+		Parent = panel,
+	})
+
+	-- Rotes X ragt an der Ecke heraus
+	local closeButton: TextButton = Create("TextButton", {
+		Name = "Close",
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, -2, 0, 16),
+		Size = UDim2.fromOffset(68, 68),
+		BackgroundColor3 = WHITE,
+		AutoButtonColor = true,
+		Text = "",
+		ZIndex = 6,
+		Parent = panel,
+	}, { corner(20), outline(5), gradient(RED, RED_DARK) })
+	label(46, 3.5, {
+		Position = UDim2.fromOffset(6, 6),
+		Size = UDim2.new(1, -12, 1, -12),
+		ZIndex = 7,
+		Text = "X",
+		Parent = closeButton,
+	})
+	closeButton.Activated:Connect(onClose)
+
+	-- Sprungknöpfe zu den Kategorien
+	local side = Create("Frame", {
+		Name = "Side",
+		Position = UDim2.fromOffset(4, TOP + 70),
+		Size = UDim2.new(0, 84, 1, -TOP - 80),
+		BackgroundTransparency = 1,
+		Parent = panel,
+	}, {
+		Create("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 16) }),
+	})
+	for i, category in RobuxProducts.Categories do
+		jumpButton(side, page, category, i)
+	end
 	return gui, page
 end
 
 -- Alle Kategorien mit Karten in die Seite setzen
 function RobuxShopView.fill(page: ScrollingFrame)
+	local total = 24
 	for i, category in RobuxProducts.Categories do
-		section(page, category, i)
+		total += section(page, category, i) + GAP
 	end
+	page.CanvasSize = UDim2.fromOffset(0, total - GAP)
 end
 
 return table.freeze(RobuxShopView)

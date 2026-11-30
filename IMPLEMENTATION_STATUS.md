@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.73.0 (2026-11-30) – Robux-Menü bunt und verspielt (D-131)
+
+| System | Dateien | Status |
+|---|---|---|
+| Robux-Menü neu gestaltet: Streifentafeln, große Karten, dicke Umrisse, Sprungknöpfe | `RobuxShopView.luau`, `RobuxProducts.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, in Studio nicht getestet (Felix prüft selbst).
+
 ## Version 0.72.2 (2026-11-30) – Robux-Menü ohne Spieltest ansehen (D-130)
 
 | System | Dateien | Status |

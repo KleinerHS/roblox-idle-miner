@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-131 – Robux-Menü bunt und verspielt
+
+**Source:** Felix, 2026-11-30 (Beispielbild eines bunten Spiel-Shops: „das sieht sehr schlicht und trocken aus, hier ist ein Beispielbild, es soll nicht genau so sein, aber so ähnlich“)
+**Decision:** Eigene Gestaltung in dieser Art, nichts aus dem Beispiel übernommen: Türkisfarbenes Fenster mit dicken Umrissen, überstehender Titel mit Münzsymbol, überstehendes rotes X, Sprungknöpfe links, gestreifte Tafel je Kategorie, große Karten mit Verlauf, Schein, wippenden 3D-Symbolen, Schildchen und goldenem Band „COMING SOON“. Weiter eine Seite zum Scrollen, keine Käufe.
+**Affected systems:** RobuxShopView, RobuxProducts
+
 ## D-130 – UI-Vorschau in Studio (Robux-Menü)
 
 **Source:** Felix, 2026-11-30 („wo kann ich mir denn die UIs direkt anschauen, ohne einen Spieltest zu starten“ – „nur Robux-Shop“)
