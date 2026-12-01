@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.76.2 (2026-12-01) – Geschenkter Drill bleibt beim Prestige (D-136)
+
+| System | Dateien | Status |
+|---|---|---|
+| Belohnung Drill MK14 als prestigefest markiert (Umsetzung folgt mit der Vergabe) | `RobuxProducts.luau` | IMPLEMENTED (nur Daten) |
+
+Nur Rojo-Build, in Studio nicht getestet.
+
 ## Version 0.76.1 (2026-12-01) – Zweite Stufe im Belohnungsbalken (D-136)
 
 | System | Dateien | Status |
