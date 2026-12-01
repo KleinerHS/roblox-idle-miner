@@ -1,5 +1,14 @@
 # Implementation Status
 
+## Version 0.79.1 (2026-12-01) – Preise im Robux-Shop (D-140)
+
+| System | Dateien | Status |
+|---|---|---|
+| Preise für Hypercar, Hacken, Rucksack und Geld; neues Paket $100.000.000 | `RobuxProducts.luau`, `RobuxShopView.luau`, `RobuxIcon.luau` | TESTING_REQUIRED |
+| Kauf und Wirkung dieser Artikel | – | noch nicht gebaut |
+
+Nur Rojo-Build, in Studio nicht getestet. Preis für $10.000.000 und Futonen Drill offen.
+
 ## Version 0.79.0 (2026-12-01) – Teleporter für 100 Robux (D-139)
 
 | System | Dateien | Status |

@@ -205,6 +205,9 @@ local builders: { [string]: (Model, Color3) -> () } = {
 	Money4 = function(m)
 		coins(m, { Vector3.new(0, -0.6, 11), Vector3.new(1.4, -0.4, 8), Vector3.new(-1.4, -0.3, 8), Vector3.new(0.6, 0.9, 5), Vector3.new(-0.8, 1, 4), Vector3.new(2, 0.9, 3) })
 	end,
+	Money5 = function(m)
+		coins(m, { Vector3.new(0, -0.6, 14), Vector3.new(1.4, -0.4, 11), Vector3.new(-1.4, -0.3, 11), Vector3.new(0.6, 0.9, 8), Vector3.new(-0.8, 1, 7), Vector3.new(2, 0.9, 5), Vector3.new(-2.2, 0.9, 5) })
+	end,
 }
 
 -- Flache Symbole sieht die Kamera fast gerade von vorne

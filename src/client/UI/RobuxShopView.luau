@@ -225,7 +225,8 @@ local function section(page: Instance, category: RobuxProducts.RobuxCategory, or
 			table.insert(products, product)
 		end
 	end
-	local columns = math.min(math.max(#products, 1), 4)
+	-- fünf Karten als 3 + 2 (mittig), damit keine allein in der Zeile steht
+	local columns = if #products == 5 then 3 else math.min(math.max(#products, 1), 4)
 	local wide = columns <= 2
 	local cardHeight = if wide then WIDE_HEIGHT else CARD_HEIGHT
 	local rows = math.ceil(#products / columns)
@@ -266,6 +267,7 @@ local function section(page: Instance, category: RobuxProducts.RobuxCategory, or
 			CellSize = UDim2.new(1 / columns, -GAP * (columns - 1) / columns, 0, cardHeight),
 			CellPadding = UDim2.fromOffset(GAP, GAP),
 			FillDirectionMaxCells = columns,
+			HorizontalAlignment = Enum.HorizontalAlignment.Center,
 			SortOrder = Enum.SortOrder.LayoutOrder,
 		}),
 	})

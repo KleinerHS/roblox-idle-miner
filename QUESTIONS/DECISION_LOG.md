@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-140 – Preise im Robux-Shop
+
+**Source:** Felix, 2026-12-01
+**Decision:** Hypercar 180, Huckleberry's Pickaxe 140, Drill Pickaxe 500, Black Hole Backpack 500 Robux. Geld: $10.000 = 50, $100.000 = 100, $1.000.000 = 450, neu $100.000.000 = 890 Robux. Offen: Preis für $10.000.000 und Futonen Drill. Nur Anzeige, noch keine Käufe.
+**Affected systems:** RobuxProducts, RobuxShopView, RobuxIcon
+
 ## D-139 – Teleporter für 100 Robux
 
 **Source:** Felix, 2026-12-01 („Teleporter soll 100 RB kosten und gibt dem Spieler ein Teleport-Item ins Inventar, das er dauerhaft behält; das Item öffnet ein kleines Menü, mit dem man sich zu allen Läden und wieder in die Base teleportieren kann“)
