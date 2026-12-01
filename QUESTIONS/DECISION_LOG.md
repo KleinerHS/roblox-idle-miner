@@ -19,6 +19,7 @@
 **Decision:**
 - `vehicle_hypercar` ist `RobuxOnly`: nicht mehr im Autohaus-Katalog, nicht mehr ausgestellt, der Server lehnt den Kauf für Spielgeld ab. Wer es schon besitzt, behält es und sieht die Karte weiter für SPAWN.
 - Robux-Menü: „Hypercar“ ersetzt „Special Car 1“ (echtes Modell als Bild), „Auto Clicker“ neu unter HELPERS. Weiterhin ohne Preis und Kauf.
+- Nachtrag (Felix 2026-12-01: „beim Hypercar mach im Shop bitte auch noch ein echtes Bild vom Auto rein“, Version 0.75.3): echtes Modell auch in der Studio-Vorschau, schräg von vorne und formatfüllend.
 **Affected systems:** Vehicles, ShopService, ShopController, RobuxProducts, RobuxIcon
 
 ## D-131 – Robux-Menü bunt und verspielt

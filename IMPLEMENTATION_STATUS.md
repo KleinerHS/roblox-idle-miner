@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.75.3 (2026-12-01) – Echtes Bild vom Hypercar (D-132)
+
+| System | Dateien | Status |
+|---|---|---|
+| Robux-Menü: Hypercar mit echtem Modell, auch in „Robux UI“, schräg von vorne | `RobuxIcon.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, in Studio nicht getestet (Felix prüft selbst).
+
 ## Version 0.75.2 (2026-12-01) – Black Hole Backpack mit Felix' Modell (D-134)
 
 | System | Dateien | Status |

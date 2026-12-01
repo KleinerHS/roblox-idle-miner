@@ -119,6 +119,29 @@ local builders: { [string]: (Model, Color3) -> () } = {
 	end,
 }
 
+-- Echtes Auto schräg von vorne, so groß wie möglich (Front der Fahrzeuge = -Z)
+local function vehicleView(template: Model, size: number): ViewportFrame
+	local view = ModelIcon.frame(template, size, "RobuxIcon")
+	local clone = view:FindFirstChildOfClass("Model") :: Model
+	-- unsichtbare Hilfsteile würden das Bild verkleinern
+	for _, name in { "CargoFill", "SeatMarker" } do
+		local helper = clone:FindFirstChild(name, true)
+		if helper then
+			helper:Destroy()
+		end
+	end
+	-- Maße unabhängig von der Pivot-Drehung bestimmen
+	clone.PrimaryPart = nil
+	clone.WorldPivot = CFrame.new()
+	local bounds, extents = clone:GetBoundingBox()
+	local camera = view.CurrentCamera :: Camera
+	local direction = Vector3.new(-0.8, 0.36, -1).Unit
+	local width = extents.X * math.abs(direction.Z) + extents.Z * math.abs(direction.X)
+	local distance = width * 0.54 / math.tan(math.rad(camera.FieldOfView / 2)) + extents.X * 0.4
+	camera.CFrame = CFrame.lookAt(bounds.Position + direction * distance, bounds.Position)
+	return view
+end
+
 function RobuxIcon.create(icon: string, color: Color3, size: number): ViewportFrame
 	if icon == "BlackHoleBackpack" then
 		local template = ReplicatedStorage:WaitForChild(icon) :: Model
@@ -171,14 +194,21 @@ function RobuxIcon.create(icon: string, color: Color3, size: number): ViewportFr
 		end
 		return view
 	end
-	-- „Vehicle:<Id>“: echtes Fahrzeugmodell (im Spiel), sonst das einfache Auto (z. B. Studio-Vorschau)
+	-- „Vehicle:<Id>“: echtes Fahrzeugmodell, sonst das einfache Auto
 	local vehicleId = string.match(icon, "^Vehicle:(.+)$")
 	if vehicleId then
 		local showcase = game:GetService("ReplicatedStorage"):FindFirstChild("ShowcaseModels")
 		local folder = showcase and showcase:FindFirstChild("vehicle")
 		local template = folder and folder:FindFirstChild(vehicleId)
+		if not template then
+			-- Studio-Vorschau: ohne Spielstart gibt es nur die Fahrzeugvorlage (auf dem Client im Spiel
+			-- ist ServerStorage leer)
+			local vendor = game:GetService("ServerStorage"):FindFirstChild("Vendor")
+			local bodies = vendor and vendor:FindFirstChild("VehicleBodies")
+			template = bodies and bodies:FindFirstChild(vehicleId)
+		end
 		if template and template:IsA("Model") then
-			return ModelIcon.frame(template, size, "RobuxIcon", 0.8)
+			return vehicleView(template, size)
 		end
 		icon = "Car"
 	end
