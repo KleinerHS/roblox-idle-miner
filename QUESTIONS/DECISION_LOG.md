@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-133 – Felix' Modelle im Robux-Menü, Drill Pickaxe neu
+
+**Source:** Felix, 2026-12-01 („hier sind ein paar Sachen, die wir so in den Robux-Shop packen, Drill Pickaxe ist neu und machen wir auch so rein“, mit DrillPickaxe.rbxm, HuckelberrysPickaxe.rbxm, FutonenDrill.rbxm)
+**Decision:** Die drei Modelle liegen unter `assets/` und werden per Rojo nach `ReplicatedStorage` übertragen. Die GEAR-Karten „Huckelberrys Pickaxe“, „Drill Pickaxe“ (neu, `robux_pickaxe_drill`) und „Futonen Drill“ zeigen sie als 3D-Bild; der Werkzeugbau kann beide Hacken aus derselben Vorlage bauen. Weiter „COMING SOON“, keine Käufe.
+**Affected systems:** assets, default.project.json, RobuxProducts, RobuxIcon, PickaxeModels
+
 ## D-132 – Hypercar nur noch für Robux, Auto Clicker im Angebot
 
 **Source:** Felix, 2026-11-30 („als erstes Spezialauto nehmen wir das Hypercar, das gibt es dann nur noch für Robux; außerdem würde ich einen Autoclicker in den Shop einfügen“; zur Gestaltung D-131: „das sieht schon viel besser aus“)

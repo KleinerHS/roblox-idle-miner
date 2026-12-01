@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.75.0 (2026-12-01) – Felix' Modelle im Robux-Menü (D-133)
+
+| System | Dateien | Status |
+|---|---|---|
+| GEAR: Huckelberrys Pickaxe, Drill Pickaxe (neu) und Futonen Drill mit echten Modellen | `assets/*.rbxm` (3), `default.project.json`, `RobuxProducts.luau`, `RobuxIcon.luau`, `PickaxeModels.luau` | TESTING_REQUIRED |
+
+Die Verdrahtung lag bereits lokal vor (anderer Assistent) und ist jetzt im Branch. Geprüft: Dateien gleich mit Felix' Anhängen, keine Skripte enthalten, Rojo-Build. In Studio nicht getestet (Felix prüft selbst).
+
 ## Version 0.74.0 (2026-11-30) – Hypercar nur für Robux, Auto Clicker im Menü (D-132)
 
 | System | Dateien | Status |

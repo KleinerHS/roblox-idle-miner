@@ -4,9 +4,10 @@
 -- Fehlt eine Vorlage (z. B. Place ohne Vendor-Ordner), geben die Funktionen nil zurück und der
 -- Aufrufer baut den alten Platzhalter aus Parts.
 
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerStorage = game:GetService("ServerStorage")
 
-local Pickaxes = require(game:GetService("ReplicatedStorage"):WaitForChild("Shared").Definitions.Pickaxes)
+local Pickaxes = require(ReplicatedStorage:WaitForChild("Shared").Definitions.Pickaxes)
 
 local PickaxeModels = {}
 
@@ -19,6 +20,11 @@ end
 function PickaxeModels.clone(def: Pickaxes.PickaxeDefinition): Model?
 	local f = folder()
 	local template = f and f:FindFirstChild(def.Model or def.Id)
+	if def.Id == "robux_pickaxe_huckleberry" then
+		template = ReplicatedStorage:FindFirstChild("HuckelberrysPickaxe")
+	elseif def.Id == "robux_pickaxe_drill" then
+		template = ReplicatedStorage:FindFirstChild("DrillPickaxe")
+	end
 	if not template or not template:IsA("Model") then
 		return nil
 	end
@@ -60,6 +66,10 @@ end
 -- Nature) bekommt am Kopf ein Licht in dessen Farbe, je höher die Stufe, desto heller.
 -- Gilt für die Ladenwand und die Hacke in der Hand. Gibt den (verankerten) Lichtträger zurück.
 function PickaxeModels.addGlow(m: Model, def: Pickaxes.PickaxeDefinition): BasePart?
+	if def.Id == "robux_pickaxe_huckleberry" then
+		local heart = m:FindFirstChild("GeodeHeart", true)
+		return if heart then heart:FindFirstAncestorWhichIsA("BasePart") else nil
+	end
 	local neon: BasePart? = nil
 	for _, d in m:GetDescendants() do
 		if d:IsA("BasePart") and d.Material == Enum.Material.Neon then

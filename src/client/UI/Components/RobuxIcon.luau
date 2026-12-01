@@ -2,6 +2,7 @@
 -- 3D-Symbole für das Robux-Menü (D-129), im Stil der Kategorie-Icons. Keine Bild-Assets.
 
 local ModelIcon = require(script.Parent.ModelIcon)
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local RobuxIcon = {}
 
@@ -106,15 +107,6 @@ local builders: { [string]: (Model, Color3) -> () } = {
 		disc(m, 1.6, 0.1, CFrame.new(0, -0.2, 0.7) * flat, color:Lerp(WHITE, 0.6), NEON)
 		disc(m, 1.2, 0.1, CFrame.new(0, -0.2, 0.75) * flat, BLACK)
 	end,
-	Drill = function(m, color)
-		part(m, Vector3.new(1.8, 1.5, 1.8), CFrame.new(0, 0.2, -1), WHITE)
-		part(m, Vector3.new(1.84, 0.3, 1.84), CFrame.new(0, 0.2, -1), color, NEON)
-		part(m, Vector3.new(2.2, 0.5, 2.4), CFrame.new(0, -0.8, -0.9), DARK)
-		for i = 0, 4 do
-			local light = i % 2 == 1
-			disc(m, 1.5 - i * 0.28, 0.42, CFrame.new(0, 0.2, 0.2 + i * 0.4) * CFrame.Angles(math.rad(90), 0, 0), if light then color else STEEL, if light then NEON else PLASTIC)
-		end
-	end,
 	AutoClicker = function(m, color)
 		-- Mauszeiger über einem großen Knopf
 		disc(m, 3, 0.5, CFrame.new(0, -0.6, 0), DARK)
@@ -139,6 +131,45 @@ local builders: { [string]: (Model, Color3) -> () } = {
 }
 
 function RobuxIcon.create(icon: string, color: Color3, size: number): ViewportFrame
+	if icon == "HuckelberrysPickaxe" or icon == "DrillPickaxe" then
+		local template = ReplicatedStorage:WaitForChild(icon) :: Model
+		local view = ModelIcon.frame(template, size, "RobuxIcon")
+		local clone = view:FindFirstChildOfClass("Model") :: Model
+		clone:PivotTo(CFrame.Angles(0, math.rad(-10), math.rad(-23)))
+		local bounds, extents = clone:GetBoundingBox()
+		local camera = view.CurrentCamera :: Camera
+		local distance = math.max(extents.X, extents.Y) * 0.61 / math.tan(math.rad(camera.FieldOfView / 2))
+		camera.CFrame = CFrame.lookAt(bounds.Position + Vector3.new(0.13, 0.07, 1).Unit * distance, bounds.Position)
+		return view
+	end
+	if icon == "FutonenDrill" then
+		local template = ReplicatedStorage:WaitForChild("FutonenDrill") :: Model
+		local view = ModelIcon.frame(template, size, "RobuxIcon", 0.92)
+		local clone = view:FindFirstChildOfClass("Model") :: Model
+		local bounds, extents = clone:GetBoundingBox()
+		local camera = view.CurrentCamera :: Camera
+		local direction = Vector3.new(-1, 0.55, -0.68).Unit
+		local distance = extents.Magnitude * 0.47 / math.tan(math.rad(camera.FieldOfView / 2))
+		camera.CFrame = CFrame.lookAt(bounds.Position + direction * distance, bounds.Position)
+
+		-- ViewportFrames zeigen keine Beams. Dieselben Ansatzpunkte zeichnen den Kern
+		-- und beide Spiralen auch im kleinen Shopbild aus der richtigen Perspektive.
+		local field = clone:FindFirstChild("FutonenField") :: Model
+		for _, beam in field:GetChildren() do
+			if not beam:IsA("Beam") or not beam.Attachment0 or not beam.Attachment1 then
+				continue
+			end
+			if beam.Name == "Plasma envelope" or beam.Name == "Ion sheath" then
+				continue
+			end
+			local a, b = beam.Attachment0.WorldPosition, beam.Attachment1.WorldPosition
+			local width = math.max(beam.Width0, 0.22)
+			part(field, Vector3.new((b - a).Magnitude, width, width),
+				CFrame.lookAt((a + b) / 2, b) * CFrame.Angles(0, math.pi / 2, 0),
+				beam.Color.Keypoints[1].Value, NEON, Enum.PartType.Cylinder)
+		end
+		return view
+	end
 	-- „Vehicle:<Id>“: echtes Fahrzeugmodell (im Spiel), sonst das einfache Auto (z. B. Studio-Vorschau)
 	local vehicleId = string.match(icon, "^Vehicle:(.+)$")
 	if vehicleId then
