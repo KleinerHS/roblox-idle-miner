@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.76.1 (2026-12-01) – Zweite Stufe im Belohnungsbalken (D-136)
+
+| System | Dateien | Status |
+|---|---|---|
+| 120 Robux → Drill MK14; alle Stufen als Geschenke auf dem Balken (nur Oberfläche) | `RobuxProducts.luau`, `RobuxShopView.luau`, `Strings.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, in Studio nicht getestet (Felix prüft selbst).
+
 ## Version 0.76.0 (2026-12-01) – Belohnungsbalken im Robux-Menü, nur Oberfläche (D-136)
 
 | System | Dateien | Status |

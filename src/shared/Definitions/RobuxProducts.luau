@@ -53,9 +53,11 @@ local list: { RobuxProduct } = {
 -- Balken oben im Menü (D-136): feste Belohnungen nach insgesamt im Stand ausgegebenen Robux,
 -- aufsteigend. Regeln (Roblox): kein Zufall, Belohnung vorher sichtbar, nicht „free“ nennen, kein
 -- Countdown, Stand läuft nie ab. Zählen darf nur der Server anhand echter Käufe (folgt mit den Käufen).
-export type SpendReward = { Robux: number, CashAmount: number }
+-- Robux = insgesamt ausgegeben; die Belohnung ist Spielgeld (CashAmount) oder ein Drill (DrillId).
+export type SpendReward = { Robux: number, DisplayName: string, CashAmount: number?, DrillId: string? }
 local spendRewards: { SpendReward } = {
-	{ Robux = 20, CashAmount = 80_000 },
+	{ Robux = 20, DisplayName = "$80,000", CashAmount = 80_000 },
+	{ Robux = 120, DisplayName = "Drill MK14", DrillId = "drill_mk14" },
 }
 
 local byId: { [string]: RobuxProduct } = {}
