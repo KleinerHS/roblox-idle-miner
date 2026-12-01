@@ -1,13 +1,15 @@
 --!strict
--- Robux-Käufe (D-137): Besitz der Gamepässe und deren Wirkung. Bisher Auto Sell.
+-- Robux-Käufe (D-137): Besitz der Gamepässe und deren Wirkung. Bisher Auto Sell und Auto Clicker.
 --   * Wer einen Pass besitzt, weiß Roblox selbst (UserOwnsGamePassAsync). Es wird nichts davon im
 --     Spielstand gespeichert, der Besitz übersteht also Prestige und Datenverlust.
 --   * Dem Ende des Kaufdialogs wird nicht vertraut (das Signal lässt sich vom Client fälschen): der
 --     Server fragt Roblox danach noch einmal. Nur in Studio (Testkäufe) zählt das Signal.
 --   * Der Client bekommt den Zustand als Attribute am Spieler, nur zur Anzeige:
---     "Owns_<ProduktId>" = true, "AutoSellOn" = true/false.
+--     "Owns_<ProduktId>" = true, "On_<ProduktId>" = true/false (schaltbare Pässe).
 --   * Auto Sell verkauft jede Sekunde den Rucksack, mit denselben Werten wie der Verkaufskreis.
--- Test in Studio ohne Gamepass: Attribut "TestAutoSell" = true an ServerStorage.
+--   * Auto Clicker (D-138) schlägt auf dem Client (MiningController), jeder Schlag wird wie ein
+--     normaler vom MiningService geprüft. Hier liegen nur Besitz und Schalter.
+-- Test in Studio ohne Gamepass: Attribut "TestRobux" = true an ServerStorage (beide Pässe).
 
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
@@ -27,6 +29,11 @@ local TradeService = require(script.Parent.TradeService)
 
 local TAG = "RobuxService"
 local AUTO_SELL = "robux_auto_sell"
+-- schaltbare Pässe und ihr Feld in Settings (fehlt = an)
+local TOGGLES: { [string]: string } = {
+	robux_auto_sell = "AutoSellOff",
+	robux_auto_clicker = "AutoClickerOff",
+}
 local SELL_INTERVAL = 1
 -- Verkaufsmeldung gebündelt, sonst blinkt jede Sekunde eine auf
 local POPUP_INTERVAL = 5
@@ -86,16 +93,19 @@ local function loadPasses(player: Player)
 			end)
 		end
 	end
-	if RunService:IsStudio() and ServerStorage:GetAttribute("TestAutoSell") == true then
-		setOwned(player, AUTO_SELL)
+	if RunService:IsStudio() and ServerStorage:GetAttribute("TestRobux") == true then
+		for productId in TOGGLES do
+			setOwned(player, productId)
+		end
 	end
 end
 
 local function updateSetting(player: Player)
 	local data = DataService.Get(player)
 	if data then
-		-- ohne gespeicherte Einstellung ist Auto Sell an
-		player:SetAttribute("AutoSellOn", data.Settings.AutoSellOff ~= true)
+		for productId, field in TOGGLES do
+			player:SetAttribute(`On_{productId}`, (data.Settings :: any)[field] ~= true)
+		end
 	end
 end
 
@@ -118,16 +128,20 @@ local function buy(player: Player, productId: unknown)
 	return Result.ok(true)
 end
 
--- Auto Sell an/aus: (enabled: boolean) -> Result<boolean>
-local function setAutoSell(player: Player, enabled: unknown)
-	if typeof(enabled) ~= "boolean" then
+-- Schaltbaren Pass an/aus: (productId, enabled) -> Result<boolean>
+local function toggle(player: Player, productId: unknown, enabled: unknown)
+	if typeof(productId) ~= "string" or typeof(enabled) ~= "boolean" then
 		return Result.err(Result.Codes.INVALID_ARGUMENT)
 	end
-	if not RobuxService.Owns(player, AUTO_SELL) then
+	local field = TOGGLES[productId]
+	if not field then
+		return Result.err(Result.Codes.INVALID_ARGUMENT)
+	end
+	if not RobuxService.Owns(player, productId) then
 		return Result.err(Result.Codes.NOT_OWNED)
 	end
 	local ok = DataService.Mutate(player, function(d)
-		d.Settings.AutoSellOff = if enabled then nil else true
+		(d.Settings :: any)[field] = if enabled then nil else true
 	end)
 	if not ok then
 		return Result.err(Result.Codes.DATA_NOT_LOADED)
@@ -189,7 +203,7 @@ end
 
 function RobuxService.Init()
 	RemoteService.OnInvoke("RobuxBuy", buy)
-	RemoteService.OnInvoke("RobuxSetAutoSell", setAutoSell)
+	RemoteService.OnInvoke("RobuxToggle", toggle)
 end
 
 function RobuxService.Start()

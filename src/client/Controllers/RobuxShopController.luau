@@ -30,7 +30,8 @@ local function close()
 	anchor = nil
 end
 
-local AUTO_SELL = "robux_auto_sell"
+-- Pässe mit ON/OFF-Schalter
+local TOGGLES = { "robux_auto_sell", "robux_auto_clicker" }
 local busy = false
 
 local function refresh()
@@ -44,8 +45,10 @@ local function refresh()
 			state[id] = "owned"
 		end
 	end
-	if state[AUTO_SELL] then
-		state[AUTO_SELL] = if player:GetAttribute("AutoSellOn") == false then "off" else "on"
+	for _, id in TOGGLES do
+		if state[id] then
+			state[id] = if player:GetAttribute(`On_{id}`) == false then "off" else "on"
+		end
 	end
 	RobuxShopView.refresh(page, state)
 end
@@ -56,8 +59,8 @@ local function onClick(productId: string)
 	end
 	busy = true
 	local result
-	if productId == AUTO_SELL and player:GetAttribute(`Owns_{AUTO_SELL}`) == true then
-		result = Net.invoke("RobuxSetAutoSell", player:GetAttribute("AutoSellOn") == false)
+	if table.find(TOGGLES, productId) and player:GetAttribute(`Owns_{productId}`) == true then
+		result = Net.invoke("RobuxToggle", productId, player:GetAttribute(`On_{productId}`) == false)
 	else
 		result = Net.invoke("RobuxBuy", productId)
 	end

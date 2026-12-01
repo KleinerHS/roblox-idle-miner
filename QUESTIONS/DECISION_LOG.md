@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-138 – Auto Clicker für 50 Robux
+
+**Source:** Felix, 2026-12-01 („Auto Clicker kostet 50 RB und soll automatisch in der Mine an den Mining-Slots abbauen, bis man wieder weggeht“)
+**Decision:** Gamepass wie Auto Sell (D-137), `GamePassId` 0 bis zur Anlage durch Felix. Steht der Spieler still an einem eigenen Mining-Slot, nimmt er die Spitzhacke in die Hand und schlägt von selbst weiter, bis er weggeht. Tempo, Menge, Rare Drops und Serverprüfung wie beim Klicken. Bei vollem Rucksack pausiert er still. ON/OFF im Robux-Menü (gespeichert, ohne neue DataVersion).
+**Affected systems:** MiningController, RobuxService, RobuxShopController, RobuxProducts, Remotes (`RobuxToggle` ersetzt `RobuxSetAutoSell`), Types
+
 ## D-137 – Auto Sell für 150 Robux
 
 **Source:** Felix, 2026-12-01 („Auto Sell soll 150 RB kosten, und richte auch alles ein, dass die Erze aus dem Inventar direkt verkauft werden“)

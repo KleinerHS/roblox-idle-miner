@@ -368,6 +368,75 @@ function MiningController.Init()
 	end
 end
 
-function MiningController.Start() end
+-- Auto Clicker (Gamepass, D-138): steht der Spieler still an einem eigenen Mining-Slot, schlägt die
+-- Spitzhacke von selbst, bis er weggeht. Gleiche Schläge, gleiches Tempo und gleiche Serverprüfung
+-- wie beim Klicken; die Spitzhacke wird dafür automatisch in die Hand genommen.
+local AUTO_CLICKER = "robux_auto_clicker"
+
+local function autoClickTool(): Tool?
+	if player:GetAttribute(`Owns_{AUTO_CLICKER}`) ~= true or player:GetAttribute(`On_{AUTO_CLICKER}`) == false then
+		return nil
+	end
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not (character and humanoid and root and root:IsA("BasePart")) or humanoid.Health <= 0 then
+		return nil
+	end
+	-- nur im Stehen, sonst würde die Figur beim Vorbeilaufen zur Wand gedreht
+	if humanoid.MoveDirection.Magnitude > 0.05 or humanoid.SeatPart then
+		return nil
+	end
+	if not Mines.Get(ElevatorController.GetLocation()) then
+		return nil
+	end
+	local zone, distance = nearestSlot(root.Position)
+	if not zone or distance > GameConfig.Mining.ReachStuds then
+		return nil
+	end
+	-- voller Rucksack: still warten, bis wieder Platz ist (keine Meldung im Takt)
+	local snapshot = StateController.Get()
+	if not snapshot then
+		return nil
+	end
+	local total = 0
+	for _, n in snapshot.Backpack do
+		total += n
+	end
+	if total >= snapshot.BackpackCapacity then
+		return nil
+	end
+	local tool = character:FindFirstChild(PICKAXE_TOOL)
+	if not tool then
+		local backpack = player:FindFirstChildOfClass("Backpack")
+		local stored = backpack and backpack:FindFirstChild(PICKAXE_TOOL)
+		if stored and stored:IsA("Tool") then
+			humanoid:EquipTool(stored)
+		end
+		-- erst beim nächsten Durchgang schlagen, dann kennt auch der Server das Werkzeug
+		return nil
+	end
+	return if tool:IsA("Tool") then tool else nil
+end
+
+function MiningController.Start()
+	task.spawn(function()
+		while true do
+			local tool = if holding then nil else autoClickTool()
+			if not tool then
+				task.wait(0.25)
+				continue
+			end
+			local remaining = busyUntil - os.clock()
+			if remaining > 0 then
+				task.wait(remaining)
+				continue
+			end
+			local ok, again = pcall(onActivated, tool)
+			-- nach einem abgelehnten Schlag kurz Ruhe geben
+			task.wait(if ok and again then 0 else 2)
+		end
+	end)
+end
 
 return MiningController

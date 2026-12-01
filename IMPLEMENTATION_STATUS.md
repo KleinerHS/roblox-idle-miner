@@ -1,5 +1,14 @@
 # Implementation Status
 
+## Version 0.78.0 (2026-12-01) – Auto Clicker für 50 Robux (D-138)
+
+| System | Dateien | Status |
+|---|---|---|
+| Auto Clicker: baut im Stehen am Mining-Slot von selbst ab, ON/OFF im Robux-Menü | `MiningController.luau`, `RobuxService.luau`, `RobuxShopController.luau`, `Remotes.luau`, `Types.luau` | TESTING_REQUIRED |
+| Kauf des Gamepasses | `RobuxProducts.luau` (`GamePassId` = 0) | BLOCKED (Felix muss den Gamepass anlegen und die ID nennen) |
+
+Nur Rojo-Build, in Studio nicht getestet. Test ohne Pass: Attribut `TestRobux` = true an ServerStorage (ersetzt `TestAutoSell`, schaltet beide Pässe frei, nur in Studio, danach entfernen).
+
 ## Version 0.77.0 (2026-12-01) – Auto Sell für 150 Robux (D-137)
 
 | System | Dateien | Status |
