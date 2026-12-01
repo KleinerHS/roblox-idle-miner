@@ -1,5 +1,12 @@
 # Implementation Status
 
+## Version 0.79.2 (2026-12-01) – Preise für $10.000.000 und Futonen Drill, BUG-023
+
+| System | Dateien | Status |
+|---|---|---|
+| Futonen Drill im Robux-Shop nicht mehr abgeschnitten (BUG-023) | `RobuxShopView.luau` | TESTING_REQUIRED |
+| Preise: $10.000.000 = 600, Futonen Drill = 600 Robux | `RobuxProducts.luau` | TESTING_REQUIRED |
+
 ## Version 0.79.1 (2026-12-01) – Preise im Robux-Shop (D-140)
 
 | System | Dateien | Status |

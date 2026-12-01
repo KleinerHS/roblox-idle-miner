@@ -257,3 +257,17 @@ Nicht verschoben: eine Rohr-Aufhänger-Gruppe weit außerhalb der Halle (Workspa
 **Fix:** `ShopController` zeigt jeden Wert in einer eigenen Zeile (Feld zweizeilig), Info-/Zähler-Zeile darunter verschoben.
 **Regression geprüft:** Play: zweizeiliger Text passt (TextFits), keine Skriptfehler.
 **Likely system:** ShopController
+
+## BUG-023 – Robux-Shop: Futonen Drill rutscht unter die anderen Karten und ist abgeschnitten
+
+**Severity:** Medium
+**Status:** Fixed (TESTING_REQUIRED)
+**Build:** 0.79.1
+**Gemeldet:** Felix, 2026-12-01
+**Steps:** Robux-Shop öffnen, zu GEAR scrollen.
+**Expected:** Vier Karten nebeneinander.
+**Actual:** Vierte Karte steht in einer zweiten Zeile und ist abgeschnitten.
+**Ursache:** Abzug je Karte bei vier Spalten war 13,5 Pixel; Roblox nimmt nur ganze Pixel (13). Vier Karten plus Abstände waren dadurch 2 Pixel breiter als die Tafel, die vierte brach um. Die Tafelhöhe ist für eine Zeile berechnet.
+**Fix:** Abzug wird aufgerundet, plus ein Pixel Reserve (`RobuxShopView.luau`).
+**Regression geprüft:** Rechnerisch für 1 bis 4 Spalten, in Studio nicht getestet.
+**Likely system:** Robux-Shop-Menü

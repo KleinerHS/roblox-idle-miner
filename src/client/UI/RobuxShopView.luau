@@ -256,6 +256,9 @@ local function section(page: Instance, category: RobuxProducts.RobuxCategory, or
 		Text = category.Subtitle,
 		Parent = board,
 	})
+	-- Abzug je Karte für die Abstände: aufgerundet und 1 Pixel Reserve, sonst bricht die letzte Karte
+	-- um (halbe Pixel kennt UDim nicht, BUG-023)
+	local shrink = if columns > 1 then math.ceil(GAP * (columns - 1) / columns) + 1 else 0
 	local cards = Create("Frame", {
 		Name = "Cards",
 		Position = UDim2.fromOffset(20, HEADING + 10),
@@ -264,7 +267,7 @@ local function section(page: Instance, category: RobuxProducts.RobuxCategory, or
 		Parent = board,
 	}, {
 		Create("UIGridLayout", {
-			CellSize = UDim2.new(1 / columns, -GAP * (columns - 1) / columns, 0, cardHeight),
+			CellSize = UDim2.new(1 / columns, -shrink, 0, cardHeight),
 			CellPadding = UDim2.fromOffset(GAP, GAP),
 			FillDirectionMaxCells = columns,
 			HorizontalAlignment = Enum.HorizontalAlignment.Center,

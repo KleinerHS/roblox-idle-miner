@@ -46,12 +46,12 @@ local list: { RobuxProduct } = {
 	{ Id = "robux_pickaxe_huckleberry", Category = "gear", DisplayName = "Huckleberry's Pickaxe", Description = "A floating geode in a crown of thorns!", Icon = "HuckelberrysPickaxe", Color = Color3.fromRGB(153, 83, 219), Badge = "LEGENDARY", PriceRobux = 140 },
 	{ Id = "robux_pickaxe_drill", Category = "gear", DisplayName = "Drill Pickaxe", Description = "A steel auger on an ash handle.", Icon = "DrillPickaxe", Color = Color3.fromRGB(210, 144, 62), PriceRobux = 500 },
 	{ Id = "robux_backpack_black_hole", Category = "gear", DisplayName = "Black Hole Backpack", Description = "Carry a swirling black hole!", Icon = "BlackHoleBackpack", Color = Color3.fromRGB(150, 80, 255), PriceRobux = 500 },
-	{ Id = "robux_drill_photon", Category = "gear", DisplayName = "Futonen Drill", Description = "Twin spirals focus a blazing mining beam!", Icon = "FutonenDrill", Color = Color3.fromRGB(40, 210, 255) },
-	-- Geld (D-140, Felix 2026-12-01); der Preis für 10.000.000 ist noch offen (TODO_BALANCE)
+	{ Id = "robux_drill_photon", Category = "gear", DisplayName = "Futonen Drill", Description = "Twin spirals focus a blazing mining beam!", Icon = "FutonenDrill", Color = Color3.fromRGB(40, 210, 255), PriceRobux = 600 },
+	-- Geld (D-140, Felix 2026-12-01)
 	{ Id = "robux_money_10k", Category = "money", DisplayName = "Small Cash", Description = "A small bag!", Icon = "Money1", Color = GOLD, CashAmount = 10_000, PriceRobux = 50 },
 	{ Id = "robux_money_100k", Category = "money", DisplayName = "Nice Cash", Description = "A nice pile!", Icon = "Money2", Color = GOLD, CashAmount = 100_000, PriceRobux = 100 },
 	{ Id = "robux_money_1m", Category = "money", DisplayName = "Big Cash", Description = "A big pile!", Icon = "Money3", Color = GOLD, CashAmount = 1_000_000, PriceRobux = 450 },
-	{ Id = "robux_money_10m", Category = "money", DisplayName = "Giant Cash", Description = "A mountain of money!", Icon = "Money4", Color = GOLD, CashAmount = 10_000_000 },
+	{ Id = "robux_money_10m", Category = "money", DisplayName = "Giant Cash", Description = "A mountain of money!", Icon = "Money4", Color = GOLD, CashAmount = 10_000_000, PriceRobux = 600 },
 	{ Id = "robux_money_100m", Category = "money", DisplayName = "Mega Cash", Description = "More than you can carry!", Icon = "Money5", Color = GOLD, CashAmount = 100_000_000, Badge = "MEGA!", PriceRobux = 890 },
 }
 
