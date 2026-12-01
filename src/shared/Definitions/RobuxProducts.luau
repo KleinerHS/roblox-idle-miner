@@ -60,6 +60,7 @@ export type SpendReward = { Robux: number, DisplayName: string, CashAmount: numb
 local spendRewards: { SpendReward } = {
 	{ Robux = 20, DisplayName = "$80,000", CashAmount = 80_000 },
 	{ Robux = 120, DisplayName = "Drill MK14", DrillId = "drill_mk14", KeepOnPrestige = true },
+	{ Robux = 280, DisplayName = "$500,000", CashAmount = 500_000 },
 }
 
 local byId: { [string]: RobuxProduct } = {}
