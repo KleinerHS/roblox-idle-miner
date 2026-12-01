@@ -17,37 +17,40 @@ local BackpackVisualService = {}
 local MODEL_NAME = "WornBackpack"
 local OFFSET = 0.03
 
-local function mount(player: Player)
-	local data = DataService.Get(player)
-	local character = player.Character
-	if not data or not character then
-		return
-	end
-	local def = Backpacks.Get(data.Equipment.EquippedBackpack)
+function BackpackVisualService.Attach(character: Model, id: string)
 	local old = character:FindFirstChild(MODEL_NAME)
-	if old and def and old:GetAttribute("BackpackId") == def.Id then
+	if old and old:GetAttribute("BackpackId") == id then
 		return
 	end
 	if old then
 		old:Destroy()
-	end
-	if not def then
-		return
 	end
 	local torso = character:FindFirstChild("UpperTorso")
 	local back = torso and torso:FindFirstChild("BodyBackAttachment")
 	if not (torso and torso:IsA("BasePart") and back and back:IsA("Attachment")) then
 		return -- nur R15
 	end
-	local m = BackpackModels.clone(def)
+	local isBlackHole = id == "robux_backpack_black_hole"
+	local m: Model? = nil
+	if isBlackHole then
+		local template = ReplicatedStorage:FindFirstChild("BlackHoleBackpack")
+		if template and template:IsA("Model") then
+			m = template:Clone()
+		end
+	else
+		local def = Backpacks.Get(id)
+		if def then
+			m = BackpackModels.clone(def)
+		end
+	end
 	if not m then
 		return
 	end
 	m.Name = MODEL_NAME
-	m:SetAttribute("BackpackId", def.Id)
+	m:SetAttribute("BackpackId", id)
 	m:PivotTo(back.WorldCFrame * CFrame.new(0, 0, OFFSET))
 	for _, d in m:GetDescendants() do
-		if d:IsA("BasePart") then
+		if d:IsA("BasePart") and (not isBlackHole or d == m.PrimaryPart) then
 			d.Anchored = false
 			d.Massless = true
 			local weld = Instance.new("WeldConstraint")
@@ -57,6 +60,14 @@ local function mount(player: Player)
 		end
 	end
 	m.Parent = character
+end
+
+local function mount(player: Player)
+	local data = DataService.Get(player)
+	local character = player.Character
+	if data and character then
+		BackpackVisualService.Attach(character, data.Equipment.EquippedBackpack)
+	end
 end
 
 function BackpackVisualService.Refresh(player: Player)

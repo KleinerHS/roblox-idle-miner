@@ -12,7 +12,6 @@ local DARK = Color3.fromRGB(44, 48, 60)
 local STEEL = Color3.fromRGB(170, 176, 188)
 local WOOD = Color3.fromRGB(150, 100, 60)
 local WHITE = Color3.fromRGB(250, 250, 250)
-local BLACK = Color3.new(0, 0, 0)
 local PLASTIC = Enum.Material.SmoothPlastic
 local NEON = Enum.Material.Neon
 
@@ -97,16 +96,6 @@ local builders: { [string]: (Model, Color3) -> () } = {
 			part(m, Vector3.new(0.5, 0.5, 0.5), tilt * CFrame.new(o), color:Lerp(DARK, 0.3), PLASTIC, Enum.PartType.Ball)
 		end
 	end,
-	BlackHole = function(m, color)
-		part(m, Vector3.new(2.4, 2.8, 1.2), CFrame.new(), DARK)
-		part(m, Vector3.new(2.5, 0.6, 1.3), CFrame.new(0, 1.3, 0), color)
-		part(m, Vector3.new(0.9, 0.25, 0.3), CFrame.new(0, 1.7, 0), DARK)
-		-- schwarzes Loch auf der Vorderseite
-		local flat = CFrame.Angles(math.rad(90), 0, 0)
-		disc(m, 2, 0.1, CFrame.new(0, -0.2, 0.65) * flat, color, NEON)
-		disc(m, 1.6, 0.1, CFrame.new(0, -0.2, 0.7) * flat, color:Lerp(WHITE, 0.6), NEON)
-		disc(m, 1.2, 0.1, CFrame.new(0, -0.2, 0.75) * flat, BLACK)
-	end,
 	AutoClicker = function(m, color)
 		-- Mauszeiger über einem großen Knopf
 		disc(m, 3, 0.5, CFrame.new(0, -0.6, 0), DARK)
@@ -131,6 +120,18 @@ local builders: { [string]: (Model, Color3) -> () } = {
 }
 
 function RobuxIcon.create(icon: string, color: Color3, size: number): ViewportFrame
+	if icon == "BlackHoleBackpack" then
+		local template = ReplicatedStorage:WaitForChild(icon) :: Model
+		local view = ModelIcon.frame(template, size, "RobuxIcon")
+		local pack = view:FindFirstChildOfClass("Model") :: Model
+		local bounds, extents = pack:GetBoundingBox()
+		local camera = view.CurrentCamera :: Camera
+		local distance = math.max(extents.Y, extents.X) * 0.61 / math.tan(math.rad(camera.FieldOfView / 2))
+		camera.CFrame = CFrame.lookAt(bounds.Position + Vector3.new(0.14, 0.14, 1).Unit * distance, bounds.Position)
+		local animate = require(template:WaitForChild("Orbit") :: ModuleScript)
+		animate(pack, view)
+		return view
+	end
 	if icon == "HuckelberrysPickaxe" or icon == "DrillPickaxe" then
 		local template = ReplicatedStorage:WaitForChild(icon) :: Model
 		local view = ModelIcon.frame(template, size, "RobuxIcon")

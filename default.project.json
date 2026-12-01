@@ -3,6 +3,9 @@
   "tree": {
     "$className": "DataModel",
     "ReplicatedStorage": {
+      "BlackHoleBackpack": {
+        "$path": "assets/BlackHoleBackpack.rbxm"
+      },
       "DrillPickaxe": {
         "$path": "assets/DrillPickaxe.rbxm"
       },

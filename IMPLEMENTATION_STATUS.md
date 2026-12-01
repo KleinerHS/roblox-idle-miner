@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.75.2 (2026-12-01) – Black Hole Backpack mit Felix' Modell (D-134)
+
+| System | Dateien | Status |
+|---|---|---|
+| GEAR: Black Hole Backpack mit echtem, animiertem Modell; am Rücken tragbar | `assets/BlackHoleBackpack.rbxm`, `default.project.json`, `RobuxProducts.luau`, `RobuxIcon.luau`, `BackpackVisualService.luau` | TESTING_REQUIRED |
+
+Die Verdrahtung lag bereits lokal vor (anderer Assistent) und ist jetzt im Branch. Geprüft: Datei gleich mit Felix' Anhang, beide Skripte gelesen (nur Drehung), Rojo-Build. In Studio nicht getestet (Felix prüft selbst).
+
 ## Version 0.75.1 (2026-12-01) – Schreibweise Huckleberry's Pickaxe (D-133)
 
 | System | Dateien | Status |

@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-134 – Black Hole Backpack mit Felix' Modell
+
+**Source:** Felix, 2026-12-01 (BlackHoleBackpack.rbxm, auf die Frage nach einem Modell für den Black Hole Backpack)
+**Decision:** Das Modell liegt unter `assets/` und kommt per Rojo nach `ReplicatedStorage`. Die GEAR-Karte zeigt es mit drehender Scheibe, der Rucksack kann am Rücken getragen werden (`BackpackVisualService.Attach`). Das Modell enthält zwei Skripte (Orbit, OrbitClient), die nur die Scheibe drehen. Weiter „COMING SOON“.
+**Affected systems:** assets, default.project.json, RobuxProducts, RobuxIcon, BackpackVisualService
+
 ## D-133 – Felix' Modelle im Robux-Menü, Drill Pickaxe neu
 
 **Source:** Felix, 2026-12-01 („hier sind ein paar Sachen, die wir so in den Robux-Shop packen, Drill Pickaxe ist neu und machen wir auch so rein“, mit DrillPickaxe.rbxm, HuckelberrysPickaxe.rbxm, FutonenDrill.rbxm)
