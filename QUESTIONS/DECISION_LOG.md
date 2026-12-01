@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-135 – Modernere Symbole für Auto Sell, Auto Clicker und Teleporter
+
+**Source:** Felix, 2026-12-01 („wir brauchen bessere und modernere Icons für Auto Sell, Auto Clicker, Teleporter“)
+**Decision:** Neue Symbole aus Bauteilen, frontal gezeigt: Auto Sell = Münze mit Dollarzeichen und zwei grünen Kreispfeilen; Auto Clicker = Mauszeiger auf Klickring mit zwei blauen Kreispfeilen; Teleporter = leuchtendes Portal mit Wirbel. Der Teleporter ist auch das Symbol des Sprungknopfs HELPERS.
+**Affected systems:** RobuxIcon
+
 ## D-134 – Black Hole Backpack mit Felix' Modell
 
 **Source:** Felix, 2026-12-01 (BlackHoleBackpack.rbxm, auf die Frage nach einem Modell für den Black Hole Backpack)

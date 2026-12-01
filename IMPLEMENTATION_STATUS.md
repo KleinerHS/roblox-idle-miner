@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.75.4 (2026-12-01) – Modernere Symbole bei HELPERS (D-135)
+
+| System | Dateien | Status |
+|---|---|---|
+| Neue Symbole für Auto Sell, Auto Clicker und Teleporter | `RobuxIcon.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, in Studio nicht getestet (Felix prüft selbst).
+
 ## Version 0.75.3 (2026-12-01) – Echtes Bild vom Hypercar (D-132)
 
 | System | Dateien | Status |
