@@ -23,6 +23,8 @@ local Codes = table.freeze({
 	SPAWN_BLOCKED = "SPAWN_BLOCKED",
 	-- Handel: passt nicht in den Rucksack des Empfängers (D-122)
 	TRADE_NO_ROOM = "TRADE_NO_ROOM",
+	-- Teleporter geht nicht im Fahrzeug (D-139)
+	LEAVE_VEHICLE = "LEAVE_VEHICLE",
 	NOT_AVAILABLE = "NOT_AVAILABLE",
 	ALREADY_DONE = "ALREADY_DONE",
 	NAME_INVALID = "NAME_INVALID",

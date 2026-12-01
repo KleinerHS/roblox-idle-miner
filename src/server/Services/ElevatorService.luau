@@ -282,6 +282,38 @@ function ElevatorService.Start()
 	end)
 end
 
+-- Spieler an eine Stelle an der Oberfläche setzen, auch aus der Mine heraus (Teleporter, D-139).
+-- false = gerade im Aufzug unterwegs oder keine Figur.
+function ElevatorService.TeleportToSurface(player: Player, target: CFrame): boolean
+	if traveling[player] then
+		return false
+	end
+	local character = player.Character
+	if not character or not character:FindFirstChild("HumanoidRootPart") then
+		return false
+	end
+	traveling[player] = true
+	pcall(function()
+		player:RequestStreamAroundAsync(target.Position, 3)
+	end)
+	-- während des Ladens gestorben, respawnt oder gegangen: nichts tun
+	if player.Parent ~= Players or player.Character ~= character or character.Parent == nil then
+		traveling[player] = nil
+		return false
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	if not humanoid or humanoid.Health <= 0 or humanoid.SeatPart then
+		traveling[player] = nil
+		return false
+	end
+	character:PivotTo(target)
+	if (locations[player] or SURFACE) ~= SURFACE then
+		setLocation(player, SURFACE)
+	end
+	traveling[player] = nil
+	return true
+end
+
 function ElevatorService.GetLocation(player: Player): string
 	return locations[player] or SURFACE
 end

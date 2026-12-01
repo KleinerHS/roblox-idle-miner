@@ -9,7 +9,7 @@
 --   * Auto Sell verkauft jede Sekunde den Rucksack, mit denselben Werten wie der Verkaufskreis.
 --   * Auto Clicker (D-138) schlägt auf dem Client (MiningController), jeder Schlag wird wie ein
 --     normaler vom MiningService geprüft. Hier liegen nur Besitz und Schalter.
--- Test in Studio ohne Gamepass: Attribut "TestRobux" = true an ServerStorage (beide Pässe).
+-- Test in Studio ohne Gamepass: Attribut "TestRobux" = true an ServerStorage (alle Pässe).
 
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
@@ -20,6 +20,7 @@ local ServerStorage = game:GetService("ServerStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local RobuxProducts = require(Shared.Definitions.RobuxProducts)
 local Result = require(Shared.Util.Result)
+local Signal = require(Shared.Util.Signal)
 local Log = require(Shared.Util.Log)
 
 local DataService = require(script.Parent.DataService)
@@ -40,7 +41,10 @@ local POPUP_INTERVAL = 5
 -- Wartezeiten, falls Roblox beim Nachfragen nicht antwortet
 local RETRY_SECONDS = { 2, 5, 10, 30, 60 }
 
-local RobuxService = {}
+local RobuxService = {
+	-- (player, productId), sobald der Besitz feststeht (Beitritt oder Kauf)
+	PassOwned = Signal.new() :: Signal.Signal<Player, string>,
+}
 
 local owned: { [Player]: { [string]: boolean } } = {}
 local pending: { [Player]: { Cash: number, XP: number, Since: number } } = {}
@@ -53,6 +57,7 @@ local function setOwned(player: Player, productId: string)
 	list[productId] = true
 	player:SetAttribute(`Owns_{productId}`, true)
 	Log.info(TAG, `{player.Name} besitzt {productId}`)
+	RobuxService.PassOwned:Fire(player, productId)
 end
 
 function RobuxService.Owns(player: Player, productId: string): boolean
@@ -94,8 +99,10 @@ local function loadPasses(player: Player)
 		end
 	end
 	if RunService:IsStudio() and ServerStorage:GetAttribute("TestRobux") == true then
-		for productId in TOGGLES do
-			setOwned(player, productId)
+		for _, product in RobuxProducts.List do
+			if product.GamePassId then
+				setOwned(player, product.Id)
+			end
 		end
 	end
 end

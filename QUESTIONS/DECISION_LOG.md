@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-139 – Teleporter für 100 Robux
+
+**Source:** Felix, 2026-12-01 („Teleporter soll 100 RB kosten und gibt dem Spieler ein Teleport-Item ins Inventar, das er dauerhaft behält; das Item öffnet ein kleines Menü, mit dem man sich zu allen Läden und wieder in die Base teleportieren kann“)
+**Decision:** Gamepass wie D-137/D-138, `GamePassId` 0 bis zur Anlage durch Felix. Wer ihn besitzt, hat immer das Werkzeug „Teleporter“ (Handgerät mit Portalring, nicht ablegbar, kommt nach Respawn wieder). Klick damit öffnet das Menü: MY BASE, Pickaxes & Backpacks, Drills & Machines, Cars, Trucks, Robux Shop. Ankunft vor der Ladenfront bzw. am Spawnpunkt des eigenen Grundstücks. Geht auch aus der Mine heraus, nicht im Fahrzeug, nicht während eines Handels, nicht während der Aufzugfahrt, alle 3 Sekunden. Der Server prüft alles.
+**Affected systems:** TeleporterService, TeleporterController, TeleporterTool, TeleportTargets (neu), ElevatorService (`TeleportToSurface`), RobuxService (`PassOwned`), MiningController, Remotes, Result, Strings
+
 ## D-138 – Auto Clicker für 50 Robux
 
 **Source:** Felix, 2026-12-01 („Auto Clicker kostet 50 RB und soll automatisch in der Mine an den Mining-Slots abbauen, bis man wieder weggeht“)

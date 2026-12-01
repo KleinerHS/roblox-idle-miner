@@ -68,6 +68,8 @@ local MESSAGES: { [string]: string } = {
 	TRADE_DISABLED = "This player doesn't accept trade requests.",
 	TRADE_DONE = "Trade completed!",
 	TRADE_CANCELLED = "Trade cancelled.",
+	LEAVE_VEHICLE = "Get out of your vehicle first.",
+	NO_PLOT = "You have no base yet.",
 	TRADE_NO_ROOM = "That doesn't fit in the other backpack!",
 	TRADE_SETTING = "Trade requests are now {State}.",
 	DRILL_PLACED = "{Name} placed and drilling!",
@@ -408,6 +410,11 @@ Strings.Trade = table.freeze({
 	BothLocked = "Both ready! Check everything, then press TRADE!",
 	WaitingConfirm = "Waiting for %s…",
 	TheyConfirmed = "%s pressed TRADE – your turn!",
+})
+
+-- Teleporter (D-139)
+Strings.Teleporter = table.freeze({
+	Title = "WHERE TO?",
 })
 
 -- Menü des Robux-Stands (D-129)

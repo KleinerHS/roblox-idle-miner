@@ -408,6 +408,10 @@ local function autoClickTool(): Tool?
 	end
 	local tool = character:FindFirstChild(PICKAXE_TOOL)
 	if not tool then
+		-- anderes Werkzeug in der Hand (Teleporter): nicht wegnehmen
+		if character:FindFirstChildOfClass("Tool") then
+			return nil
+		end
 		local backpack = player:FindFirstChildOfClass("Backpack")
 		local stored = backpack and backpack:FindFirstChild(PICKAXE_TOOL)
 		if stored and stored:IsA("Tool") then

@@ -30,6 +30,7 @@ local CONTROLLER_ORDER = {
 	"SellController",
 	"ShopController",
 	"RobuxShopController",
+	"TeleporterController",
 	"StorageController",
 	"LaptopController",
 	"DrillSlotController",

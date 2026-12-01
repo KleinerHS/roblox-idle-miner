@@ -70,6 +70,8 @@ local Remotes: { [string]: RemoteDefinition } = {
 	BuyVehicle = { Kind = "Function", Direction = "ClientToServer", RateLimit = { Count = 6, Window = 10 } },
 	-- Robux-Stand (D-137): Kaufdialog öffnen (productId: string); Pass schalten (productId: string, enabled: boolean)
 	RobuxBuy = { Kind = "Function", Direction = "ClientToServer", RateLimit = { Count = 5, Window = 10 } },
+	-- Teleporter (D-139): (targetId: string) -> Result
+	TeleporterGo = { Kind = "Function", Direction = "ClientToServer", RateLimit = { Count = 6, Window = 10 } },
 	RobuxToggle = { Kind = "Function", Direction = "ClientToServer", RateLimit = { Count = 10, Window = 10 } },
 	-- gekauftes Fahrzeug am Laden spawnen (D-117)
 	SpawnVehicle = { Kind = "Function", Direction = "ClientToServer", RateLimit = { Count = 6, Window = 10 } },

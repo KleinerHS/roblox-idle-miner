@@ -1,5 +1,14 @@
 # Implementation Status
 
+## Version 0.79.0 (2026-12-01) – Teleporter für 100 Robux (D-139)
+
+| System | Dateien | Status |
+|---|---|---|
+| Werkzeug „Teleporter“ mit Menü: alle Läden und eigene Base | `TeleporterService.luau`, `TeleporterController.luau`, `TeleporterTool.luau`, `TeleportTargets.luau` (neu), `ElevatorService.luau`, `RobuxService.luau`, `MiningController.luau` | TESTING_REQUIRED |
+| Kauf des Gamepasses | `RobuxProducts.luau` (`GamePassId` = 0) | BLOCKED (Felix muss den Gamepass anlegen und die ID nennen) |
+
+Nur Rojo-Build, in Studio nicht getestet. Test ohne Pass: Attribut `TestRobux` = true an ServerStorage (nur in Studio, danach entfernen).
+
 ## Version 0.78.0 (2026-12-01) – Auto Clicker für 50 Robux (D-138)
 
 | System | Dateien | Status |
