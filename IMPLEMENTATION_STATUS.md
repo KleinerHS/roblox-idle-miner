@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.75.1 (2026-12-01) – Schreibweise Huckleberry's Pickaxe (D-133)
+
+| System | Dateien | Status |
+|---|---|---|
+| Robux-Menü: Name „Huckleberry's Pickaxe“ | `RobuxProducts.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, in Studio nicht getestet (Felix prüft selbst). Preise und Werte kommen ganz am Ende.
+
 ## Version 0.75.0 (2026-12-01) – Felix' Modelle im Robux-Menü (D-133)
 
 | System | Dateien | Status |

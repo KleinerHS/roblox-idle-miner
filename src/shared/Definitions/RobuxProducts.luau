@@ -39,7 +39,7 @@ local list: { RobuxProduct } = {
 	{ Id = "robux_car_1", Category = "cars", DisplayName = "Hypercar", Description = "The fastest of them all!", Icon = "Vehicle:vehicle_hypercar", Color = Color3.fromRGB(232, 232, 228), VehicleId = "vehicle_hypercar" },
 	{ Id = "robux_car_2", Category = "cars", DisplayName = "Special Car 2", Description = "One of a kind!", Icon = "Car", Color = Color3.fromRGB(60, 120, 240) },
 	{ Id = "robux_car_3", Category = "cars", DisplayName = "Special Car 3", Description = "One of a kind!", Icon = "Car", Color = Color3.fromRGB(250, 196, 48) },
-	{ Id = "robux_pickaxe_huckleberry", Category = "gear", DisplayName = "Huckelberrys Pickaxe", Description = "A floating geode in a crown of thorns!", Icon = "HuckelberrysPickaxe", Color = Color3.fromRGB(153, 83, 219), Badge = "LEGENDARY" },
+	{ Id = "robux_pickaxe_huckleberry", Category = "gear", DisplayName = "Huckleberry's Pickaxe", Description = "A floating geode in a crown of thorns!", Icon = "HuckelberrysPickaxe", Color = Color3.fromRGB(153, 83, 219), Badge = "LEGENDARY" },
 	{ Id = "robux_pickaxe_drill", Category = "gear", DisplayName = "Drill Pickaxe", Description = "A steel auger on an ash handle.", Icon = "DrillPickaxe", Color = Color3.fromRGB(210, 144, 62) },
 	{ Id = "robux_backpack_black_hole", Category = "gear", DisplayName = "Black Hole Backpack", Description = "Swallows tons of ore!", Icon = "BlackHole", Color = Color3.fromRGB(150, 80, 255) },
 	{ Id = "robux_drill_photon", Category = "gear", DisplayName = "Futonen Drill", Description = "Twin spirals focus a blazing mining beam!", Icon = "FutonenDrill", Color = Color3.fromRGB(40, 210, 255) },
