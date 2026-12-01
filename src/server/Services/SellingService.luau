@@ -34,8 +34,12 @@ local function inCircle(position: Vector3): boolean
 	return Vector2.new(d.X, d.Z).Magnitude <= radius and math.abs(d.Y) <= MAX_HEIGHT
 end
 
+-- Cent-Reste beim automatischen Verkauf: kleine Mengen würden sonst jede Sekunde abgerundet
+local carry: { [Player]: number } = {}
+
 -- vehicleId nil = Rucksack, sonst Ladung des Fahrzeugs. Gibt Geld/XP zurück oder nil.
-local function sellAll(player: Player, vehicleId: string?): { Cash: number, XP: number }?
+-- auto = Auto Sell (D-137): Reste mitnehmen, kein Sofort-Speichern (Autosave genügt)
+local function sellAll(player: Player, vehicleId: string?, auto: boolean?): { Cash: number, XP: number }?
 	local data = DataService.Get(player)
 	if not data then
 		return nil
@@ -66,11 +70,16 @@ local function sellAll(player: Player, vehicleId: string?): { Cash: number, XP: 
 		return nil
 	end
 	-- Prestige-Bonus nur aufs Geld (docs/12 §57), XP unverändert
-	cash = math.floor(cash * PrestigeLogic.MoneyMultiplier(data.Prestige.Count))
+	local exact = cash * PrestigeLogic.MoneyMultiplier(data.Prestige.Count)
+	if auto then
+		exact += carry[player] or 0
+	end
+	-- winzige Rechenfehler nicht als fehlenden Dollar werten
+	cash = math.floor(exact + 1e-6)
 
 	-- Prüfung oben und Änderung hier ohne Yield dazwischen → atomar, kein Doppelverkauf
 	local levelsGained = 0
-	DataService.Mutate(player, function(d)
+	local changed = DataService.Mutate(player, function(d)
 		local target = if vehicleId == nil then d.Backpack else d.Vehicles.Owned[vehicleId].Cargo
 		for oreId in sold do
 			target[oreId] = nil
@@ -81,7 +90,14 @@ local function sellAll(player: Player, vehicleId: string?): { Cash: number, XP: 
 		d.MiningXP = levelXP
 		levelsGained = gained
 	end)
-	DataService.RequestSave(player)
+	if not changed then
+		return nil
+	end
+	if auto then
+		carry[player] = math.max(0, exact - cash)
+	else
+		DataService.RequestSave(player)
+	end
 	if vehicleId then
 		VehicleService.RefreshCargo(player, vehicleId)
 	end
@@ -120,6 +136,11 @@ local function check(player: Player)
 	end
 end
 
+-- Rucksack sofort verkaufen, egal wo der Spieler steht (Auto Sell, RobuxService)
+function SellingService.AutoSellBackpack(player: Player): { Cash: number, XP: number }?
+	return sellAll(player, nil, true)
+end
+
 function SellingService.Init()
 	local existing = workspace:FindFirstChild("Center")
 	if existing then
@@ -134,6 +155,9 @@ function SellingService.Init()
 end
 
 function SellingService.Start()
+	Players.PlayerRemoving:Connect(function(player)
+		carry[player] = nil
+	end)
 	task.spawn(function()
 		while true do
 			task.wait(CHECK_INTERVAL)

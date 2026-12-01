@@ -138,6 +138,8 @@ export type PlayerData = {
 
 	-- Einstellungen (ab DataVersion 8)
 	Settings: {
+		-- Auto Sell (D-137) abgeschaltet; fehlt = an. Optional, deshalb keine neue DataVersion
+		AutoSellOff: boolean?,
 		TradeRequests: boolean,
 	},
 
@@ -185,7 +187,7 @@ export type StateSnapshot = {
 	Buildings: { [string]: boolean },
 	UnlockedMines: { [string]: boolean },
 	Smelter: SmelterState,
-	Settings: { TradeRequests: boolean },
+	Settings: { TradeRequests: boolean, AutoSellOff: boolean? },
 	PrestigeCount: number,
 	-- D-088: Vorgänger-Regel im Machine-Shop, Offline-Upgrades im Laptop
 	BoughtDrillTypes: { [string]: boolean },

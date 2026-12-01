@@ -13,6 +13,10 @@ export type RobuxProduct = {
 	-- Symbol (RobuxIcon) und Grundfarbe des Symbols
 	Icon: string,
 	Color: Color3,
+	-- Preis in Robux (Anzeige; maßgeblich ist der Preis am Gamepass) und Gamepass-ID aus dem
+	-- Creator Dashboard. 0 = noch nicht angelegt: Karte zeigt „SOON“, Kauf ist gesperrt.
+	PriceRobux: number?,
+	GamePassId: number?,
 	-- rotes Schildchen an der Kartenecke
 	Badge: string?,
 	-- nur Autos: Fahrzeug-ID aus Definitions/Vehicles
@@ -31,7 +35,7 @@ local categories: { RobuxCategory } = {
 local GOLD = Color3.fromRGB(250, 200, 70)
 
 local list: { RobuxProduct } = {
-	{ Id = "robux_auto_sell", Category = "helpers", DisplayName = "Auto Sell", Description = "Sells your ore for you!", Icon = "AutoSell", Color = Color3.fromRGB(64, 190, 110), Badge = "TOP!" },
+	{ Id = "robux_auto_sell", Category = "helpers", DisplayName = "Auto Sell", Description = "Sells your ore for you!", Icon = "AutoSell", Color = Color3.fromRGB(64, 190, 110), Badge = "TOP!", PriceRobux = 150, GamePassId = 0 },
 	{ Id = "robux_auto_clicker", Category = "helpers", DisplayName = "Auto Clicker", Description = "Mines for you!", Icon = "AutoClicker", Color = Color3.fromRGB(255, 120, 80) },
 	{ Id = "robux_teleporter", Category = "helpers", DisplayName = "Teleporter", Description = "Travel in a blink!", Icon = "Teleporter", Color = Color3.fromRGB(70, 170, 255) },
 	-- Drei Spezialautos: das erste ist das Hypercar (nur noch für Robux, D-132), die anderen legt

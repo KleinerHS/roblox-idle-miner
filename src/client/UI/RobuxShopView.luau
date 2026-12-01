@@ -29,6 +29,8 @@ local GOLD = Color3.fromRGB(255, 206, 58)
 local GOLD_DARK = Color3.fromRGB(246, 150, 28)
 local RED = Color3.fromRGB(255, 84, 92)
 local RED_DARK = Color3.fromRGB(206, 36, 62)
+local GREEN = Color3.fromRGB(126, 232, 92)
+local GREEN_DARK = Color3.fromRGB(34, 164, 62)
 
 -- Maße (Pixel vor der Skalierung)
 local SIDE = 96 -- Platz für die Sprungknöpfe
@@ -107,13 +109,16 @@ local function icon(parent: Instance, product: RobuxProducts.RobuxProduct, cente
 	bob(view, (order % 4) * 0.25)
 end
 
--- Goldenes Band statt Kaufknopf: noch kein Kauf möglich, löst nichts aus
-local function soonPill(parent: Instance, position: UDim2, size: UDim2)
-	local pill = Create("Frame", {
-		Name = "Soon",
+-- Knopf unten auf der Karte. Ohne Wirkung („COMING SOON“), bis refresh() ihn scharf stellt.
+local function buyButton(parent: Instance, product: RobuxProducts.RobuxProduct, position: UDim2, size: UDim2, onClick: ((string) -> ())?)
+	local button: TextButton = Create("TextButton", {
+		Name = "Buy",
 		Position = position,
 		Size = size,
 		BackgroundColor3 = WHITE,
+		AutoButtonColor = false,
+		Active = false,
+		Text = "",
 		Parent = parent,
 	}, { corner(16), outline(3), gradient(GOLD, GOLD_DARK) })
 	-- Glanzkante oben
@@ -122,15 +127,21 @@ local function soonPill(parent: Instance, position: UDim2, size: UDim2)
 		Size = UDim2.new(1, -16, 0, 9),
 		BackgroundColor3 = WHITE,
 		BackgroundTransparency = 0.6,
-		Parent = pill,
+		Parent = button,
 	}, { corner(6) })
 	label(25, 2.5, {
+		Name = "Label",
 		Position = UDim2.fromOffset(8, 5),
 		Size = UDim2.new(1, -16, 1, -10),
 		ZIndex = 2,
-		Text = TEXT.ComingSoon,
-		Parent = pill,
+		Text = if product.PriceRobux then string.format(TEXT.PriceSoon, product.PriceRobux) else TEXT.ComingSoon,
+		Parent = button,
 	})
+	button.Activated:Connect(function()
+		if button.Active and onClick then
+			onClick(product.Id)
+		end
+	end)
 end
 
 local function badge(parent: Instance, text: string)
@@ -153,7 +164,7 @@ local function badge(parent: Instance, text: string)
 	})
 end
 
-local function productCard(parent: Instance, product: RobuxProducts.RobuxProduct, color: Color3, order: number, wide: boolean)
+local function productCard(parent: Instance, product: RobuxProducts.RobuxProduct, color: Color3, order: number, wide: boolean, onClick: ((string) -> ())?)
 	local card = Create("Frame", {
 		Name = product.Id,
 		BackgroundColor3 = WHITE,
@@ -184,7 +195,7 @@ local function productCard(parent: Instance, product: RobuxProducts.RobuxProduct
 			Text = product.Description,
 			Parent = card,
 		})
-		soonPill(card, UDim2.new(0.43, 0, 1, -72), UDim2.new(0.57, -20, 0, 54))
+		buyButton(card, product, UDim2.new(0.43, 0, 1, -72), UDim2.new(0.57, -20, 0, 54), onClick)
 	else
 		icon(card, product, UDim2.new(0.5, 0, 0, 84), 136, order)
 		label(30, 3, {
@@ -199,7 +210,7 @@ local function productCard(parent: Instance, product: RobuxProducts.RobuxProduct
 			Text = product.Description,
 			Parent = card,
 		})
-		soonPill(card, UDim2.new(0, 14, 1, -62), UDim2.new(1, -28, 0, 48))
+		buyButton(card, product, UDim2.new(0, 14, 1, -62), UDim2.new(1, -28, 0, 48), onClick)
 	end
 	if product.Badge then
 		badge(card, product.Badge)
@@ -207,7 +218,7 @@ local function productCard(parent: Instance, product: RobuxProducts.RobuxProduct
 end
 
 -- Bunte Tafel einer Kategorie; gibt ihre Höhe zurück
-local function section(page: Instance, category: RobuxProducts.RobuxCategory, order: number): number
+local function section(page: Instance, category: RobuxProducts.RobuxCategory, order: number, onClick: ((string) -> ())?): number
 	local products = {}
 	for _, product in RobuxProducts.List do
 		if product.Category == category.Id then
@@ -259,7 +270,7 @@ local function section(page: Instance, category: RobuxProducts.RobuxCategory, or
 		}),
 	})
 	for i, product in products do
-		productCard(cards, product, category.CardColor, i, wide)
+		productCard(cards, product, category.CardColor, i, wide, onClick)
 	end
 	return height
 end
@@ -517,11 +528,42 @@ function RobuxShopView.create(onClose: () -> ()): (ScreenGui, ScrollingFrame)
 	return gui, page
 end
 
--- Alle Kategorien mit Karten in die Seite setzen
-function RobuxShopView.fill(page: ScrollingFrame)
+-- Knöpfe an den Zustand anpassen. state[ProduktId] = "owned" (gekauft), "on"/"off" (gekauft und
+-- schaltbar) oder nil (noch nicht gekauft)
+function RobuxShopView.refresh(page: ScrollingFrame, state: { [string]: string })
+	for _, product in RobuxProducts.List do
+		local card = page:FindFirstChild(product.Id, true)
+		local button = card and card:FindFirstChild("Buy")
+		local text = button and button:FindFirstChild("Label")
+		local fill = button and button:FindFirstChildOfClass("UIGradient")
+		if not (button and button:IsA("TextButton") and text and text:IsA("TextLabel") and fill) then
+			continue
+		end
+		local s = state[product.Id]
+		local top, bottom, caption, active = GOLD, GOLD_DARK, TEXT.ComingSoon, false
+		if s == "on" then
+			top, bottom, caption, active = GREEN, GREEN_DARK, TEXT.On, true
+		elseif s == "off" then
+			top, bottom, caption, active = RED, RED_DARK, TEXT.Off, true
+		elseif s == "owned" then
+			top, bottom, caption = GREEN, GREEN_DARK, TEXT.Owned
+		elseif product.PriceRobux and product.GamePassId and product.GamePassId > 0 then
+			top, bottom, caption, active = GREEN, GREEN_DARK, string.format(TEXT.Price, product.PriceRobux), true
+		elseif product.PriceRobux then
+			caption = string.format(TEXT.PriceSoon, product.PriceRobux)
+		end
+		fill.Color = ColorSequence.new(top, bottom)
+		text.Text = caption
+		button.Active = active
+		button.AutoButtonColor = active
+	end
+end
+
+-- Alle Kategorien mit Karten in die Seite setzen; onClick(ProduktId) bei aktiven Knöpfen
+function RobuxShopView.fill(page: ScrollingFrame, onClick: ((string) -> ())?)
 	local total = 24
 	for i, category in RobuxProducts.Categories do
-		total += section(page, category, i) + GAP
+		total += section(page, category, i, onClick) + GAP
 	end
 	page.CanvasSize = UDim2.fromOffset(0, total - GAP)
 end

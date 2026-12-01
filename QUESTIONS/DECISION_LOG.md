@@ -1,5 +1,15 @@
 # Decision Log
 
+## D-137 – Auto Sell für 150 Robux
+
+**Source:** Felix, 2026-12-01 („Auto Sell soll 150 RB kosten, und richte auch alles ein, dass die Erze aus dem Inventar direkt verkauft werden“)
+**Decision:**
+- Gamepass (einmal kaufen, für immer, bleibt bei Prestige). Besitz prüft nur Roblox/der Server, nichts davon liegt im Spielstand. `GamePassId` ist 0, bis Felix den Pass im Creator Dashboard angelegt hat; so lange ist der Kauf gesperrt.
+- Wirkung: jede Sekunde wird der ganze Rucksack verkauft, überall auf der Map, mit denselben Werten, XP und Prestige-Bonus wie im Verkaufskreis. Bruchteile von Dollars gehen nicht verloren. Verkaufsmeldung gebündelt alle 5 Sekunden. Fahrzeugladung und Lager sind nicht betroffen.
+- Nach dem Kauf schaltet der Knopf ON/OFF (gespeichert, ohne neue DataVersion). Während eines Handels pausiert Auto Sell.
+- Folge: Bei ON wird auch verkauft, was man aus dem Lager in den Rucksack nimmt, ebenso Sonderfunde.
+**Affected systems:** RobuxService (neu), SellingService, RobuxProducts, RobuxShopView, RobuxShopController, Remotes, Strings, Types
+
 ## D-136 – Belohnungsbalken im Robux-Menü (nur Oberfläche)
 
 **Source:** Felix, 2026-12-01 („ich würde oben einen Balken machen, der sich auflädt, umso mehr man ausgibt, und voll aufgeladen kriegt man ein gratis Geschenk, schau bitte vorher nach, ob man das darf“ – „also für das erste Geschenk muss man 20 RB ausgeben und das Geschenk sind 80000 Geld“)

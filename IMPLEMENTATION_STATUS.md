@@ -1,5 +1,14 @@
 # Implementation Status
 
+## Version 0.77.0 (2026-12-01) – Auto Sell für 150 Robux (D-137)
+
+| System | Dateien | Status |
+|---|---|---|
+| Auto Sell: Rucksack wird jede Sekunde verkauft, ON/OFF im Robux-Menü | `RobuxService.luau` (neu), `SellingService.luau`, `RobuxShopController.luau`, `RobuxShopView.luau`, `Remotes.luau`, `Types.luau`, `Strings.luau` | TESTING_REQUIRED |
+| Kauf des Gamepasses | `RobuxProducts.luau` (`GamePassId` = 0) | BLOCKED (Felix muss den Gamepass anlegen und die ID nennen) |
+
+Nur Rojo-Build, in Studio nicht getestet. Vor echten Käufen Test nötig (Freigabe von Felix angefragt). Test ohne Pass: Attribut `TestAutoSell` = true an ServerStorage (wirkt nur in Studio, danach entfernen).
+
 ## Version 0.76.3 (2026-12-01) – Dritte Stufe im Belohnungsbalken (D-136)
 
 | System | Dateien | Status |

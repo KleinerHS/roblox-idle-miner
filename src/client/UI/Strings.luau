@@ -413,6 +413,11 @@ Strings.Trade = table.freeze({
 -- Menü des Robux-Stands (D-129)
 Strings.RobuxShop = table.freeze({
 	Title = "ROBUX SHOP",
+	Price = "%d Robux",
+	PriceSoon = "%d Robux · SOON",
+	Owned = "OWNED",
+	On = "ON",
+	Off = "OFF",
 	-- Belohnungsbalken (D-136): ehrlich formuliert, kein „free“, kein Druck
 	SpendGoal = "Spend %s Robux in this shop to unlock: %s",
 	SpendMark = "%s Robux: %s",

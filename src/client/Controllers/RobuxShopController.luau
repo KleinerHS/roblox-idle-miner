@@ -1,13 +1,16 @@
 --!strict
 -- Menü des Robux-Stands (D-129): öffnet über den Prompt am Stand (Attribut "RobuxShop"), schließt
 -- mit X, Esc oder beim Weggehen. Das Aussehen liegt in UI/RobuxShopView, der Inhalt in
--- Definitions/RobuxProducts. Noch ohne Käufe: Preise und Funktionen folgen.
+-- Definitions/RobuxProducts. Kauf und Wirkung macht der Server (RobuxService, D-137); der Zustand
+-- kommt als Attribute am Spieler und dient hier nur der Anzeige.
 
 local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 
+local Net = require(script.Parent.Parent.Net)
+local NotificationController = require(script.Parent.NotificationController)
 local RobuxShopView = require(script.Parent.Parent.UI.RobuxShopView)
 
 local RobuxShopController = {}
@@ -27,13 +30,51 @@ local function close()
 	anchor = nil
 end
 
+local AUTO_SELL = "robux_auto_sell"
+local busy = false
+
+local function refresh()
+	if not filled then
+		return
+	end
+	local state: { [string]: string } = {}
+	for name, value in player:GetAttributes() do
+		local id = string.match(name, "^Owns_(.+)$")
+		if id and value == true then
+			state[id] = "owned"
+		end
+	end
+	if state[AUTO_SELL] then
+		state[AUTO_SELL] = if player:GetAttribute("AutoSellOn") == false then "off" else "on"
+	end
+	RobuxShopView.refresh(page, state)
+end
+
+local function onClick(productId: string)
+	if busy then
+		return
+	end
+	busy = true
+	local result
+	if productId == AUTO_SELL and player:GetAttribute(`Owns_{AUTO_SELL}`) == true then
+		result = Net.invoke("RobuxSetAutoSell", player:GetAttribute("AutoSellOn") == false)
+	else
+		result = Net.invoke("RobuxBuy", productId)
+	end
+	busy = false
+	if not result.success then
+		NotificationController.Show("Warning", result.code)
+	end
+end
+
 local function open(part: BasePart)
 	anchor = part
 	-- Karten (3D-Symbole) erst beim ersten Öffnen bauen
 	if not filled then
 		filled = true
-		RobuxShopView.fill(page)
+		RobuxShopView.fill(page, onClick)
 	end
+	refresh()
 	page.CanvasPosition = Vector2.zero
 	gui.Enabled = true
 end
@@ -44,6 +85,7 @@ function RobuxShopController.Init()
 end
 
 function RobuxShopController.Start()
+	player.AttributeChanged:Connect(refresh)
 	ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt)
 		if prompt:GetAttribute("RobuxShop") ~= true then
 			return
