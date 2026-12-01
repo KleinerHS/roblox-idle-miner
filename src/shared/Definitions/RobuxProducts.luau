@@ -50,6 +50,14 @@ local list: { RobuxProduct } = {
 	{ Id = "robux_money_10m", Category = "money", DisplayName = "Giant Cash", Description = "A mountain of money!", Icon = "Money4", Color = GOLD, CashAmount = 10_000_000, Badge = "MEGA!" },
 }
 
+-- Balken oben im Menü (D-136): feste Belohnungen nach insgesamt im Stand ausgegebenen Robux,
+-- aufsteigend. Regeln (Roblox): kein Zufall, Belohnung vorher sichtbar, nicht „free“ nennen, kein
+-- Countdown, Stand läuft nie ab. Zählen darf nur der Server anhand echter Käufe (folgt mit den Käufen).
+export type SpendReward = { Robux: number, CashAmount: number }
+local spendRewards: { SpendReward } = {
+	{ Robux = 20, CashAmount = 80_000 },
+}
+
 local byId: { [string]: RobuxProduct } = {}
 for _, p in list do
 	assert(byId[p.Id] == nil, `Doppelte Robux-Produkt-ID {p.Id}`)
@@ -60,4 +68,5 @@ return table.freeze({
 	Categories = table.freeze(categories),
 	List = table.freeze(list),
 	ById = table.freeze(byId),
+	SpendRewards = table.freeze(spendRewards),
 })

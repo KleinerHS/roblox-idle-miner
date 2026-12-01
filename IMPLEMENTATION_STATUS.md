@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.76.0 (2026-12-01) – Belohnungsbalken im Robux-Menü, nur Oberfläche (D-136)
+
+| System | Dateien | Status |
+|---|---|---|
+| Balken oben im Menü: 20 Robux → $80,000, steht bis zu den Käufen auf 0 | `RobuxProducts.luau`, `RobuxShopView.luau`, `RobuxIcon.luau`, `Strings.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, in Studio nicht getestet (Felix prüft selbst).
+
 ## Version 0.75.4 (2026-12-01) – Modernere Symbole bei HELPERS (D-135)
 
 | System | Dateien | Status |

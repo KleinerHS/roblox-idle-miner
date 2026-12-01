@@ -37,6 +37,7 @@ local GAP = 18
 local HEADING = 62
 local CARD_HEIGHT = 286
 local WIDE_HEIGHT = 196
+local BAR = 92 -- Höhe des Belohnungsbalkens
 
 local function corner(radius: number): Instance
 	return Create("UICorner", { CornerRadius = UDim.new(0, radius) })
@@ -295,6 +296,109 @@ local function jumpButton(parent: Instance, page: ScrollingFrame, category: Robu
 	end)
 end
 
+-- Belohnungsbalken über der Seite (D-136): Stand, nächstes Ziel und feste Belohnung
+local function spendBar(parent: Instance)
+	local box = Create("Frame", {
+		Name = "SpendBar",
+		Position = UDim2.fromOffset(26, 58),
+		Size = UDim2.new(1, -52, 0, BAR),
+		BackgroundColor3 = WHITE,
+		Parent = parent,
+	}, { corner(24), outline(4), gradient(Color3.fromRGB(128, 78, 228), Color3.fromRGB(74, 38, 160)) })
+	label(27, 2.5, {
+		Name = "Goal",
+		Position = UDim2.fromOffset(22, 6),
+		Size = UDim2.new(1, -316, 0, 36),
+		TextXAlignment = Enum.TextXAlignment.Left,
+		Text = "",
+		Parent = box,
+	})
+	-- noch nicht aktiv: sagt ehrlich, dass der Balken erst mit den Käufen kommt
+	label(21, 2, {
+		Name = "Soon",
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, -128, 0, 10),
+		Size = UDim2.fromOffset(156, 28),
+		TextXAlignment = Enum.TextXAlignment.Right,
+		TextColor3 = GOLD,
+		Text = TEXT.ComingSoon,
+		Parent = box,
+	})
+	local track = Create("Frame", {
+		Name = "Track",
+		Position = UDim2.new(0, 20, 1, -46),
+		Size = UDim2.new(1, -148, 0, 34),
+		BackgroundColor3 = INK,
+		Parent = box,
+	}, { corner(17), outline(3) })
+	local fill = Create("Frame", {
+		Name = "Fill",
+		Size = UDim2.fromScale(0, 1),
+		BackgroundColor3 = WHITE,
+		Visible = false,
+		Parent = track,
+	}, { corner(17), gradient(GOLD, GOLD_DARK) })
+	Create("Frame", {
+		Position = UDim2.new(0, 10, 0, 5),
+		Size = UDim2.new(1, -20, 0, 8),
+		BackgroundColor3 = WHITE,
+		BackgroundTransparency = 0.6,
+		Parent = fill,
+	}, { corner(4) })
+	label(23, 2.5, {
+		Name = "Progress",
+		Position = UDim2.fromOffset(8, 3),
+		Size = UDim2.new(1, -16, 1, -6),
+		ZIndex = 2,
+		Text = "",
+		Parent = track,
+	})
+	-- Geschenk mit Belohnung am Ende des Balkens
+	local gift = RobuxIcon.create("Gift", GOLD, 88)
+	gift.Name = "Gift"
+	gift.AnchorPoint = Vector2.new(0.5, 0.5)
+	gift.Position = UDim2.new(1, -64, 0, 36)
+	gift.ZIndex = 3
+	gift.Parent = box
+	bob(gift, 0)
+	label(24, 2.5, {
+		Name = "Reward",
+		AnchorPoint = Vector2.new(0.5, 1),
+		Position = UDim2.new(1, -64, 1, -2),
+		Size = UDim2.fromOffset(116, 28),
+		ZIndex = 4,
+		Text = "",
+		Parent = box,
+	})
+end
+
+-- Stand des Belohnungsbalkens zeigen: `spent` = bisher im Stand ausgegebene Robux
+function RobuxShopView.setSpent(gui: ScreenGui, spent: number)
+	local box = gui:FindFirstChild("SpendBar", true)
+	local track = box and box:FindFirstChild("Track")
+	if not (box and track) then
+		return
+	end
+	local rewards = RobuxProducts.SpendRewards
+	local reward = rewards[#rewards]
+	for _, r in rewards do
+		if spent < r.Robux then
+			reward = r
+			break
+		end
+	end
+	local done = spent >= reward.Robux
+	local cash = NumberFormat.withSeparators(reward.CashAmount)
+	local goal = NumberFormat.withSeparators(reward.Robux);
+	(box:FindFirstChild("Goal") :: TextLabel).Text = if done then TEXT.SpendDone else string.format(TEXT.SpendGoal, goal, cash);
+	(box:FindFirstChild("Reward") :: TextLabel).Text = "$" .. cash;
+	(track:FindFirstChild("Progress") :: TextLabel).Text = string.format(TEXT.SpendProgress, NumberFormat.withSeparators(math.min(spent, reward.Robux)), goal)
+	local fill = track:FindFirstChild("Fill") :: Frame
+	local share = math.clamp(spent / reward.Robux, 0, 1)
+	fill.Visible = share > 0
+	fill.Size = UDim2.fromScale(math.max(share, 0.06), 1)
+end
+
 -- Baut das Fenster (noch ohne Karten, ausgeschaltet, ohne Parent)
 function RobuxShopView.create(onClose: () -> ()): (ScreenGui, ScrollingFrame)
 	local gui: ScreenGui = Create("ScreenGui", {
@@ -330,11 +434,13 @@ function RobuxShopView.create(onClose: () -> ()): (ScreenGui, ScrollingFrame)
 		Parent = body,
 	}, { corner(28), Create("UIStroke", { Color = WHITE, Thickness = 4, Transparency = 0.25 }) })
 
+	spendBar(body)
+
 	-- Eine Seite zum Runterscrollen (es kommen später weitere Angebote dazu)
 	local page: ScrollingFrame = Create("ScrollingFrame", {
 		Name = "Page",
-		Position = UDim2.fromOffset(16, 62),
-		Size = UDim2.new(1, -32, 1, -78),
+		Position = UDim2.fromOffset(16, 62 + BAR + 10),
+		Size = UDim2.new(1, -32, 1, -78 - BAR - 10),
 		BackgroundTransparency = 1,
 		BorderSizePixel = 0,
 		ScrollBarThickness = 12,
@@ -403,6 +509,8 @@ function RobuxShopView.create(onClose: () -> ()): (ScreenGui, ScrollingFrame)
 	for i, category in RobuxProducts.Categories do
 		jumpButton(side, page, category, i)
 	end
+	-- bis es echte Käufe gibt, steht der Balken immer auf 0
+	RobuxShopView.setSpent(gui, 0)
 	return gui, page
 end
 

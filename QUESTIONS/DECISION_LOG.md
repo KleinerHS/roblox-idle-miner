@@ -1,5 +1,12 @@
 # Decision Log
 
+## D-136 – Belohnungsbalken im Robux-Menü (nur Oberfläche)
+
+**Source:** Felix, 2026-12-01 („ich würde oben einen Balken machen, der sich auflädt, umso mehr man ausgibt, und voll aufgeladen kriegt man ein gratis Geschenk, schau bitte vorher nach, ob man das darf“ – „also für das erste Geschenk muss man 20 RB ausgeben und das Geschenk sind 80000 Geld“)
+**Regelprüfung (2026-12-01):** In den Community Standards, den Monetization- und den Paid-Random-Items-Richtlinien kein Verbot und keine ausdrückliche Erlaubnis gefunden. Terms of Use waren nicht lesbar, Commerce-/Werberegeln und Verbraucherrecht nicht geprüft.
+**Decision:** Balken oben im Menü. Erste Stufe: 20 Robux → $80,000, weitere Stufen folgen (`RobuxProducts.SpendRewards`). Auflagen: kein Zufall, Belohnung vorher sichtbar, nicht „free“, kein Countdown oder Druck, Stand läuft nie ab, nur Käufe in diesem Spiel zählen und nur serverseitig. Bis es Käufe gibt: Stand 0, „COMING SOON“.
+**Affected systems:** RobuxProducts, RobuxShopView, RobuxIcon, Strings
+
 ## D-135 – Modernere Symbole für Auto Sell, Auto Clicker und Teleporter
 
 **Source:** Felix, 2026-12-01 („wir brauchen bessere und modernere Icons für Auto Sell, Auto Clicker, Teleporter“)

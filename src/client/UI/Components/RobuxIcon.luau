@@ -179,6 +179,20 @@ local builders: { [string]: (Model, Color3) -> () } = {
 		part(m, Vector3.new(0.48, 1.4, 0.3), tip * CFrame.new(0, -2.35, 0.32), WHITE)
 		triangle(m, 1.6, 1.75, 0.3, tip * CFrame.new(0, -1.95, 0.32), WHITE)
 	end,
+	Gift = function(m, _color)
+		-- Geschenk mit Schleife
+		local box, lid = Color3.fromRGB(255, 92, 120), Color3.fromRGB(255, 130, 150)
+		part(m, Vector3.new(2.6, 2, 2.6), CFrame.new(0, 0, 0), box)
+		part(m, Vector3.new(3, 0.7, 3), CFrame.new(0, 1.25, 0), lid)
+		part(m, Vector3.new(0.55, 2.02, 2.66), CFrame.new(0, 0, 0), GOLD)
+		part(m, Vector3.new(2.66, 2.02, 0.55), CFrame.new(0, 0, 0), GOLD)
+		part(m, Vector3.new(0.55, 0.74, 3.06), CFrame.new(0, 1.25, 0), GOLD)
+		part(m, Vector3.new(3.06, 0.74, 0.55), CFrame.new(0, 1.25, 0), GOLD)
+		for _, sx in { -1, 1 } do
+			part(m, Vector3.new(1.2, 0.7, 0.5), CFrame.new(sx * 0.6, 1.95, 0) * CFrame.Angles(0, 0, math.rad(sx * 28)), GOLD)
+		end
+		part(m, Vector3.new(0.6, 0.6, 0.6), CFrame.new(0, 1.85, 0), GOLD_DARK, PLASTIC, Enum.PartType.Ball)
+	end,
 	Money1 = function(m)
 		coins(m, { Vector3.new(0, 0, 3) })
 	end,
