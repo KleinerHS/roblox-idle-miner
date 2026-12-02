@@ -34,10 +34,17 @@ local categories: { RobuxCategory } = {
 
 local GOLD = Color3.fromRGB(250, 200, 70)
 
+-- Bei Roblox angelegt (D-141, 2026-12-02, Spiel 10769351377), aber noch NICHT im Verkauf, weil die
+-- Wirkung fehlt. ID erst hier eintragen, wenn Kauf und Wirkung gebaut sind, und dann bei Roblox
+-- den Verkauf einschalten:
+--   Gamepässe: Hypercar 2105957730, Huckleberry's Pickaxe 2104421784, Drill Pickaxe 2108561154,
+--              Black Hole Backpack 2107487322, Futonen Drill 2108861049
+--   Developer Products: $10.000 3738694273, $100.000 3738694350, $1.000.000 3738694365,
+--              $10.000.000 3738694375, $100.000.000 3738694392
 local list: { RobuxProduct } = {
-	{ Id = "robux_auto_sell", Category = "helpers", DisplayName = "Auto Sell", Description = "Sells your ore for you!", Icon = "AutoSell", Color = Color3.fromRGB(64, 190, 110), Badge = "TOP!", PriceRobux = 150, GamePassId = 0 },
-	{ Id = "robux_auto_clicker", Category = "helpers", DisplayName = "Auto Clicker", Description = "Mines for you!", Icon = "AutoClicker", Color = Color3.fromRGB(255, 120, 80), PriceRobux = 50, GamePassId = 0 },
-	{ Id = "robux_teleporter", Category = "helpers", DisplayName = "Teleporter", Description = "Travel in a blink!", Icon = "Teleporter", Color = Color3.fromRGB(70, 170, 255), PriceRobux = 100, GamePassId = 0 },
+	{ Id = "robux_auto_sell", Category = "helpers", DisplayName = "Auto Sell", Description = "Sells your ore for you!", Icon = "AutoSell", Color = Color3.fromRGB(64, 190, 110), Badge = "TOP!", PriceRobux = 150, GamePassId = 2107577331 },
+	{ Id = "robux_auto_clicker", Category = "helpers", DisplayName = "Auto Clicker", Description = "Mines for you!", Icon = "AutoClicker", Color = Color3.fromRGB(255, 120, 80), PriceRobux = 50, GamePassId = 2105465759 },
+	{ Id = "robux_teleporter", Category = "helpers", DisplayName = "Teleporter", Description = "Travel in a blink!", Icon = "Teleporter", Color = Color3.fromRGB(70, 170, 255), PriceRobux = 100, GamePassId = 2107679336 },
 	-- Drei Spezialautos: das erste ist das Hypercar (nur noch für Robux, D-132), die anderen legt
 	-- Felix noch fest. Icon „Vehicle:<Id>“ zeigt das echte Fahrzeugmodell.
 	{ Id = "robux_car_1", Category = "cars", DisplayName = "Hypercar", Description = "The fastest of them all!", Icon = "Vehicle:vehicle_hypercar", Color = Color3.fromRGB(232, 232, 228), VehicleId = "vehicle_hypercar", PriceRobux = 180 },

@@ -4,6 +4,6 @@
 
 return {
 	Game = "Roblox Idle Miner",
-	Version = "0.79.2",
-	Phase = "Phase 22e – Preise im Robux-Shop",
+	Version = "0.79.3",
+	Phase = "Phase 22f – Gamepässe angelegt",
 }

@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-141 – Gamepässe und Developer Products bei Roblox angelegt
+
+**Source:** Felix, 2026-12-02 („kannst du mir die erstellen“; Upload-Ordner `assets/store_icons` freigegeben)
+**Decision:** Über Open Cloud im Spiel 10769351377 angelegt, mit einfachen Namens-Icons aus `assets/store_icons`. Im Verkauf nur die drei fertigen Pässe: Auto Sell 2107577331 (150), Auto Clicker 2105465759 (50), Teleporter 2107679336 (100). Nicht im Verkauf, bis die Wirkung gebaut ist: Hypercar 2105957730 (180), Huckleberry's Pickaxe 2104421784 (140), Drill Pickaxe 2108561154 (500), Black Hole Backpack 2107487322 (500), Futonen Drill 2108861049 (600); Developer Products $10.000 3738694273 (50), $100.000 3738694350 (100), $1.000.000 3738694365 (450), $10.000.000 3738694375 (600), $100.000.000 3738694392 (890).
+**Affected systems:** RobuxProducts
+
 ## D-140 – Preise im Robux-Shop
 
 **Source:** Felix, 2026-12-01

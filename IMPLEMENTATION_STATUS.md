@@ -1,5 +1,12 @@
 # Implementation Status
 
+## Version 0.79.3 (2026-12-02) – Gamepässe angelegt (D-141)
+
+| System | Dateien | Status |
+|---|---|---|
+| Kauf Auto Sell, Auto Clicker, Teleporter mit echten Gamepass-IDs | `RobuxProducts.luau` | TESTING_REQUIRED (vorher BLOCKED) |
+| Übrige Artikel bei Roblox angelegt, nicht im Verkauf | `RobuxProducts.luau` (IDs als Kommentar) | Kauf/Wirkung noch nicht gebaut |
+
 ## Version 0.79.2 (2026-12-01) – Preise für $10.000.000 und Futonen Drill, BUG-023
 
 | System | Dateien | Status |
