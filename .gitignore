@@ -20,3 +20,8 @@ sourcemap.json
 Thumbs.db
 desktop.ini
 __pycache__/
+
+# Geheimnisse (Open-Cloud-API-Schlüssel, nie committen)
+.robloxkey
+*.key
+.env
