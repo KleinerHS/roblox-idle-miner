@@ -25,8 +25,9 @@ export type RobuxProduct = {
 	PickaxeId: string?,
 	BackpackId: string?,
 	DrillId: string?,
-	-- nur Geldpakete: Betrag in Spielgeld
+	-- nur Geldpakete: Betrag in Spielgeld und Developer-Product-ID (D-143)
 	CashAmount: number?,
+	DeveloperProductId: number?,
 }
 
 local categories: { RobuxCategory } = {
@@ -38,12 +39,9 @@ local categories: { RobuxCategory } = {
 
 local GOLD = Color3.fromRGB(250, 200, 70)
 
--- Bei Roblox angelegt (D-141, 2026-12-02, Spiel 10769351377), aber noch NICHT im Verkauf, weil die
--- Wirkung fehlt. ID erst hier eintragen, wenn Kauf und Wirkung gebaut sind, und dann bei Roblox
--- den Verkauf einschalten:
+-- Bei Roblox angelegt (D-141, 2026-12-02, Spiel 10769351377):
 --   Gamepässe: seit D-142 alle eingetragen und seit 2026-12-03 im Verkauf
---   Developer Products: $10.000 3738694273, $100.000 3738694350, $1.000.000 3738694365,
---              $10.000.000 3738694375, $100.000.000 3738694392
+--   Developer Products (Geldpakete): seit D-143 eingetragen, Abwicklung im RobuxService
 local list: { RobuxProduct } = {
 	{ Id = "robux_auto_sell", Category = "helpers", DisplayName = "Auto Sell", Description = "Sells your ore for you!", Icon = "AutoSell", Color = Color3.fromRGB(64, 190, 110), Badge = "TOP!", PriceRobux = 150, GamePassId = 2107577331 },
 	{ Id = "robux_auto_clicker", Category = "helpers", DisplayName = "Auto Clicker", Description = "Mines for you!", Icon = "AutoClicker", Color = Color3.fromRGB(255, 120, 80), PriceRobux = 50, GamePassId = 2105465759 },
@@ -58,11 +56,11 @@ local list: { RobuxProduct } = {
 	{ Id = "robux_backpack_black_hole", Category = "gear", DisplayName = "Black Hole Backpack", Description = "Carry a swirling black hole!", Icon = "BlackHoleBackpack", Color = Color3.fromRGB(150, 80, 255), PriceRobux = 500, GamePassId = 2107487322, BackpackId = "robux_backpack_black_hole" },
 	{ Id = "robux_drill_photon", Category = "gear", DisplayName = "Futonen Drill", Description = "Twin spirals focus a blazing mining beam!", Icon = "FutonenDrill", Color = Color3.fromRGB(40, 210, 255), PriceRobux = 600, GamePassId = 2108861049, DrillId = "robux_drill_photon" },
 	-- Geld (D-140, Felix 2026-12-01)
-	{ Id = "robux_money_10k", Category = "money", DisplayName = "Small Cash", Description = "A small bag!", Icon = "Money1", Color = GOLD, CashAmount = 10_000, PriceRobux = 50 },
-	{ Id = "robux_money_100k", Category = "money", DisplayName = "Nice Cash", Description = "A nice pile!", Icon = "Money2", Color = GOLD, CashAmount = 100_000, PriceRobux = 100 },
-	{ Id = "robux_money_1m", Category = "money", DisplayName = "Big Cash", Description = "A big pile!", Icon = "Money3", Color = GOLD, CashAmount = 1_000_000, PriceRobux = 450 },
-	{ Id = "robux_money_10m", Category = "money", DisplayName = "Giant Cash", Description = "A mountain of money!", Icon = "Money4", Color = GOLD, CashAmount = 10_000_000, PriceRobux = 600 },
-	{ Id = "robux_money_100m", Category = "money", DisplayName = "Mega Cash", Description = "More than you can carry!", Icon = "Money5", Color = GOLD, CashAmount = 100_000_000, Badge = "MEGA!", PriceRobux = 890 },
+	{ Id = "robux_money_10k", Category = "money", DisplayName = "Small Cash", Description = "A small bag!", Icon = "Money1", Color = GOLD, CashAmount = 10_000, PriceRobux = 50, DeveloperProductId = 3738694273 },
+	{ Id = "robux_money_100k", Category = "money", DisplayName = "Nice Cash", Description = "A nice pile!", Icon = "Money2", Color = GOLD, CashAmount = 100_000, PriceRobux = 100, DeveloperProductId = 3738694350 },
+	{ Id = "robux_money_1m", Category = "money", DisplayName = "Big Cash", Description = "A big pile!", Icon = "Money3", Color = GOLD, CashAmount = 1_000_000, PriceRobux = 450, DeveloperProductId = 3738694365 },
+	{ Id = "robux_money_10m", Category = "money", DisplayName = "Giant Cash", Description = "A mountain of money!", Icon = "Money4", Color = GOLD, CashAmount = 10_000_000, PriceRobux = 600, DeveloperProductId = 3738694375 },
+	{ Id = "robux_money_100m", Category = "money", DisplayName = "Mega Cash", Description = "More than you can carry!", Icon = "Money5", Color = GOLD, CashAmount = 100_000_000, Badge = "MEGA!", PriceRobux = 890, DeveloperProductId = 3738694392 },
 }
 
 -- Balken oben im Menü (D-136): feste Belohnungen nach insgesamt im Stand ausgegebenen Robux,

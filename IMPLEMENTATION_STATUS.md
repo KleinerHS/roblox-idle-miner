@@ -1,5 +1,15 @@
 # Implementation Status
 
+## Version 0.81.0 (2026-12-03) – Geldpakete kaufbar, Anhänger-Teile ersetzt (D-143)
+
+| System | Dateien | Status |
+|---|---|---|
+| Geldpakete kaufen (ProcessReceipt, keine doppelte Gutschrift, Gutschrift erst nach Speichern) | `RobuxService.luau`, `DataService.luau` (`SaveAndWait`), `RobuxProducts.luau`, `Types.luau`, `RobuxShopView.luau`, `Strings.luau` | TESTING_REQUIRED |
+| Verkauf der Developer Products bei Roblox | – | aus, bis Felix getestet hat |
+| Anhänger Roadtrain/Hauler: 7 Träger ersetzt, 2 Flaggen entfernt (Studio-Warnung „7 Objekte weisen Probleme auf“) | Studio `VehicleBodies`, `assets/VehicleBodies.rbxm` | TESTING_REQUIRED |
+
+Nur Rojo-Build, nicht im Spiel getestet.
+
 ## Version 0.80.0 (2026-12-03) – Robux-Gegenstände (D-142)
 
 | System | Dateien | Status |

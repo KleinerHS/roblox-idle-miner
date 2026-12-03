@@ -1,5 +1,15 @@
 # Decision Log
 
+## D-143 – Geldpakete (Developer Products) kaufbar; Anhänger-Teile ersetzt
+
+**Source:** Felix, 2026-12-03 („mach die sachen: Träger ersetzen, Flaggen löschen; Geldpakete: Kaufabwicklung bauen“)
+**Decision:**
+- Die fünf Geldpakete aus D-140/D-141 sind im Robux-Stand kaufbar, beliebig oft. Der Kauf läuft über ProcessReceipt im RobuxService: Geld und Kauf-ID werden zusammen ins Profil geschrieben (`Stats.Receipts`, die letzten 100, bleiben bei Prestige). Erst wenn der gespeicherte Stand die Kauf-ID enthält, meldet der Server Roblox „PurchaseGranted“. Jede Kauf-ID zählt nur einmal. Spieler nicht da oder Spielstand nicht geladen: Roblox versucht es später erneut.
+- Meldung nach dem Kauf: „+$Betrag – thank you!“.
+- Verkauf der Developer Products bei Roblox bleibt aus, bis Felix getestet hat.
+- Studio: An den Anhängern von Roadtrain und Hauler wurden 7 schwarze Träger mit nicht mehr verfügbarer 3D-Form durch einfache schwarze Balken gleicher Größe ersetzt („FrameRail“), die 2 unsichtbaren roten Flaggen entfernt. Sicherung in `assets/VehicleBodies.rbxm`.
+**Affected systems:** RobuxService, DataService (`SaveAndWait`), RobuxProducts, Types, RobuxShopView, Strings, VehicleBodies (Studio)
+
 ## D-142 – Wirkung der Robux-Gegenstände
 
 **Source:** Felix, 2026-12-03 („Hypercar muss das schnellste Auto im Spiel sein, einfach und schnell fahren; Huckleberry's Hacke sehr hoher Glückswert und so gut wie die beste, die man kaufen kann; Drill-Hacke deutlich mehr abbauen als die beste; Black Hole Backpack unendlich Lagerplatz, mit Unendlichkeitszeichen; Futonen Drill deutlich mehr abbauen als die, die man kaufen kann“)

@@ -151,6 +151,9 @@ export type PlayerData = {
 		-- Hat schon einmal ein Grundstück geclaimt (D-090): dann bekommt er beim Join automatisch
 		-- einen freien Plot und spawnt im Büro, sonst vor dem Autohaus beim Starterauto
 		PlotClaimed: boolean?,
+		-- Gutgeschriebene Developer-Product-Käufe (D-143): PurchaseId -> os.time, die letzten 100.
+		-- Verhindert doppelte Gutschrift, bleibt bei Prestige. Optional, keine neue DataVersion.
+		Receipts: { [string]: number }?,
 	},
 
 	-- Letzter gültiger Serverzeitpunkt (os.time) für Offline-Berechnung (docs/14 §7)

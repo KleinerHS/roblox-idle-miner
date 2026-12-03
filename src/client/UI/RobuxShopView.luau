@@ -552,7 +552,7 @@ function RobuxShopView.refresh(page: ScrollingFrame, state: { [string]: string }
 			top, bottom, caption, active = RED, RED_DARK, TEXT.Off, true
 		elseif s == "owned" then
 			top, bottom, caption = GREEN, GREEN_DARK, TEXT.Owned
-		elseif product.PriceRobux and product.GamePassId and product.GamePassId > 0 then
+		elseif product.PriceRobux and ((product.GamePassId and product.GamePassId > 0) or (product.DeveloperProductId and product.DeveloperProductId > 0)) then
 			top, bottom, caption, active = GREEN, GREEN_DARK, string.format(TEXT.Price, product.PriceRobux), true
 		elseif product.PriceRobux then
 			caption = string.format(TEXT.PriceSoon, product.PriceRobux)

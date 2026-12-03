@@ -280,6 +280,32 @@ Players.PlayerRemoving:Connect(function(player)
 	lastSave[player] = nil
 end)
 
+-- Speichert sofort und wartet, bis der gespeicherte Stand `check` erfüllt (Robux-Käufe, D-143).
+-- false = nicht bestätigt (Zeitüberschreitung, Sitzung beendet); dann später erneut versuchen.
+function DataService.SaveAndWait(player: Player, check: (saved: any) -> boolean, timeout: number): boolean
+	local profile = profiles[player] :: any
+	if not profile or not profile:IsActive() then
+		return false
+	end
+	if profile.LastSavedData and check(profile.LastSavedData) then
+		return true
+	end
+	local confirmed = false
+	local connection = profile.OnAfterSave:Connect(function(saved)
+		if saved and check(saved) then
+			confirmed = true
+		end
+	end)
+	lastSave[player] = os.clock()
+	profile:Save()
+	local started = os.clock()
+	while not confirmed and profile:IsActive() and os.clock() - started < timeout do
+		task.wait(0.25)
+	end
+	connection:Disconnect()
+	return confirmed
+end
+
 -- Führt eine Änderung am Profil aus und sendet danach einen Snapshot an den Client.
 -- `mutator` darf nicht yielden, damit Prüfung und Änderung atomar bleiben.
 function DataService.Mutate(player: Player, mutator: (data: Types.PlayerData) -> ()): boolean

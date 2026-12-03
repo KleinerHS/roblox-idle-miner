@@ -9,7 +9,11 @@
 --   * Auto Sell verkauft jede Sekunde den Rucksack, mit denselben Werten wie der Verkaufskreis.
 --   * Auto Clicker (D-138) schlägt auf dem Client (MiningController), jeder Schlag wird wie ein
 --     normaler vom MiningService geprüft. Hier liegen nur Besitz und Schalter.
+--   * Geldpakete (Developer Products, D-143) laufen über ProcessReceipt: Geld und Kauf-ID werden
+--     zusammen ins Profil geschrieben, erst nach bestätigtem Speichern meldet der Server Roblox den
+--     Kauf als erledigt. Jede Kauf-ID zählt nur einmal, auch wenn Roblox sie erneut schickt.
 -- Test in Studio ohne Gamepass: Attribut "TestRobux" = true an ServerStorage (alle Pässe).
+-- Geldpakete sind in Studio Testkäufe ohne echte Robux.
 
 local MarketplaceService = game:GetService("MarketplaceService")
 local Players = game:GetService("Players")
@@ -22,6 +26,7 @@ local RobuxProducts = require(Shared.Definitions.RobuxProducts)
 local Result = require(Shared.Util.Result)
 local Signal = require(Shared.Util.Signal)
 local Log = require(Shared.Util.Log)
+local NumberFormat = require(Shared.Util.NumberFormat)
 
 local DataService = require(script.Parent.DataService)
 local RemoteService = require(script.Parent.RemoteService)
@@ -40,6 +45,10 @@ local SELL_INTERVAL = 1
 local POPUP_INTERVAL = 5
 -- Wartezeiten, falls Roblox beim Nachfragen nicht antwortet
 local RETRY_SECONDS = { 2, 5, 10, 30, 60 }
+-- Geldpakete: so viele Kauf-IDs bleiben im Profil, Wartezeiten in Sekunden
+local MAX_RECEIPTS = 100
+local PROFILE_WAIT = 30
+local SAVE_WAIT = 20
 
 local RobuxService = {
 	-- (player, productId), sobald der Besitz feststeht (Beitritt oder Kauf)
@@ -125,6 +134,14 @@ local function buy(player: Player, productId: unknown)
 	if not product then
 		return Result.err(Result.Codes.INVALID_ARGUMENT)
 	end
+	if product.DeveloperProductId and product.DeveloperProductId > 0 then
+		-- Geldpaket: beliebig oft kaufbar
+		if not DataService.IsLoaded(player) then
+			return Result.err(Result.Codes.DATA_NOT_LOADED)
+		end
+		MarketplaceService:PromptProductPurchase(player, product.DeveloperProductId)
+		return Result.ok(true)
+	end
 	if not product.GamePassId or product.GamePassId <= 0 then
 		return Result.err(Result.Codes.NOT_AVAILABLE)
 	end
@@ -183,6 +200,86 @@ local function onPassPurchased(player: Player, passId: number, purchased: boolea
 	end
 end
 
+local productByDevId: { [number]: RobuxProducts.RobuxProduct } = {}
+for _, product in RobuxProducts.List do
+	if product.DeveloperProductId and product.DeveloperProductId > 0 then
+		productByDevId[product.DeveloperProductId] = product
+	end
+end
+
+-- älteste Kauf-IDs entfernen, damit die Liste nicht wächst
+local function pruneReceipts(receipts: { [string]: number })
+	local ids = {}
+	for id in receipts do
+		table.insert(ids, id)
+	end
+	if #ids <= MAX_RECEIPTS then
+		return
+	end
+	table.sort(ids, function(a, b)
+		return receipts[a] < receipts[b]
+	end)
+	for i = 1, #ids - MAX_RECEIPTS do
+		receipts[ids[i]] = nil
+	end
+end
+
+local function processReceipt(info: { [string]: any }): Enum.ProductPurchaseDecision
+	local product = productByDevId[info.ProductId]
+	local amount = product and product.CashAmount
+	if not product or not amount then
+		Log.warn(TAG, `Unbekanntes Developer Product {info.ProductId} (Kauf {info.PurchaseId})`)
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+	local player = Players:GetPlayerByUserId(info.PlayerId)
+	if not player then
+		-- Roblox versucht es beim nächsten Beitritt erneut
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+	local waited = 0
+	while not DataService.IsLoaded(player) and player.Parent == Players and waited < PROFILE_WAIT do
+		task.wait(1)
+		waited += 1
+	end
+	local data = DataService.Get(player)
+	if not data then
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+	local purchaseId = tostring(info.PurchaseId)
+	local credited = false
+	if not (data.Stats.Receipts and data.Stats.Receipts[purchaseId]) then
+		DataService.Mutate(player, function(d)
+			local receipts = d.Stats.Receipts or {}
+			d.Stats.Receipts = receipts
+			if receipts[purchaseId] then
+				return
+			end
+			receipts[purchaseId] = os.time()
+			d.Cash += amount
+			pruneReceipts(receipts)
+			credited = true
+		end)
+	end
+	local saved = DataService.SaveAndWait(player, function(savedData)
+		local stats = savedData.Stats
+		return stats ~= nil and stats.Receipts ~= nil and stats.Receipts[purchaseId] ~= nil
+	end, SAVE_WAIT)
+	if credited then
+		Log.info(TAG, `{player.Name} kauft {product.Id}: +{amount} (Kauf {purchaseId})`)
+		RemoteService.FireClient("Notify", player, {
+			Kind = "Success",
+			Code = "CASH_PURCHASED",
+			Args = { Amount = NumberFormat.withSeparators(amount) },
+		})
+	end
+	if not saved then
+		-- Geld ist im Profil; Roblox fragt erneut, dann zählt nur noch das Speichern
+		Log.warn(TAG, `Kauf {purchaseId} von {player.Name} noch nicht gespeichert`)
+		return Enum.ProductPurchaseDecision.NotProcessedYet
+	end
+	return Enum.ProductPurchaseDecision.PurchaseGranted
+end
+
 local function autoSell(player: Player)
 	if not RobuxService.Owns(player, AUTO_SELL) then
 		return
@@ -234,6 +331,14 @@ function RobuxService.Start()
 		pending[player] = nil
 	end)
 	MarketplaceService.PromptGamePassPurchaseFinished:Connect(onPassPurchased)
+	MarketplaceService.ProcessReceipt = function(info)
+		local ok, decision = pcall(processReceipt, info)
+		if not ok then
+			Log.warn(TAG, `ProcessReceipt fehlgeschlagen: {decision}`)
+			return Enum.ProductPurchaseDecision.NotProcessedYet
+		end
+		return decision
+	end
 	task.spawn(function()
 		while true do
 			task.wait(SELL_INTERVAL)
