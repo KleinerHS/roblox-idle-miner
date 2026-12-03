@@ -14,7 +14,7 @@ Nur Rojo-Build, nicht im Spiel getestet.
 |---|---|---|
 | Robux-Ausgaben zählen (Geldpakete, Gamepässe), Stufen automatisch vergeben, Drill MK14 bleibt bei Prestige | `RobuxSpendService.luau` (neu), `RobuxService.luau`, `DataService.luau`, `PrestigeService.luau`, `Types.luau` | TESTING_REQUIRED |
 | Balken zeigt echten Stand | `RobuxShopController.luau`, `RobuxShopView.luau`, `Strings.luau` | TESTING_REQUIRED |
-| Verkauf der Geldpakete bei Roblox | – | BLOCKED (wartet auf ausdrückliches Ja von Felix) |
+| Verkauf der Geldpakete bei Roblox | Open Cloud | IMPLEMENTED (seit 2026-12-03 im Verkauf) |
 
 Nur Rojo-Build, nicht im Spiel getestet.
 
