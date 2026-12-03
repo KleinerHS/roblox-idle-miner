@@ -37,6 +37,7 @@ local SERVICE_ORDER = {
 	"ConveyorService",
 	"TradeService",
 	"RobuxService",
+	"RobuxItemService",
 	"TeleporterService",
 	"ProductionService",
 	"OfflineService",

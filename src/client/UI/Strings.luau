@@ -47,6 +47,7 @@ local MESSAGES: { [string]: string } = {
 
 	-- Shop
 	ITEM_PURCHASED = "{Name} purchased and equipped!",
+	ROBUX_ITEM_GRANTED = "{Name} is yours – have fun!",
 	DRILL_PURCHASED = "{Name} purchased! Place it in a mine.",
 	VEHICLE_PURCHASED = "{Name} purchased! Get it at the glowing ring in your garage.",
 	TRUCK_PURCHASED = "{Name} purchased! It is waiting on the road in front of the truck shop.",
@@ -166,6 +167,7 @@ Strings.Shop = table.freeze({
 	Backpacks = "BACKPACKS",
 	Power = "Mining Power",
 	Speed = "Mining Speed",
+	Luck = "Luck Bonus",
 	Capacity = "Capacity",
 	Buy = "BUY %s",
 	Equip = "EQUIP",

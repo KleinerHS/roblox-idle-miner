@@ -116,6 +116,19 @@ local function cardsFor(tab: string, snapshot: Types.StateSnapshot): { Card }
 				},
 			})
 		end
+		-- Robux-Hacken (D-142): nur wenn man sie besitzt, zum Ausrüsten
+		for _, def in Pickaxes.RobuxList do
+			if snapshot.OwnedPickaxes[def.Id] then
+				local stats = {
+					{ label = TEXT.Power, value = tostring(def.MiningPower) },
+					{ label = TEXT.Speed, value = string.format("%.2f/s", def.MiningSpeed) },
+				}
+				if def.LuckMultiplier then
+					table.insert(stats, { label = TEXT.Luck, value = `×{def.LuckMultiplier}` })
+				end
+				table.insert(cards, { Id = def.Id, Name = def.DisplayName, Level = 1, Price = 0, Available = true, Stats = stats })
+			end
+		end
 	elseif tab == "vehicle" or tab == "truck" then
 		for _, def in Vehicles.List do
 			-- Autohaus und LKW-Laden zeigen jeweils ihre Fahrzeuge (D-058)
@@ -208,9 +221,22 @@ local function cardsFor(tab: string, snapshot: Types.StateSnapshot): { Card }
 				Available = def.Available ~= false,
 				Requires = if previous and not snapshot.OwnedBackpacks[previous.Id] then previous.DisplayName else nil,
 				Stats = {
-					{ label = TEXT.Capacity, value = NumberFormat.withSeparators(def.Capacity), compare = if current and current.Id ~= def.Id then NumberFormat.withSeparators(current.Capacity) else nil },
+					{ label = TEXT.Capacity, value = NumberFormat.withSeparators(def.Capacity), compare = if current and current.Id ~= def.Id then Backpacks.FormatCapacity(current.Capacity, NumberFormat.withSeparators) else nil },
 				},
 			})
+		end
+		-- Robux-Rucksack (D-142): nur wenn man ihn besitzt, zum Ausrüsten
+		for _, def in Backpacks.RobuxList do
+			if snapshot.OwnedBackpacks[def.Id] then
+				table.insert(cards, {
+					Id = def.Id,
+					Name = def.DisplayName,
+					Level = 1,
+					Price = 0,
+					Available = true,
+					Stats = { { label = TEXT.Capacity, value = Backpacks.FormatCapacity(def.Capacity, NumberFormat.withSeparators) } },
+				})
+			end
 		end
 	end
 	return cards

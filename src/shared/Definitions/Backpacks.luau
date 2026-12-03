@@ -19,7 +19,13 @@ export type BackpackDefinition = {
 	Available: boolean?,
 	-- Modell hat leuchtende Teile (FX_Emissive)
 	Glow: boolean?,
+	-- true = nur über den Robux-Stand, nie für Spielgeld (D-142)
+	RobuxOnly: boolean?,
 }
+
+-- „Unendlich“ (Black Hole Backpack, D-142): so groß, dass er nie voll wird. Bewusst eine endliche
+-- Zahl, damit Rechnungen und Übertragung zum Client normal funktionieren; angezeigt wird ∞.
+local INFINITE = 1e15
 
 local list: { BackpackDefinition } = {
 	{
@@ -213,7 +219,24 @@ local list: { BackpackDefinition } = {
 	},
 }
 
+-- Robux-Rucksack (D-142, Felix 2026-12-03): unendlich Platz. Nicht in der Stufenliste, nicht für
+-- Spielgeld; im Laden erst sichtbar, wenn man ihn besitzt (zum Ausrüsten).
+local robuxList: { BackpackDefinition } = {
+	{
+		Id = "robux_backpack_black_hole",
+		DisplayName = "Black Hole Backpack",
+		RequiredLevel = 1,
+		Price = 0,
+		Capacity = INFINITE,
+		PersistenceClass = "RobuxEntitlement",
+		RobuxOnly = true,
+	},
+}
+
 local byId: { [string]: BackpackDefinition } = {}
+for _, def in robuxList do
+	byId[def.Id] = table.freeze(def)
+end
 for _, def in list do
 	-- Spätspiel-Aufschlag ab Level LatePriceStartLevel (D-046)
 	def.Price = ContentCurve.latePrice(def.Price, def.RequiredLevel)
@@ -223,8 +246,11 @@ end
 
 local Backpacks = {
 	List = table.freeze(list),
+	-- Robux-Rucksack (D-142), nicht in List
+	RobuxList = table.freeze(robuxList),
 	ById = table.freeze(byId),
 	StarterId = "backpack_field_pouch",
+	InfiniteCapacity = INFINITE,
 	-- Alte IDs (vor D-074) → neue Stufe mit denselben Werten
 	LegacyIds = table.freeze({
 		backpack_starter = "backpack_field_pouch",
@@ -239,6 +265,16 @@ local Backpacks = {
 
 function Backpacks.Get(id: string): BackpackDefinition?
 	return byId[id]
+end
+
+-- Kapazität „unendlich“ (Anzeige ∞)
+function Backpacks.IsInfinite(capacity: number): boolean
+	return capacity >= INFINITE
+end
+
+-- Kapazität als Text: Zahl mit Trennzeichen oder ∞
+function Backpacks.FormatCapacity(capacity: number, withSeparators: (number) -> string): string
+	return if capacity >= INFINITE then "∞" else withSeparators(capacity)
 end
 
 return table.freeze(Backpacks)

@@ -74,6 +74,9 @@ end
 -- dem Modell-Ursprung, LookVector = Bohrrichtung. Gruppen "Rotor" (dreht um lokales X) und darin
 -- ab L20 "Roller_01..03" (drehen um ihr lokales X), Drehpunkte aus Drill_Config.
 local function template(def: Drills.DrillDefinition): Model?
+	if def.Model then
+		return nil -- eigenes Modell, siehe custom()
+	end
 	local vendor = ServerStorage:FindFirstChild("Vendor")
 	local folder = vendor and vendor:FindFirstChild("Drills")
 	local t = folder and folder:FindFirstChild(string.format("L%02d", def.Tier))
@@ -83,13 +86,24 @@ local function template(def: Drills.DrillDefinition): Model?
 	return nil
 end
 
--- Statuslampe und Staub/Partikel an eine Vorlage hängen (gleiche Namen wie beim Platzhalter)
-local function addFittings(model: Model, def: Drills.DrillDefinition, cf: CFrame)
-	local e = DrillModels.Data[def.Tier]
-	local k = DrillModels.scale(def.Tier)
-	local size = e.size * k
-	local tip = DrillModels.tipDistance(def.Tier)
-	local rear = DrillModels.rearDistance(def.Tier)
+-- Eigenes Modell eines Robux-Drills (D-142) in ReplicatedStorage: Pivot = Boden, -Z = Bohrrichtung.
+-- So skaliert, dass es höchstens so lang wie der größte Drill und schmal genug für den Slot ist.
+-- Gibt Vorlage, Skalierung, Abstand Bohrspitze und Rückseite zum Ursprung zurück.
+local CUSTOM_MAX_WIDTH = 11
+local function custom(def: Drills.DrillDefinition): (Model?, number, number, number)
+	local t = def.Model and ReplicatedStorage:FindFirstChild(def.Model)
+	if not (t and t:IsA("Model")) then
+		return nil, 1, 0, 0
+	end
+	local box, size = t:GetBoundingBox()
+	local center = t:GetPivot():PointToObjectSpace(box.Position)
+	local k = math.min(DrillModels.targetLength(def.Tier) / size.Z, CUSTOM_MAX_WIDTH / size.X)
+	return t, k, (size.Z / 2 - center.Z) * k, (size.Z / 2 + center.Z) * k
+end
+
+-- Statuslampe und Staub/Partikel an eine Vorlage hängen (gleiche Namen wie beim Platzhalter).
+-- size = (Länge, Höhe, Breite) wie DrillModels.Data, rotorY = Höhe der Bohrachse.
+local function fittings(model: Model, cf: CFrame, size: Vector3, tip: number, rear: number, rotorY: number)
 	-- Lampe hinten oben auf dem Gehäuse
 	local lamp = part(model, "StatusLight", Vector3.new(0.45, 0.45, 0.45) * math.max(1, size.Y / 3), cf * CFrame.new(-size.Z * 0.25, size.Y + 0.25, rear * 0.6), STATUS_IDLE, Enum.Material.Neon, Enum.PartType.Ball)
 	local light = Instance.new("PointLight")
@@ -99,7 +113,6 @@ local function addFittings(model: Model, def: Drills.DrillDefinition, cf: CFrame
 	light.Color = STATUS_IDLE
 	light.Parent = lamp
 	-- Unsichtbarer Träger an der Bohrspitze für Staub und Steinchen (dreht nicht mit)
-	local rotorY = e.groups.Rotor.position.Y * k
 	local anchor = part(model, "DustAnchor", Vector3.new(0.2, 0.2, 0.2), cf * CFrame.new(0, rotorY, -tip - 0.2), STEEL_DARK)
 	anchor.Transparency = 1
 	local dust = Instance.new("Attachment")
@@ -135,7 +148,35 @@ local function addFittings(model: Model, def: Drills.DrillDefinition, cf: CFrame
 	chips.Parent = dust
 end
 
+local function addFittings(model: Model, def: Drills.DrillDefinition, cf: CFrame)
+	local e = DrillModels.Data[def.Tier]
+	local k = DrillModels.scale(def.Tier)
+	fittings(model, cf, e.size * k, DrillModels.tipDistance(def.Tier), DrillModels.rearDistance(def.Tier), e.groups.Rotor.position.Y * k)
+end
+
+-- Ketten und Fahrgestell des eigenen Modells kollidieren, der Rest nicht (Spieler bleibt nicht hängen)
+local CUSTOM_SOLID = { ["Crawler chassis"] = true, ["Port crawler"] = true, ["Starboard crawler"] = true }
+
 function DrillModelBuilder.build(def: Drills.DrillDefinition, cf: CFrame): Model
+	local c, scale, cTip, cRear = custom(def)
+	if c then
+		local model = c:Clone()
+		model.Name = def.Id
+		model:SetAttribute("DrillType", def.Id)
+		for _, d in model:GetDescendants() do
+			if d:IsA("BasePart") then
+				d.Anchored = true
+				d.CanTouch = false
+				local group = d:FindFirstAncestorWhichIsA("Model")
+				d.CanCollide = group ~= nil and CUSTOM_SOLID[group.Name] == true
+			end
+		end
+		model:ScaleTo(model:GetScale() * scale)
+		model:PivotTo(cf)
+		local _, size = model:GetBoundingBox()
+		fittings(model, cf, Vector3.new(size.Z, size.Y, size.X), cTip, cRear, size.Y * 0.45)
+		return model
+	end
 	local t = template(def)
 	if t then
 		local model = t:Clone()
@@ -335,6 +376,10 @@ local SLOT_SIDE_OFFSET = 3
 -- Ergebnis: Bodenmitte des Drills, LookVector zur Wand, Bohrspitze knapp vor der Wand.
 -- Abstand Bohrspitze und Auswurf (Rückseite) zum Ursprung: 3D-Vorlage oder Platzhalter
 local function tipAndOutput(def: Drills.DrillDefinition): (number, number)
+	local c, _, cTip, cRear = custom(def)
+	if c then
+		return cTip, cRear
+	end
 	if template(def) then
 		return DrillModels.tipDistance(def.Tier), DrillModels.rearDistance(def.Tier)
 	end
@@ -348,7 +393,9 @@ function DrillModelBuilder.slotCFrame(zone: BasePart, floorY: number, def: Drill
 	-- Große Bohrköpfe (ab ~MK22) passen mit Versatz nicht mehr zwischen die Rahmenpfosten
 	-- (Innenkante ±6,35): Versatz so weit verringern, dass der Kopf frei bleibt (D-075)
 	local side = SLOT_SIDE_OFFSET
-	if template(def) then
+	if custom(def) then
+		side = 0 -- eigenes Modell ist breit: mittig in den Slot
+	elseif template(def) then
 		local headHalf = 0.17 * DrillModels.targetLength(def.Tier)
 		side = math.clamp(6 - headHalf, 0, SLOT_SIDE_OFFSET)
 	end

@@ -51,8 +51,9 @@ end
 
 -- Würfelt einen Hit. `maxTierOffset` = wie viele bessere Erzstufen es überhaupt noch gibt.
 -- `hasSpecial` = ob es für das Erz der Mine Sonderfunde gibt.
-function RareDropLogic.Roll(rng: Random, luckLevel: number, maxTierOffset: number, hasSpecial: boolean?): RareResult?
-	local factor = RareDropLogic.LuckFactor(luckLevel)
+-- `bonus` = Zusatzfaktor der Spitzhacke (Huckleberry's Pickaxe, D-142), fehlt = 1.
+function RareDropLogic.Roll(rng: Random, luckLevel: number, maxTierOffset: number, hasSpecial: boolean?, bonus: number?): RareResult?
+	local factor = RareDropLogic.LuckFactor(luckLevel) * (bonus or 1)
 	local r = rng:NextNumber()
 	if hasSpecial ~= false then
 		for _, rarity in special.Rarities do

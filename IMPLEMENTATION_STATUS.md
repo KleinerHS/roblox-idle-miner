@@ -1,5 +1,18 @@
 # Implementation Status
 
+## Version 0.80.0 (2026-12-03) – Robux-Gegenstände (D-142)
+
+| System | Dateien | Status |
+|---|---|---|
+| Vergabe bei Pass-Besitz (Kauf, Beitritt, Prestige) | `RobuxItemService.luau` (neu), `PrestigeService.luau`, `RobuxProducts.luau` | TESTING_REQUIRED |
+| Huckleberry's Pickaxe (Glück ×5) und Drill Pickaxe (doppelte Menge) | `Pickaxes.luau`, `RareDropLogic.luau`, `MiningService.luau`, `ShopService.luau`, `ShopController.luau` | TESTING_REQUIRED |
+| Black Hole Backpack, unendlich, Anzeige ∞ | `Backpacks.luau`, `BackpackHudController.luau`, `ShopController.luau` | TESTING_REQUIRED |
+| Futonen Drill, doppelte Produktion, eigenes Modell im Slot | `Drills.luau`, `DrillModelBuilder.luau`, `DrillSlotController.luau` | TESTING_REQUIRED |
+| Hypercar schnellstes Auto | `Vehicles.luau`, Studio `Tunes/vehicle_hypercar` | TESTING_REQUIRED |
+| Verkauf der fünf Pässe bei Roblox | – | aus, bis Felix getestet hat |
+
+Nur Rojo-Build, nicht im Spiel getestet.
+
 ## Version 0.79.3 (2026-12-02) – Gamepässe angelegt (D-141)
 
 | System | Dateien | Status |

@@ -288,8 +288,10 @@ local list: { VehicleDefinition } = {
 		Price = 250000, -- ungenutzt: gibt es nur noch für Robux (D-132)
 		RobuxOnly = true,
 		Capacity = 8000, -- TODO_BALANCE
-		MaxSpeed = 75, -- TODO_BALANCE
-		Acceleration = 1.6, -- TODO_BALANCE
+		-- Felix 2026-12-03 (D-142): schnellstes Auto im Spiel, einfach zu fahren. Echte Fahrwerte in
+		-- ServerStorage.Vendor.AChassis.Tunes.vehicle_hypercar (Studio, Sicherung assets/AChassis.rbxm)
+		MaxSpeed = 95,
+		Acceleration = 2,
 		PaintColor = Color3.fromRGB(232, 232, 228),
 		PersistenceClass = "Permanent",
 	},

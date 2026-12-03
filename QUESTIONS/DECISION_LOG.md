@@ -1,5 +1,18 @@
 # Decision Log
 
+## D-142 – Wirkung der Robux-Gegenstände
+
+**Source:** Felix, 2026-12-03 („Hypercar muss das schnellste Auto im Spiel sein, einfach und schnell fahren; Huckleberry's Hacke sehr hoher Glückswert und so gut wie die beste, die man kaufen kann; Drill-Hacke deutlich mehr abbauen als die beste; Black Hole Backpack unendlich Lagerplatz, mit Unendlichkeitszeichen; Futonen Drill deutlich mehr abbauen als die, die man kaufen kann“)
+**Decision:**
+- Gamepass-IDs eingetragen. Wer den Pass besitzt, bekommt den Gegenstand automatisch (neuer Kauf, Beitritt, nach Prestige wieder; RobuxItemService). Hacken und Rucksack werden beim ersten Mal ausgerüstet und erscheinen danach im Ausrüstungsladen zum Wechseln, nie für Spielgeld.
+- Huckleberry's Pickaxe: Kraft und Tempo wie die beste kaufbare Hacke, alle Rare-Drop- und Sonderfund-Chancen ×5 (zusätzlich zu Mining Luck). Vorschlag, TODO_BALANCE.
+- Drill Pickaxe: doppelte Kraft der besten kaufbaren Hacke, gleiches Tempo (= doppelte Menge). Vorschlag, TODO_BALANCE.
+- Black Hole Backpack: Kapazität 10^15 (wird praktisch nie voll), Anzeige „∞“ im Rucksack-Feld und im Laden.
+- Futonen Drill: doppelte Produktion und doppelter Puffer des besten kaufbaren Drills (MK30), eigenes Modell, genau einer, nach Prestige wieder. Vorschlag, TODO_BALANCE.
+- Hypercar: Abstimmung in Studio (Tunes/vehicle_hypercar) auf höchste Drehzahl, mehr Leistung, längere Übersetzung, leichter; Traktionskontrolle bleibt an. Anzeige 95.
+- Verkauf der fünf Pässe bei Roblox bleibt aus, bis Felix getestet hat.
+**Affected systems:** RobuxItemService (neu), RobuxProducts, Pickaxes, Backpacks, Drills, Vehicles, RareDropLogic, MiningService, ShopService, PrestigeService, ShopController, BackpackHudController, DrillSlotController, DrillModelBuilder, A-Chassis-Tune (Studio)
+
 ## D-141 – Gamepässe und Developer Products bei Roblox angelegt
 
 **Source:** Felix, 2026-12-02 („kannst du mir die erstellen“; Upload-Ordner `assets/store_icons` freigegeben)

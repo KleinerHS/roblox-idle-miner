@@ -25,6 +25,10 @@ export type DrillDefinition = {
 	-- Akzentfarbe des Maschinenkörpers
 	BodyColor: Color3,
 	PersistenceClass: Pickaxes.PersistenceClass,
+	-- true = nur über den Robux-Stand, nie für Spielgeld (D-142)
+	RobuxOnly: boolean?,
+	-- eigenes 3D-Modell in ReplicatedStorage statt der Vorlage L01–L30 (D-142)
+	Model: string?,
 }
 
 -- Alle Zahlen seit dem Neubalancing vom 2026-11-11 (D-087) aus Felix' Balancing-Datei; Puffer = 5 Minuten Produktion
@@ -404,8 +408,41 @@ for _, def in list do
 	byId[def.Id] = table.freeze(def)
 end
 
+-- Robux-Drill (D-142, Felix 2026-12-03): baut deutlich mehr ab als jeder kaufbare Drill. Nicht im
+-- Laden; wer den Pass besitzt, hat immer genau einen (auch nach Prestige wieder).
+local top = list[#list]
+local robuxList: { DrillDefinition } = {
+	{
+		Id = "robux_drill_photon",
+		DisplayName = "Futonen Drill",
+		Tier = top.Tier, -- Größe und Platz im Mining-Slot wie der größte Drill
+		RequiredLevel = top.RequiredLevel,
+		-- nicht zu bezahlen; nur Grundlage der Upgrade-Kosten am Laptop (wie der größte Drill)
+		Price = top.Price,
+		-- doppelte Produktion des besten kaufbaren Drills. TODO_BALANCE
+		OrePerCycle = top.OrePerCycle * 2,
+		CycleSeconds = top.CycleSeconds,
+		OutputCapacity = top.OutputCapacity * 2,
+		BodyColor = Color3.fromRGB(40, 210, 255),
+		PersistenceClass = "RobuxEntitlement",
+		RobuxOnly = true,
+		Model = "FutonenDrill",
+	},
+}
+for _, def in robuxList do
+	byId[def.Id] = table.freeze(def)
+end
+local all = table.clone(list)
+for _, def in robuxList do
+	table.insert(all, def)
+end
+
 local Drills = {
 	List = table.freeze(list),
+	-- Robux-Drill (D-142), nicht in List
+	RobuxList = table.freeze(robuxList),
+	-- List + RobuxList (Platzieren, Anzeige)
+	AllList = table.freeze(all),
 	ById = table.freeze(byId),
 }
 

@@ -42,7 +42,7 @@ local TAG = "ShopService"
 
 local ShopService = {}
 
-type ItemDef = { Id: string, DisplayName: string, RequiredLevel: number, Price: number, Available: boolean? }
+type ItemDef = { Id: string, DisplayName: string, RequiredLevel: number, Price: number, Available: boolean?, RobuxOnly: boolean? }
 
 -- Kategorie → Definitionen und Speicherorte im Profil
 type Category = {
@@ -148,7 +148,8 @@ local function buy(player: Player, categoryName: unknown, itemId: unknown)
 	if category.owned(data)[item.Id] then
 		return Result.err(Result.Codes.ALREADY_DONE)
 	end
-	if item.Available == false then
+	-- Robux-Hacken und -Rucksäcke gibt es nie für Spielgeld (D-142)
+	if item.Available == false or item.RobuxOnly then
 		return Result.err(Result.Codes.NOT_AVAILABLE)
 	end
 	-- Spitzhacken ohne Level-Sperre (Felix 2026-11-19, D-095): nur Vorgänger und Geld zählen
@@ -206,6 +207,10 @@ local function buyMachine(player: Player, typeId: unknown)
 	local def: { Id: string, DisplayName: string, RequiredLevel: number, Price: number }? = drill or conveyor
 	if not def then
 		return Result.err(Result.Codes.INVALID_ARGUMENT)
+	end
+	-- Robux-Drill gibt es nie für Spielgeld (D-142)
+	if drill and drill.RobuxOnly then
+		return Result.err(Result.Codes.NOT_AVAILABLE)
 	end
 	local data = DataService.Get(player)
 	if not data then

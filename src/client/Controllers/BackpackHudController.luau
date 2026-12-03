@@ -10,6 +10,7 @@ local TweenService = game:GetService("TweenService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local UITheme = require(Shared.Config.UITheme)
 local Mines = require(Shared.Definitions.Mines)
+local Backpacks = require(Shared.Definitions.Backpacks)
 local Types = require(Shared.Types)
 local NumberFormat = require(Shared.Util.NumberFormat)
 
@@ -46,12 +47,14 @@ local function refresh()
 	local inMine = Mines.Get(ElevatorController.GetLocation()) ~= nil
 	card.Visible = inMine or count > 0
 
-	local full = count >= capacity
+	-- Black Hole Backpack (D-142): nie voll, Anzeige ∞
+	local infinite = Backpacks.IsInfinite(capacity)
+	local full = not infinite and count >= capacity
 	title.Text = if full then "BACKPACK FULL" else "BACKPACK"
 	title.TextColor3 = if full then UITheme.Colors.Negative else UITheme.Colors.TextSecondary
-	value.Text = `{NumberFormat.withSeparators(count)} / {NumberFormat.withSeparators(capacity)}`
+	value.Text = `{NumberFormat.withSeparators(count)} / {Backpacks.FormatCapacity(capacity, NumberFormat.withSeparators)}`
 	TweenService:Create(fill, TweenInfo.new(0.2), {
-		Size = UDim2.fromScale(math.clamp(count / capacity, 0, 1), 1),
+		Size = UDim2.fromScale(if infinite then 1 else math.clamp(count / capacity, 0, 1), 1),
 		BackgroundColor3 = if full then UITheme.Colors.Negative else UITheme.Colors.DefaultAccent,
 	}):Play()
 

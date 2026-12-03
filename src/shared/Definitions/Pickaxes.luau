@@ -24,6 +24,10 @@ export type PickaxeDefinition = {
 	-- Vorlage in ServerStorage.Vendor.Pickaxes (3D-Modell aus dem Pickaxe-Pack); fehlt sie, wird
 	-- die Hacke aus Parts gebaut
 	Model: string?,
+	-- Robux-Hacken (D-142): Faktor auf alle Rare-Drop- und Sonderfund-Chancen (wie Mining Luck)
+	LuckMultiplier: number?,
+	-- true = nur über den Robux-Stand, nie für Spielgeld (D-142)
+	RobuxOnly: boolean?,
 }
 
 -- 25 Stufen aus Felix' Pickaxe-Pack (D-071, 2026-10-27). Werte seit dem Neubalancing vom
@@ -307,7 +311,43 @@ local list: { PickaxeDefinition } = {
 	},
 }
 
+-- Robux-Hacken (D-142, Felix 2026-12-03): nicht in der Stufenliste und nicht im Laden zu kaufen.
+-- Im Laden erscheinen sie erst, wenn man sie besitzt (zum Ausrüsten). Werte hängen an der besten
+-- kaufbaren Hacke, damit sie nach einem Neubalancing stimmen.
+local best = list[#list]
+local robuxList: { PickaxeDefinition } = {
+	{
+		Id = "robux_pickaxe_huckleberry",
+		DisplayName = "Huckleberry's Pickaxe",
+		RequiredLevel = 1,
+		Price = 0,
+		-- Felix: „so gut wie die beste, die man kaufen kann“
+		MiningPower = best.MiningPower,
+		MiningSpeed = best.MiningSpeed,
+		-- Felix: „sehr hoher Glückswert“; ×5 auf alle Rare-Drop-Chancen (max. Mining Luck = ×2). TODO_BALANCE
+		LuckMultiplier = 5,
+		PersistenceClass = "RobuxEntitlement",
+		RobuxOnly = true,
+		HeadColor = Color3.fromRGB(153, 83, 219),
+	},
+	{
+		Id = "robux_pickaxe_drill",
+		DisplayName = "Drill Pickaxe",
+		RequiredLevel = 1,
+		Price = 0,
+		-- Felix: „deutlich mehr abbauen als die beste“; doppelte Menge je Schlag. TODO_BALANCE
+		MiningPower = best.MiningPower * 2,
+		MiningSpeed = best.MiningSpeed,
+		PersistenceClass = "RobuxEntitlement",
+		RobuxOnly = true,
+		HeadColor = Color3.fromRGB(210, 144, 62),
+	},
+}
+
 local byId: { [string]: PickaxeDefinition } = {}
+for _, def in robuxList do
+	byId[def.Id] = table.freeze(def)
+end
 for _, def in list do
 	-- Spätspiel-Aufschlag ab Level LatePriceStartLevel (D-046)
 	def.Price = ContentCurve.latePrice(def.Price, def.RequiredLevel)
@@ -317,6 +357,8 @@ end
 
 local Pickaxes = {
 	List = table.freeze(list),
+	-- Robux-Hacken (D-142), nicht in List
+	RobuxList = table.freeze(robuxList),
 	ById = table.freeze(byId),
 	StarterId = "pickaxe_standard",
 	-- Alte IDs (vor D-071) → neue Stufe mit denselben Werten

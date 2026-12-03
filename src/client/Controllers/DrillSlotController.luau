@@ -167,7 +167,7 @@ local function render()
 
 	-- Leerer Slot: verfügbare Drills je Typ
 	local any = false
-	for i, def in Drills.List do
+	for i, def in Drills.AllList do
 		local available = 0
 		for _, d in snapshot.Drills do
 			if d.Type == def.Id and d.MineId == nil then

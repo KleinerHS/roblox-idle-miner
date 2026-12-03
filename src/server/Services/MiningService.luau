@@ -64,14 +64,14 @@ local rng = Random.new()
 -- Rare Drop eines erfolgreichen manuellen Hits (docs/03 §7, docs/11 §18–21). Gibt das zusätzliche
 -- Erz und die Anzeige-Daten zurück oder nil. Nur hier – Worker/Drills/Offline haben keine Rare Drops.
 type RareDrop = { Kind: string, OreId: string, Amount: number, Multiplier: number? }
-local function rollRareDrop(data: Types.PlayerData, mine: Mines.MineDefinition, power: number): RareDrop?
+local function rollRareDrop(data: Types.PlayerData, mine: Mines.MineDefinition, power: number, luckBonus: number?): RareDrop?
 	local ore = Ores.Get(mine.OreId)
 	if not ore then
 		return nil
 	end
 	local maxOffset = #Ores.List - ore.Tier
 	local hasSpecial = Materials.SpecialId(ore.Id, "pristine") ~= nil
-	local roll = RareDropLogic.Roll(rng, data.Equipment.LuckLevel or 0, maxOffset, hasSpecial)
+	local roll = RareDropLogic.Roll(rng, data.Equipment.LuckLevel or 0, maxOffset, hasSpecial, luckBonus)
 	if not roll then
 		return nil
 	end
@@ -172,7 +172,7 @@ local function hit(player: Player, slotIndex: unknown)
 
 	local amount = math.min(pickaxe.MiningPower, free)
 	-- Rare Drop darf die Kapazität einmalig überschreiten, nichts geht verloren (D-006)
-	local rare = rollRareDrop(data, mine, pickaxe.MiningPower)
+	local rare = rollRareDrop(data, mine, pickaxe.MiningPower, pickaxe.LuckMultiplier)
 	DataService.Mutate(player, function(d)
 		d.Backpack[mine.OreId] = (d.Backpack[mine.OreId] or 0) + amount
 		if rare then

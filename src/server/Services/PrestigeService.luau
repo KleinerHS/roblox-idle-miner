@@ -28,6 +28,7 @@ local WorkerService = require(script.Parent.WorkerService)
 local VehicleService = require(script.Parent.VehicleService)
 local TradeService = require(script.Parent.TradeService)
 local RemoteService = require(script.Parent.RemoteService)
+local RobuxItemService = require(script.Parent.RobuxItemService)
 
 local TAG = "PrestigeService"
 
@@ -75,6 +76,8 @@ local function prestige(player: Player)
 	VehicleService.ClearAll(player)
 	-- Starterauto gibt es nach Prestige wieder kostenlos (D-090); steht nach dem Neubau in der Garage
 	VehicleService.EnsureStarter(player)
+	-- Robux-Fahrzeug und Robux-Drill gibt es nach Prestige wieder (D-142)
+	RobuxItemService.Ensure(player)
 	BuildingService.Rebuild(player)
 	WorkerService.WorkersChanged:Fire(player)
 	task.delay(1.5, function()
