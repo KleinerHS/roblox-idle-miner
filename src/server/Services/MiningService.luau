@@ -92,32 +92,93 @@ local function rollRareDrop(data: Types.PlayerData, mine: Mines.MineDefinition, 
 	return { Kind = "Amount", OreId = ore.Id, Amount = power * (multiplier - 1), Multiplier = multiplier }
 end
 
--- Gibt dem Spieler seine ausgerüstete Spitzhacke als Tool (genau eine).
-local function givePickaxe(player: Player)
-	local data = DataService.Get(player)
-	local character = player.Character
-	if not data or not character then
-		return
-	end
-	local def = Pickaxes.Get(data.Equipment.EquippedPickaxe)
-	if not def then
-		return
-	end
-	local backpack = player:FindFirstChildOfClass("Backpack")
-	if not backpack then
-		return
-	end
-	for _, container in { backpack :: Instance, character :: Instance } do
-		for _, child in container:GetChildren() do
-			if child:IsA("Tool") and child.Name == ToolBuilder.PickaxeToolName then
-				if child:GetAttribute("PickaxeId") == def.Id then
-					return
-				end
-				child:Destroy()
+-- Spitzhacken im Inventar (D-145): die normale (ausgerüstete bzw. beste gekaufte) und jede
+-- besessene Robux-Hacke als eigenes Werkzeug. Was der Spieler in die Hand nimmt, wird ausgerüstet.
+local function wantedPickaxes(data: Types.PlayerData): { string }
+	local owned = data.Equipment.OwnedPickaxes
+	local equipped = Pickaxes.Get(data.Equipment.EquippedPickaxe)
+	local normal: string? = if equipped and not equipped.RobuxOnly then equipped.Id else nil
+	if not normal then
+		for _, def in Pickaxes.List do
+			if owned[def.Id] then
+				normal = def.Id
 			end
 		end
 	end
-	ToolBuilder.buildPickaxe(def).Parent = backpack
+	local list: { string } = {}
+	if normal then
+		table.insert(list, normal)
+	end
+	for _, def in Pickaxes.RobuxList do
+		if owned[def.Id] then
+			table.insert(list, def.Id)
+		end
+	end
+	return list
+end
+
+local function givePickaxe(player: Player)
+	local data = DataService.Get(player)
+	local character = player.Character
+	local backpack = player:FindFirstChildOfClass("Backpack")
+	if not data or not character or not backpack then
+		return
+	end
+	local wanted = wantedPickaxes(data)
+	local present: { Tool } = {}
+	for _, container in { backpack :: Instance, character :: Instance } do
+		for _, child in container:GetChildren() do
+			if ToolBuilder.isPickaxe(child) then
+				table.insert(present, child :: Tool)
+			end
+		end
+	end
+	-- schon genau richtig (gleiche Hacken, gleiche Reihenfolge egal): nichts anfassen
+	if #present == #wanted then
+		local same = true
+		for _, tool in present do
+			if not table.find(wanted, tool:GetAttribute("PickaxeId") :: string) then
+				same = false
+			end
+		end
+		if same then
+			return
+		end
+	end
+	-- neu aufbauen, damit die Reihenfolge in der Leiste stimmt; gehaltene Hacke wieder in die Hand
+	local held: string? = nil
+	for _, tool in present do
+		if tool.Parent == character then
+			held = tool:GetAttribute("PickaxeId") :: string
+		end
+		tool:Destroy()
+	end
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	for _, id in wanted do
+		local def = Pickaxes.Get(id)
+		if def then
+			local tool = ToolBuilder.buildPickaxe(def)
+			tool.Parent = backpack
+			if id == held and humanoid then
+				humanoid:EquipTool(tool)
+			end
+		end
+	end
+end
+
+-- Spitzhacke in die Hand genommen: diese ausrüsten (nur eigene)
+local function onToolEquipped(player: Player, tool: Instance)
+	if not ToolBuilder.isPickaxe(tool) then
+		return
+	end
+	local id = tool:GetAttribute("PickaxeId") :: string
+	local data = DataService.Get(player)
+	if not data or data.Equipment.EquippedPickaxe == id or not data.Equipment.OwnedPickaxes[id] then
+		return
+	end
+	DataService.Mutate(player, function(d)
+		d.Equipment.EquippedPickaxe = id
+	end)
 end
 
 local function hit(player: Player, slotIndex: unknown)
@@ -139,7 +200,7 @@ local function hit(player: Player, slotIndex: unknown)
 	local character = player.Character
 	local tool = character and character:FindFirstChildOfClass("Tool")
 	local pickaxe = Pickaxes.Get(data.Equipment.EquippedPickaxe)
-	if not tool or tool.Name ~= ToolBuilder.PickaxeToolName or not pickaxe or tool:GetAttribute("PickaxeId") ~= pickaxe.Id then
+	if not tool or not ToolBuilder.isPickaxe(tool) or not pickaxe or tool:GetAttribute("PickaxeId") ~= pickaxe.Id then
 		return Result.err(Result.Codes.NO_PICKAXE)
 	end
 
@@ -199,11 +260,18 @@ end
 
 function MiningService.Start()
 	local function onPlayer(player: Player)
-		player.CharacterAdded:Connect(function()
+		local function onCharacter(character: Model)
+			character.ChildAdded:Connect(function(child)
+				onToolEquipped(player, child)
+			end)
+		end
+		player.CharacterAdded:Connect(function(character)
+			onCharacter(character)
 			-- Nach dem Respawn ist das Backpack neu; einen Frame warten, bis es steht
 			task.defer(givePickaxe, player)
 		end)
 		if player.Character then
+			onCharacter(player.Character)
 			task.spawn(givePickaxe, player)
 		end
 	end

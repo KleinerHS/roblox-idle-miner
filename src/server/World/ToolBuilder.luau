@@ -16,7 +16,13 @@ local ToolBuilder = {}
 local HAND_SCALE = 1.12 -- Felix 2026-11-29 (D-120): minimal größer, vorher 1.04
 local GRIP_HEIGHT = 0.22
 
+-- Name der normalen Spitzhacke; Robux-Hacken heißen wie der Gegenstand (D-145). Erkannt wird
+-- eine Spitzhacke immer am Attribut "PickaxeId".
 ToolBuilder.PickaxeToolName = "Pickaxe"
+
+function ToolBuilder.isPickaxe(tool: Instance): boolean
+	return tool:IsA("Tool") and typeof(tool:GetAttribute("PickaxeId")) == "string"
+end
 
 local WOOD = Color3.fromRGB(120, 84, 52)
 local GRIP = Color3.fromRGB(40, 36, 32)
@@ -30,7 +36,7 @@ end
 
 function ToolBuilder.buildPickaxe(def: Pickaxes.PickaxeDefinition): Tool
 	local tool = Instance.new("Tool")
-	tool.Name = ToolBuilder.PickaxeToolName
+	tool.Name = if def.RobuxOnly then def.DisplayName else ToolBuilder.PickaxeToolName
 	tool.ToolTip = def.DisplayName
 	tool.CanBeDropped = false
 	tool.RequiresHandle = true

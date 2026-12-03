@@ -1,5 +1,14 @@
 # Decision Log
 
+## D-145 – Alle eigenen Hacken im Inventar zum Wechseln
+
+**Source:** Felix, 2026-12-03 („man muss, wenn man die Pickaxes gekauft hat, einmal die Standard-Hacke und alle Hacken, die man mit Robux gekauft hat, im Inventar haben, damit man wechseln kann, wann man will“)
+**Decision:**
+- In der Werkzeugleiste liegen die normale Spitzhacke („Pickaxe“: die ausgerüstete normale, sonst die beste gekaufte) und jede besessene Robux-Hacke als eigenes Werkzeug, benannt wie der Gegenstand („Huckleberry's Pickaxe“, „Drill Pickaxe“).
+- Nimmt der Spieler eine Hacke in die Hand, rüstet der Server sie aus (nur eigene Hacken); Schlagkraft, Tempo und Glück gelten sofort.
+- Spitzhacken werden am Attribut `PickaxeId` erkannt, nicht mehr am Namen. Auto Clicker nimmt die ausgerüstete Hacke.
+**Affected systems:** MiningService, ToolBuilder, MiningController
+
 ## D-144 – Belohnungsbalken zählt echte Robux-Käufe
 
 **Source:** Felix, 2026-12-03 („jo weiter“ nach D-143; Schritt „Robux-Ausgaben für den Balken zählen“)

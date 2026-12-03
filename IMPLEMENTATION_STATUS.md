@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.83.0 (2026-12-03) – Hacken im Inventar wechseln (D-145)
+
+| System | Dateien | Status |
+|---|---|---|
+| Normale Hacke und alle Robux-Hacken als eigene Werkzeuge, Wechsel durch In-die-Hand-Nehmen | `MiningService.luau`, `ToolBuilder.luau`, `MiningController.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, nicht im Spiel getestet.
+
 ## Version 0.82.0 (2026-12-03) – Belohnungsbalken zählt echte Käufe (D-144)
 
 | System | Dateien | Status |

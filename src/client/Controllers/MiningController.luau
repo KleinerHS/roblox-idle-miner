@@ -29,7 +29,10 @@ local AmbienceConfig = require(Shared.Config.AmbienceConfig)
 
 local MiningController = {}
 
-local PICKAXE_TOOL = "Pickaxe"
+-- Spitzhacken erkennt man am Attribut "PickaxeId" (mehrere möglich, D-145)
+local function isPickaxe(tool: Instance?): boolean
+	return tool ~= nil and tool:IsA("Tool") and typeof(tool:GetAttribute("PickaxeId")) == "string"
+end
 -- Zeit vom Klick bis zum "Aufprall" der Hacke (passt zur Standard-Slash-Animation)
 local IMPACT_DELAY = 0.22
 
@@ -318,7 +321,7 @@ local function startHold(tool: Tool)
 end
 
 local function watchTool(tool: Instance)
-	if tool:IsA("Tool") and tool.Name == PICKAXE_TOOL and not tool:GetAttribute("MiningHooked") then
+	if tool:IsA("Tool") and isPickaxe(tool) and not tool:GetAttribute("MiningHooked") then
 		tool:SetAttribute("MiningHooked", true)
 		tool.Activated:Connect(function()
 			startHold(tool)
@@ -406,21 +409,29 @@ local function autoClickTool(): Tool?
 	if total >= snapshot.BackpackCapacity then
 		return nil
 	end
-	local tool = character:FindFirstChild(PICKAXE_TOOL)
-	if not tool then
+	local tool = character:FindFirstChildOfClass("Tool")
+	if not isPickaxe(tool) then
 		-- anderes Werkzeug in der Hand (Teleporter): nicht wegnehmen
-		if character:FindFirstChildOfClass("Tool") then
+		if tool then
 			return nil
 		end
+		-- ausgerüstete Hacke nehmen, sonst irgendeine
 		local backpack = player:FindFirstChildOfClass("Backpack")
-		local stored = backpack and backpack:FindFirstChild(PICKAXE_TOOL)
-		if stored and stored:IsA("Tool") then
+		local stored: Tool? = nil
+		if backpack then
+			for _, child in backpack:GetChildren() do
+				if isPickaxe(child) and (stored == nil or child:GetAttribute("PickaxeId") == snapshot.EquippedPickaxe) then
+					stored = child :: Tool
+				end
+			end
+		end
+		if stored then
 			humanoid:EquipTool(stored)
 		end
 		-- erst beim nächsten Durchgang schlagen, dann kennt auch der Server das Werkzeug
 		return nil
 	end
-	return if tool:IsA("Tool") then tool else nil
+	return tool :: Tool
 end
 
 function MiningController.Start()
