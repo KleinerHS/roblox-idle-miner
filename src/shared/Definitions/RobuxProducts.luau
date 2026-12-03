@@ -41,7 +41,7 @@ local GOLD = Color3.fromRGB(250, 200, 70)
 
 -- Bei Roblox angelegt (D-141, 2026-12-02, Spiel 10769351377):
 --   Gamepässe: seit D-142 alle eingetragen und seit 2026-12-03 im Verkauf
---   Developer Products (Geldpakete): seit D-143 eingetragen, Abwicklung im RobuxService
+--   Developer Products (Geldpakete): seit D-143 eingetragen, Abwicklung im RobuxService, seit 2026-12-03 im Verkauf
 local list: { RobuxProduct } = {
 	{ Id = "robux_auto_sell", Category = "helpers", DisplayName = "Auto Sell", Description = "Sells your ore for you!", Icon = "AutoSell", Color = Color3.fromRGB(64, 190, 110), Badge = "TOP!", PriceRobux = 150, GamePassId = 2107577331 },
 	{ Id = "robux_auto_clicker", Category = "helpers", DisplayName = "Auto Clicker", Description = "Mines for you!", Icon = "AutoClicker", Color = Color3.fromRGB(255, 120, 80), PriceRobux = 50, GamePassId = 2105465759 },

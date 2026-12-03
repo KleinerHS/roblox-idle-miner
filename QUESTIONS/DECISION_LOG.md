@@ -18,6 +18,7 @@
 - Geschenkter Drill MK14 trägt `Gift = true` und kommt nach Prestige wieder (KeepOnPrestige).
 - Der Balken zeigt den echten Stand, „COMING SOON“ entfällt.
 - Geldpakete bleiben bei Roblox aus dem Verkauf, bis Felix ausdrücklich zustimmt.
+- Nachtrag (Felix 2026-12-03: „Geldpakete in den Verkauf schalten“): alle fünf Developer Products über Open Cloud in den Verkauf geschaltet (50/100/450/600/890 Robux).
 **Affected systems:** RobuxSpendService (neu), RobuxService, DataService (`IsMock`), PrestigeService, Types, RobuxShopController, RobuxShopView, Strings
 
 ## D-143 – Geldpakete (Developer Products) kaufbar; Anhänger-Teile ersetzt

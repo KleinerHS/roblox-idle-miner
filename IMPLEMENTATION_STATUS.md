@@ -23,7 +23,7 @@ Nur Rojo-Build, nicht im Spiel getestet.
 | System | Dateien | Status |
 |---|---|---|
 | Geldpakete kaufen (ProcessReceipt, keine doppelte Gutschrift, Gutschrift erst nach Speichern) | `RobuxService.luau`, `DataService.luau` (`SaveAndWait`), `RobuxProducts.luau`, `Types.luau`, `RobuxShopView.luau`, `Strings.luau` | TESTING_REQUIRED |
-| Verkauf der Developer Products bei Roblox | – | aus, bis Felix getestet hat |
+| Verkauf der Developer Products bei Roblox | Open Cloud | IMPLEMENTED (seit 2026-12-03 im Verkauf) |
 | Anhänger Roadtrain/Hauler: 7 Träger ersetzt, 2 Flaggen entfernt (Studio-Warnung „7 Objekte weisen Probleme auf“) | Studio `VehicleBodies`, `assets/VehicleBodies.rbxm` | TESTING_REQUIRED |
 
 Nur Rojo-Build, nicht im Spiel getestet.
