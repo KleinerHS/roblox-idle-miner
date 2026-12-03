@@ -7,7 +7,8 @@ local Strings = {}
 local MESSAGES: { [string]: string } = {
 	-- Allgemein
 	INVALID_ARGUMENT = "Something went wrong. Please try again.",
-	RATE_LIMITED = "Slow down a little and try again.",
+	-- stumm (D-146): greift nur bei Hack-Tempo oder kurzen Spielsperren
+	RATE_LIMITED = "",
 	DATA_NOT_LOADED = "Your data is still loading.",
 	INTERNAL_ERROR = "Something went wrong. Please try again.",
 	NOT_OWNER = "This is not your company.",

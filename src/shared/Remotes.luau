@@ -6,7 +6,8 @@
 -- Direction:
 --   ServerToClient: nur FireClient/FireAllClients, Server ignoriert Client-Aufrufe
 --   ClientToServer: Client-Anfrage, Server validiert jede Eingabe
--- RateLimit: max. Count Aufrufe pro Window Sekunden und Spieler (nur ClientToServer)
+-- RateLimit: max. Count Aufrufe pro Window Sekunden und Spieler (nur ClientToServer); der
+-- RemoteService erlaubt immer mindestens 20 pro Sekunde (D-146), darüber nur Hack-Tempo
 
 export type RemoteKind = "Event" | "Function"
 export type RemoteDirection = "ServerToClient" | "ClientToServer"

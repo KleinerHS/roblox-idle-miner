@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.83.1 (2026-12-03) – Kein „Slow down“ beim schnellen Klicken (D-146)
+
+| System | Dateien | Status |
+|---|---|---|
+| Remote-Grenzen mind. 20/s, Ablehnung ohne Meldung | `RemoteService.luau`, `NotificationController.luau`, `Strings.luau`, `Remotes.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, nicht im Spiel getestet.
+
 ## Version 0.83.0 (2026-12-03) – Hacken im Inventar wechseln (D-145)
 
 | System | Dateien | Status |

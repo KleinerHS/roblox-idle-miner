@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-146 – Keine „Slow down“-Meldung beim schnellen Klicken
+
+**Source:** Felix, 2026-12-03 („man soll einfach 1000-mal drücken können, ich finde das sehr unclean, oder man muss es auf jeden Fall so einstellen, dass man es nur durch einen Hack auslösen kann“)
+**Decision:** Jede Remote-Grenze erlaubt mindestens 20 Aufrufe pro Sekunde und Spieler (mehr schafft kein Mensch dauerhaft); strengere Werte in `Remotes` werden zentral im RemoteService angehoben. Wird die Grenze doch erreicht (Skript), wird der Aufruf still verworfen: `RATE_LIMITED` hat keinen Text mehr, Meldungen ohne Text zeigt der NotificationController nicht. Spielsperren (Teleporter 3 s, laufende Aufzugfahrt) bleiben und sind ebenfalls stumm.
+**Affected systems:** RemoteService, NotificationController, Strings, Remotes (Kommentar)
+
 ## D-145 – Alle eigenen Hacken im Inventar zum Wechseln
 
 **Source:** Felix, 2026-12-03 („man muss, wenn man die Pickaxes gekauft hat, einmal die Standard-Hacke und alle Hacken, die man mit Robux gekauft hat, im Inventar haben, damit man wechseln kann, wann man will“)

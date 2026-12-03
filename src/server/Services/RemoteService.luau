@@ -27,12 +27,18 @@ local function getDefinition(name: string): RemoteDefinitions.RemoteDefinition
 	return def
 end
 
+-- Kein Mensch klickt dauerhaft schneller (D-146, Felix: „man soll einfach 1000-mal drücken können,
+-- auslösen nur durch einen Hack“). Jede Grenze erlaubt mindestens so viele Aufrufe pro Sekunde;
+-- greift sie trotzdem, wird der Aufruf still verworfen.
+local HUMAN_CALLS_PER_SECOND = 20
+
 local function passesRateLimit(player: Player, name: string, def: RemoteDefinitions.RemoteDefinition): boolean
 	local limit = def.RateLimit
 	if not limit then
 		return true
 	end
-	if RateLimiter.allow(player, name, limit.Count, limit.Window) then
+	local count = math.max(limit.Count, math.ceil(limit.Window * HUMAN_CALLS_PER_SECOND))
+	if RateLimiter.allow(player, name, count, limit.Window) then
 		return true
 	end
 	Log.debug(TAG, `Rate-Limit: {player.Name} → {name}`)

@@ -31,6 +31,10 @@ local container: Frame
 local lastShown: { [string]: number } = {}
 
 local function show(kind: string, text: string, code: string?)
+	-- Codes ohne Text (z. B. RATE_LIMITED, COOLDOWN) bleiben stumm
+	if text == "" then
+		return
+	end
 	local now = os.clock()
 	if lastShown[text] and now - lastShown[text] < DEDUPE_SECONDS then
 		return
