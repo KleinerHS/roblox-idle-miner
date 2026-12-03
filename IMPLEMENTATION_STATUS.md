@@ -9,7 +9,7 @@
 | Black Hole Backpack, unendlich, Anzeige ∞ | `Backpacks.luau`, `BackpackHudController.luau`, `ShopController.luau` | TESTING_REQUIRED |
 | Futonen Drill, doppelte Produktion, eigenes Modell im Slot | `Drills.luau`, `DrillModelBuilder.luau`, `DrillSlotController.luau` | TESTING_REQUIRED |
 | Hypercar schnellstes Auto | `Vehicles.luau`, Studio `Tunes/vehicle_hypercar` | TESTING_REQUIRED |
-| Verkauf der fünf Pässe bei Roblox | – | aus, bis Felix getestet hat |
+| Verkauf der fünf Pässe bei Roblox | Open Cloud | IMPLEMENTED (seit 2026-12-03 im Verkauf) |
 
 Nur Rojo-Build, nicht im Spiel getestet.
 

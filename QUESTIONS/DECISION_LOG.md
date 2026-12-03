@@ -11,6 +11,7 @@
 - Futonen Drill: doppelte Produktion und doppelter Puffer des besten kaufbaren Drills (MK30), eigenes Modell, genau einer, nach Prestige wieder. Vorschlag, TODO_BALANCE.
 - Hypercar: Abstimmung in Studio (Tunes/vehicle_hypercar) auf höchste Drehzahl, mehr Leistung, längere Übersetzung, leichter; Traktionskontrolle bleibt an. Anzeige 95.
 - Verkauf der fünf Pässe bei Roblox bleibt aus, bis Felix getestet hat.
+- Nachtrag (Felix 2026-12-03: „ja bitte“): alle fünf Pässe über Open Cloud in den Verkauf geschaltet (Preise wie D-141). Alle acht Gamepässe sind jetzt im Verkauf.
 **Affected systems:** RobuxItemService (neu), RobuxProducts, Pickaxes, Backpacks, Drills, Vehicles, RareDropLogic, MiningService, ShopService, PrestigeService, ShopController, BackpackHudController, DrillSlotController, DrillModelBuilder, A-Chassis-Tune (Studio)
 
 ## D-141 – Gamepässe und Developer Products bei Roblox angelegt

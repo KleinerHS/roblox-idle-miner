@@ -41,7 +41,7 @@ local GOLD = Color3.fromRGB(250, 200, 70)
 -- Bei Roblox angelegt (D-141, 2026-12-02, Spiel 10769351377), aber noch NICHT im Verkauf, weil die
 -- Wirkung fehlt. ID erst hier eintragen, wenn Kauf und Wirkung gebaut sind, und dann bei Roblox
 -- den Verkauf einschalten:
---   Gamepässe: seit D-142 alle eingetragen (Verkauf bei Roblox noch aus, bis Felix getestet hat)
+--   Gamepässe: seit D-142 alle eingetragen und seit 2026-12-03 im Verkauf
 --   Developer Products: $10.000 3738694273, $100.000 3738694350, $1.000.000 3738694365,
 --              $10.000.000 3738694375, $100.000.000 3738694392
 local list: { RobuxProduct } = {
