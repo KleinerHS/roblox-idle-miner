@@ -254,6 +254,11 @@ function DataService.GetOfflineSeconds(player: Player): number
 	return offlineSeconds[player] or 0
 end
 
+-- Studio-Testmodus UseMockData aktiv (Profile nur im Speicher)
+function DataService.IsMock(): boolean
+	return useMock
+end
+
 function DataService.IsLoaded(player: Player): boolean
 	return profiles[player] ~= nil
 end

@@ -31,6 +31,7 @@ local NumberFormat = require(Shared.Util.NumberFormat)
 local DataService = require(script.Parent.DataService)
 local RemoteService = require(script.Parent.RemoteService)
 local SellingService = require(script.Parent.SellingService)
+local RobuxSpendService = require(script.Parent.RobuxSpendService)
 local TradeService = require(script.Parent.TradeService)
 
 local TAG = "RobuxService"
@@ -58,7 +59,14 @@ local RobuxService = {
 local owned: { [Player]: { [string]: boolean } } = {}
 local pending: { [Player]: { Cash: number, XP: number, Since: number } } = {}
 
-local function setOwned(player: Player, productId: string)
+-- Zählen echte Käufe für den Belohnungsbalken? In Studio nur mit UseMockData (Testkäufe sollen
+-- keinen echten Spielstand verändern).
+local function countsRobux(): boolean
+	return not RunService:IsStudio() or DataService.IsMock()
+end
+
+-- real = Roblox hat den Besitz bestätigt (nicht TestRobux): dann zählt der Pass für den Balken
+local function setOwned(player: Player, productId: string, real: boolean)
 	local list = owned[player]
 	if not list or list[productId] then
 		return
@@ -67,6 +75,9 @@ local function setOwned(player: Player, productId: string)
 	player:SetAttribute(`Owns_{productId}`, true)
 	Log.info(TAG, `{player.Name} besitzt {productId}`)
 	RobuxService.PassOwned:Fire(player, productId)
+	if real and countsRobux() then
+		RobuxSpendService.PassConfirmed(player, productId)
+	end
 end
 
 function RobuxService.Owns(player: Player, productId: string): boolean
@@ -97,7 +108,7 @@ local function loadPasses(player: Player)
 					local answer = askRoblox(player, passId)
 					if answer ~= nil then
 						if answer then
-							setOwned(player, product.Id)
+							setOwned(player, product.Id, true)
 						end
 						return
 					end
@@ -110,7 +121,7 @@ local function loadPasses(player: Player)
 	if RunService:IsStudio() and ServerStorage:GetAttribute("TestRobux") == true then
 		for _, product in RobuxProducts.List do
 			if product.GamePassId then
-				setOwned(player, product.Id)
+				setOwned(player, product.Id, false)
 			end
 		end
 	end
@@ -181,7 +192,7 @@ local function onPassPurchased(player: Player, passId: number, purchased: boolea
 	for _, product in RobuxProducts.List do
 		if product.GamePassId == passId and passId > 0 then
 			if RunService:IsStudio() then
-				setOwned(player, product.Id)
+				setOwned(player, product.Id, true)
 				return
 			end
 			-- Roblox braucht manchmal einen Moment, bis der Kauf sichtbar ist
@@ -191,7 +202,7 @@ local function onPassPurchased(player: Player, passId: number, purchased: boolea
 					return
 				end
 				if askRoblox(player, passId) then
-					setOwned(player, product.Id)
+					setOwned(player, product.Id, true)
 					return
 				end
 			end
@@ -256,6 +267,14 @@ local function processReceipt(info: { [string]: any }): Enum.ProductPurchaseDeci
 			end
 			receipts[purchaseId] = os.time()
 			d.Cash += amount
+			if countsRobux() then
+				-- Testkäufe in Studio melden 0, dann zählt der Listenpreis
+				local robux = tonumber(info.CurrencySpent) or 0
+				if robux <= 0 then
+					robux = product.PriceRobux or 0
+				end
+				d.Stats.RobuxSpent = (d.Stats.RobuxSpent or 0) + robux
+			end
 			pruneReceipts(receipts)
 			credited = true
 		end)
@@ -271,6 +290,7 @@ local function processReceipt(info: { [string]: any }): Enum.ProductPurchaseDeci
 			Code = "CASH_PURCHASED",
 			Args = { Amount = NumberFormat.withSeparators(amount) },
 		})
+		RobuxSpendService.Ensure(player)
 	end
 	if not saved then
 		-- Geld ist im Profil; Roblox fragt erneut, dann zählt nur noch das Speichern

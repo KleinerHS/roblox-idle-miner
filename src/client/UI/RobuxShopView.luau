@@ -407,8 +407,7 @@ function RobuxShopView.setSpent(gui: ScreenGui, spent: number)
 	if nextReward then
 		local robux = NumberFormat.withSeparators(nextReward.Robux)
 		goal.Text = string.format(TEXT.SpendGoal, robux, nextReward.DisplayName)
-		-- noch nicht aktiv: sagt ehrlich, dass der Balken erst mit den Käufen kommt
-		progress.Text = string.format(TEXT.SpendProgress, NumberFormat.withSeparators(spent), robux) .. "  ·  " .. TEXT.ComingSoon
+		progress.Text = string.format(TEXT.SpendProgress, NumberFormat.withSeparators(spent), robux)
 	else
 		goal.Text = TEXT.SpendDone
 		progress.Text = ""
@@ -528,7 +527,7 @@ function RobuxShopView.create(onClose: () -> ()): (ScreenGui, ScrollingFrame)
 	for i, category in RobuxProducts.Categories do
 		jumpButton(side, page, category, i)
 	end
-	-- bis es echte Käufe gibt, steht der Balken immer auf 0
+	-- Stand kommt beim Öffnen vom Controller (Attribut RobuxSpent)
 	RobuxShopView.setSpent(gui, 0)
 	return gui, page
 end

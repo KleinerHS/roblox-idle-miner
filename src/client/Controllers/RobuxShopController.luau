@@ -51,6 +51,8 @@ local function refresh()
 		end
 	end
 	RobuxShopView.refresh(page, state)
+	local spent = player:GetAttribute("RobuxSpent")
+	RobuxShopView.setSpent(gui, if typeof(spent) == "number" then spent else 0)
 end
 
 local function onClick(productId: string)

@@ -1,5 +1,16 @@
 # Decision Log
 
+## D-144 – Belohnungsbalken zählt echte Robux-Käufe
+
+**Source:** Felix, 2026-12-03 („jo weiter“ nach D-143; Schritt „Robux-Ausgaben für den Balken zählen“)
+**Decision:**
+- Gezählt wird serverseitig in `Stats.RobuxSpent` (bleibt bei Prestige): Geldpakete mit dem tatsächlich bezahlten Betrag (`CurrencySpent`) beim Gutschreiben, Gamepässe einmal mit ihrem Preis aus `RobuxProducts`, sobald Roblox den Besitz bestätigt (auch Pässe, die schon vorher gekauft wurden). TestRobux zählt nie; in Studio zählt nur mit UseMockData.
+- Erreichte Stufen werden automatisch vergeben (kein Abholknopf), mit Meldung „Reward unlocked: …“. Jede Stufe genau einmal (`Stats.SpendClaimed`).
+- Geschenkter Drill MK14 trägt `Gift = true` und kommt nach Prestige wieder (KeepOnPrestige).
+- Der Balken zeigt den echten Stand, „COMING SOON“ entfällt.
+- Geldpakete bleiben bei Roblox aus dem Verkauf, bis Felix ausdrücklich zustimmt.
+**Affected systems:** RobuxSpendService (neu), RobuxService, DataService (`IsMock`), PrestigeService, Types, RobuxShopController, RobuxShopView, Strings
+
 ## D-143 – Geldpakete (Developer Products) kaufbar; Anhänger-Teile ersetzt
 
 **Source:** Felix, 2026-12-03 („mach die sachen: Träger ersetzen, Flaggen löschen; Geldpakete: Kaufabwicklung bauen“)

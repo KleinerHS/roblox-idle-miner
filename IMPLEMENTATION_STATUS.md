@@ -1,5 +1,15 @@
 # Implementation Status
 
+## Version 0.82.0 (2026-12-03) – Belohnungsbalken zählt echte Käufe (D-144)
+
+| System | Dateien | Status |
+|---|---|---|
+| Robux-Ausgaben zählen (Geldpakete, Gamepässe), Stufen automatisch vergeben, Drill MK14 bleibt bei Prestige | `RobuxSpendService.luau` (neu), `RobuxService.luau`, `DataService.luau`, `PrestigeService.luau`, `Types.luau` | TESTING_REQUIRED |
+| Balken zeigt echten Stand | `RobuxShopController.luau`, `RobuxShopView.luau`, `Strings.luau` | TESTING_REQUIRED |
+| Verkauf der Geldpakete bei Roblox | – | BLOCKED (wartet auf ausdrückliches Ja von Felix) |
+
+Nur Rojo-Build, nicht im Spiel getestet.
+
 ## Version 0.81.0 (2026-12-03) – Geldpakete kaufbar, Anhänger-Teile ersetzt (D-143)
 
 | System | Dateien | Status |

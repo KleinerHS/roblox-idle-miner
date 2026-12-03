@@ -22,6 +22,8 @@ export type DrillRecord = {
 	Slot: number?,
 	-- Upgrade-Level am Laptop (D-043), nil = 1
 	Level: number?,
+	-- Geschenk des Belohnungsbalkens (D-144)
+	Gift: boolean?,
 }
 
 -- Gekauftes Förderband (docs/10 §38–39): Slot gesetzt = eingesetzt, nil = im Inventar
@@ -154,6 +156,10 @@ export type PlayerData = {
 		-- Gutgeschriebene Developer-Product-Käufe (D-143): PurchaseId -> os.time, die letzten 100.
 		-- Verhindert doppelte Gutschrift, bleibt bei Prestige. Optional, keine neue DataVersion.
 		Receipts: { [string]: number }?,
+		-- Belohnungsbalken (D-144): ausgegebene Robux, gezählte Gamepässe, erhaltene Belohnungen
+		RobuxSpent: number?,
+		CountedPasses: { [string]: boolean }?,
+		SpendClaimed: { [string]: boolean }?,
 	},
 
 	-- Letzter gültiger Serverzeitpunkt (os.time) für Offline-Berechnung (docs/14 §7)

@@ -4,6 +4,6 @@
 
 return {
 	Game = "Roblox Idle Miner",
-	Version = "0.81.0",
-	Phase = "Phase 22h – Geldpakete",
+	Version = "0.82.0",
+	Phase = "Phase 22i – Belohnungsbalken",
 }

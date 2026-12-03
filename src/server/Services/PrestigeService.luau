@@ -29,6 +29,7 @@ local VehicleService = require(script.Parent.VehicleService)
 local TradeService = require(script.Parent.TradeService)
 local RemoteService = require(script.Parent.RemoteService)
 local RobuxItemService = require(script.Parent.RobuxItemService)
+local RobuxSpendService = require(script.Parent.RobuxSpendService)
 
 local TAG = "PrestigeService"
 
@@ -78,6 +79,8 @@ local function prestige(player: Player)
 	VehicleService.EnsureStarter(player)
 	-- Robux-Fahrzeug und Robux-Drill gibt es nach Prestige wieder (D-142)
 	RobuxItemService.Ensure(player)
+	-- geschenkter Drill MK14 vom Belohnungsbalken bleibt (D-136, D-144)
+	RobuxSpendService.Ensure(player)
 	BuildingService.Rebuild(player)
 	WorkerService.WorkersChanged:Fire(player)
 	task.delay(1.5, function()

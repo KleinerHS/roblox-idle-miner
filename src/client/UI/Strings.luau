@@ -49,6 +49,7 @@ local MESSAGES: { [string]: string } = {
 	ITEM_PURCHASED = "{Name} purchased and equipped!",
 	ROBUX_ITEM_GRANTED = "{Name} is yours – have fun!",
 	CASH_PURCHASED = "+${Amount} – thank you!",
+	SPEND_REWARD = "Reward unlocked: {Name}!",
 	DRILL_PURCHASED = "{Name} purchased! Place it in a mine.",
 	VEHICLE_PURCHASED = "{Name} purchased! Get it at the glowing ring in your garage.",
 	TRUCK_PURCHASED = "{Name} purchased! It is waiting on the road in front of the truck shop.",
