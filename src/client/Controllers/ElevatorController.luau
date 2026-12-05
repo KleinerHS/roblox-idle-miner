@@ -349,7 +349,8 @@ local function buildTransition()
 	})
 	locationLabel = Create("TextLabel", {
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.new(0.5, 0, 0, 12),
+		-- unter dem Aufgabenbalken (D-147)
+		Position = UDim2.new(0.5, 0, 0, 82),
 		Size = UDim2.fromOffset(0, 40),
 		AutomaticSize = Enum.AutomaticSize.X,
 		BackgroundColor3 = UITheme.Colors.Background,

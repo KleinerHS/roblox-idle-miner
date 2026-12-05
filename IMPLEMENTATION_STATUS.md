@@ -1,5 +1,16 @@
 # Implementation Status
 
+## Version 0.84.0 (2026-12-05) – Aufgabenbalken, Lager früher (D-147)
+
+| System | Dateien | Status |
+|---|---|---|
+| Aufgabenbalken oben mittig (Aufgabe, Fortschritt, Belohnung), serverseitig bestimmt | `Quests.luau`, `QuestService.luau`, `QuestController.luau`, `SellingService.luau`, `BalanceConfig.luau`, `Types.luau`, `Strings.luau` | TESTING_REQUIRED |
+| Wegweiser (Punktspur und Pfeil zum Ziel) | `QuestController.luau` | TESTING_REQUIRED |
+| Lager direkt nach dem Elevator ($150, Level 1), Miner früh | `BuildSteps.luau` | TESTING_REQUIRED |
+| Minen-Anzeige und Meldungen unter den Balken verschoben | `ElevatorController.luau`, `NotificationController.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, nicht im Spiel getestet. Belohnungsbeträge sind ein Vorschlag (TODO_BALANCE).
+
 ## Version 0.83.1 (2026-12-03) – Kein „Slow down“ beim schnellen Klicken (D-146)
 
 | System | Dateien | Status |

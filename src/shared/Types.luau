@@ -160,6 +160,9 @@ export type PlayerData = {
 		RobuxSpent: number?,
 		CountedPasses: { [string]: boolean }?,
 		SpendClaimed: { [string]: boolean }?,
+		-- Aufgabenbalken (D-147): erledigte Ereignis-Aufgaben und schon belohnte Aufgaben
+		QuestDone: { [string]: boolean }?,
+		QuestRewarded: { [string]: boolean }?,
 	},
 
 	-- Letzter gültiger Serverzeitpunkt (os.time) für Offline-Berechnung (docs/14 §7)

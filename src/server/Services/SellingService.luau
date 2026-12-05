@@ -13,6 +13,7 @@ local Materials = require(Shared.Definitions.Materials)
 local Leveling = require(Shared.Util.Leveling)
 local PrestigeLogic = require(Shared.Util.PrestigeLogic)
 local Log = require(Shared.Util.Log)
+local Signal = require(Shared.Util.Signal)
 
 local SellingBuilder = require(script.Parent.Parent.World.SellingBuilder)
 local DataService = require(script.Parent.DataService)
@@ -24,7 +25,10 @@ local CHECK_INTERVAL = 0.25
 -- Höhe über/unter dem Kreis, in der noch verkauft wird
 local MAX_HEIGHT = 20
 
-local SellingService = {}
+local SellingService = {
+	-- (player) nach jedem erfolgreichen Verkauf (Aufgabenbalken, D-147)
+	Sold = Signal.new() :: Signal.Signal<Player>,
+}
 
 local zone: BasePart
 local radius = 0
@@ -101,6 +105,7 @@ local function sellAll(player: Player, vehicleId: string?, auto: boolean?): { Ca
 	if vehicleId then
 		VehicleService.RefreshCargo(player, vehicleId)
 	end
+	SellingService.Sold:Fire(player)
 	Log.debug(TAG, `{player.Name} verkauft ({vehicleId or "Rucksack"}) für ${cash} und {xp} XP (Level {data.MiningLevel}, +{levelsGained})`)
 	return { Cash = cash, XP = xp }
 end

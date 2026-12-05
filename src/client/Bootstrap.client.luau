@@ -42,6 +42,7 @@ local CONTROLLER_ORDER = {
 	"HallAmbienceController",
 	"AutoDoorController",
 	"ClaimGuideController",
+	"QuestController",
 	"TradeController",
 	"OfflineController",
 }

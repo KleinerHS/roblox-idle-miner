@@ -50,6 +50,7 @@ local MESSAGES: { [string]: string } = {
 	ITEM_PURCHASED = "{Name} purchased and equipped!",
 	ROBUX_ITEM_GRANTED = "{Name} is yours – have fun!",
 	CASH_PURCHASED = "+${Amount} – thank you!",
+	QUEST_DONE = "Task complete! +${Reward}",
 	SPEND_REWARD = "Reward unlocked: {Name}!",
 	DRILL_PURCHASED = "{Name} purchased! Place it in a mine.",
 	VEHICLE_PURCHASED = "{Name} purchased! Get it at the glowing ring in your garage.",
@@ -415,6 +416,31 @@ Strings.Trade = table.freeze({
 	BothLocked = "Both ready! Check everything, then press TRADE!",
 	WaitingConfirm = "Waiting for %s…",
 	TheyConfirmed = "%s pressed TRADE – your turn!",
+})
+
+-- Aufgabenbalken (D-147). Platzhalter: {Name}, {Price}, {Level}, {Goal}
+Strings.Quest = table.freeze({
+	Task = "TASK %d",
+	NextGoal = "NEXT GOAL",
+	Reward = "+$%s",
+	Claim = "Claim a free plot – follow the dots",
+	BuildFree = "Build your {Name} – it's free!",
+	Build = "Build the {Name}",
+	Company = "Give your company a name",
+	EnterMine = "Take the elevator down into your mine",
+	Mine = "Mine {Goal} ore with your pickaxe",
+	Sell = "Sell your ore in the big green circle",
+	Hire = "Hire Miners at the laptop in your office",
+	Pickaxe = "Buy the {Name} at the Equipment Shop",
+	Backpack = "Buy the {Name} at the Equipment Shop",
+	UnlockMine = "Unlock {Name} at the elevator",
+	Drill = "Buy a {Name} at the Machine Shop",
+	Farm = "Farm ${Price} for the {Name}",
+	Level = "Reach Mining Level {Level} for the {Name}",
+	Done = "All tasks done – keep growing your empire!",
+	ProgressMoney = "$%s / $%s",
+	ProgressLevel = "Level %d / %d",
+	ProgressCount = "%s / %s",
 })
 
 -- Teleporter (D-139)

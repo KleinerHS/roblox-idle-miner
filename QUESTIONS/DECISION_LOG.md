@@ -1,5 +1,17 @@
 # Decision Log
 
+## D-147 – Aufgabenbalken, Lager früher, Miner früh
+
+**Source:** Felix, 2026-12-05 („wir müssen den Spielern einen Aufgabenbalken geben, damit sie erst mal verstehen, was sie brauchen und wie viel Geld sie farmen müssen … oben in die Mitte … von Anfang an erklären, wo man hin muss und was als Nächstes kommt, z. B. farme … Geld um … upzugraden; außerdem muss man sehr früh Miner kaufen können“; auf Rückfrage: „1. ja 2. ja, ein wenig Geld 3. ja“)
+**Decision:**
+- Balken oben in der Mitte mit genau einer Aufgabe, Fortschritt und Belohnung. Feste Reihenfolge (`Definitions/Quests`): Grundstück → Büro → Firma → Elevator → in die Mine → 20 Erz → verkaufen → Lager → 1. Miner → Copper-Hacke → 2. Miner → Leather Satchel → Wände → 4 Miner → Dach → Mine 03 → Iron-Hacke → 6 Miner → Garage → erster Drill → Schmelzer; danach immer die nächste Mine.
+- Fehlt Geld oder Level: „Farm $X for the …“ bzw. „Reach Mining Level X for the …“ mit Fortschritt; das Ziel ist dann die Mine bzw. bei vollem Rucksack (ab 80 %) der Verkaufskreis. Sind alle Miner-Plätze belegt, führt die Miner-Aufgabe zur nächsten Mine.
+- Wegweiser: leuchtende Punktspur am Boden vom Spieler zum Ziel und ein wippender Pfeil über dem Ziel. In der Mine führt er erst zum Aufzug, wenn das Ziel oben liegt.
+- Belohnung je Aufgabe einmal (kleine Beträge, Vorschlag TODO_BALANCE in `BalanceConfig.Quests.Rewards`), Meldung „Task complete! +$X“. Bestehende Profile: was beim ersten Laden schon erfüllt ist, gilt ohne Auszahlung als belohnt.
+- Lager direkt nach dem Elevator: $150 ab Level 1 (vorher $250, Level 3, nach dem Dach). Reihenfolge: Büro → Elevator → Lager → Wände → Dach → Garage → Schmelzer. Miner (brauchen das Lager) sind damit nach rund $410 Gesamtausgaben möglich.
+- Minen-Anzeige und Meldungen rücken unter den Balken.
+**Affected systems:** Quests (neu), QuestService (neu), QuestController (neu), BuildSteps, SellingService (`Sold`), BalanceConfig, Types, Strings, ElevatorController, NotificationController
+
 ## D-146 – Keine „Slow down“-Meldung beim schnellen Klicken
 
 **Source:** Felix, 2026-12-03 („man soll einfach 1000-mal drücken können, ich finde das sehr unclean, oder man muss es auf jeden Fall so einstellen, dass man es nur durch einen Hack auslösen kann“)

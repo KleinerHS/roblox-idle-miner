@@ -520,6 +520,35 @@ local BalanceConfig = {
 		Growth = 1.5,
 		LastFormulaMine = 8,
 	},
+
+	-- Aufgabenbalken (D-147, Felix 2026-12-05: „ja, ein wenig Geld“): Belohnung je Aufgabe aus
+	-- Definitions/Quests, einmalig. Beträge sind ein Vorschlag (TODO_BALANCE): klein, etwa ein
+	-- Viertel bis die Hälfte des nächsten Schritts.
+	Quests = {
+		Rewards = {
+			q_claim = 20,
+			q_office = 20,
+			q_company = 30,
+			q_elevator = 30,
+			q_enter_mine = 20,
+			q_mine_ore = 25,
+			q_sell = 30,
+			q_storage = 50,
+			q_hire_1 = 60,
+			q_pickaxe_copper = 40,
+			q_hire_2 = 60,
+			q_backpack_satchel = 50,
+			q_walls = 60,
+			q_hire_4 = 100,
+			q_roof = 80,
+			q_mine_003 = 100,
+			q_pickaxe_iron = 200,
+			q_hire_6 = 200,
+			q_garage = 300,
+			q_drill = 500,
+			q_smelter = 5000,
+		},
+	},
 }
 
 return table.freeze(BalanceConfig)

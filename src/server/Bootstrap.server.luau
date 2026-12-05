@@ -39,6 +39,7 @@ local SERVICE_ORDER = {
 	"RobuxService",
 	"RobuxItemService",
 	"RobuxSpendService",
+	"QuestService",
 	"TeleporterService",
 	"ProductionService",
 	"OfflineService",

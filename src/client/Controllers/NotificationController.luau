@@ -102,7 +102,8 @@ function NotificationController.Init()
 	container = Create("Frame", {
 		Name = "Stack",
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.new(0.5, 0, 0, 72),
+		-- unter Aufgabenbalken und Minen-Anzeige (D-147)
+		Position = UDim2.new(0.5, 0, 0, 130),
 		Size = UDim2.new(0.6, 0, 0, 200),
 		BackgroundTransparency = 1,
 		Parent = gui,

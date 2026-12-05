@@ -33,14 +33,23 @@ local list: { BuildStepDefinition } = {
 		Requires = "build_office",
 		RequiresCompanySetup = true,
 	},
-	-- Außenwände und Dach als frühe eigene Schritte (D-002), danach das Lager (docs/00 §9).
-	-- Preise/Level von Felix festgelegt (D-020).
+	-- Lager direkt nach dem Elevator, damit Miner früh kommen (D-147, Felix 2026-12-05);
+	-- vorher nach dem Dach für $250 ab Level 3
+	{
+		Id = "build_storage",
+		DisplayName = "Storage",
+		Price = 150, -- Felix 2026-12-05 (D-147)
+		RequiredLevel = 1, -- Felix 2026-12-05 (D-147)
+		Requires = "build_elevator",
+		RequiresCompanySetup = true,
+	},
+	-- Außenwände und Dach als eigene Schritte (D-002). Preise/Level von Felix festgelegt (D-020).
 	{
 		Id = "build_walls",
 		DisplayName = "Walls",
 		Price = 100, -- Balancing 2026-11-11 (D-087)
 		RequiredLevel = 2, -- Balancing 2026-11-11 (D-087)
-		Requires = "build_elevator",
+		Requires = "build_storage",
 		RequiresCompanySetup = true,
 	},
 	{
@@ -51,21 +60,13 @@ local list: { BuildStepDefinition } = {
 		Requires = "build_walls",
 		RequiresCompanySetup = true,
 	},
-	{
-		Id = "build_storage",
-		DisplayName = "Storage",
-		Price = 250, -- Balancing 2026-11-11 (D-087)
-		RequiredLevel = 3, -- Balancing 2026-11-11 (D-087)
-		Requires = "build_roof",
-		RequiresCompanySetup = true,
-	},
-	-- Garage nach dem Lager, vor dem Schmelzer (docs/07 §3, docs/00 §9). Werte Q-021 (bestätigt).
+	-- Garage nach dem Dach, vor dem Schmelzer (docs/07 §3, docs/00 §9). Werte Q-021 (bestätigt).
 	{
 		Id = "build_garage",
 		DisplayName = "Garage",
 		Price = 900, -- Balancing 2026-11-11 (D-087)
 		RequiredLevel = 6, -- Balancing 2026-11-11 (D-087)
-		Requires = "build_storage",
+		Requires = "build_roof",
 		RequiresCompanySetup = true,
 	},
 	-- Schmelzer nach der Garage (docs/06 §28, docs/00 §9). bestätigt (D-028).
