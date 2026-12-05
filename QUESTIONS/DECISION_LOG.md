@@ -10,6 +10,7 @@
 - Belohnung je Aufgabe einmal (kleine Beträge, Vorschlag TODO_BALANCE in `BalanceConfig.Quests.Rewards`), Meldung „Task complete! +$X“. Bestehende Profile: was beim ersten Laden schon erfüllt ist, gilt ohne Auszahlung als belohnt.
 - Lager direkt nach dem Elevator: $150 ab Level 1 (vorher $250, Level 3, nach dem Dach). Reihenfolge: Büro → Elevator → Lager → Wände → Dach → Garage → Schmelzer. Miner (brauchen das Lager) sind damit nach rund $410 Gesamtausgaben möglich.
 - Minen-Anzeige und Meldungen rücken unter den Balken.
+- Nachtrag (Felix 2026-12-05: „jo passt“): Belohnungsbeträge bestätigt, Balken ohne Einklappen.
 **Affected systems:** Quests (neu), QuestService (neu), QuestController (neu), BuildSteps, SellingService (`Sold`), BalanceConfig, Types, Strings, ElevatorController, NotificationController
 
 ## D-146 – Keine „Slow down“-Meldung beim schnellen Klicken

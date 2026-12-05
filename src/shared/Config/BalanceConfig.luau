@@ -522,8 +522,7 @@ local BalanceConfig = {
 	},
 
 	-- Aufgabenbalken (D-147, Felix 2026-12-05: „ja, ein wenig Geld“): Belohnung je Aufgabe aus
-	-- Definitions/Quests, einmalig. Beträge sind ein Vorschlag (TODO_BALANCE): klein, etwa ein
-	-- Viertel bis die Hälfte des nächsten Schritts.
+	-- Definitions/Quests, einmalig. Beträge von Felix bestätigt (2026-12-05: „jo passt“).
 	Quests = {
 		Rewards = {
 			q_claim = 20,

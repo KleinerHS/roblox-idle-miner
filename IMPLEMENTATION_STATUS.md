@@ -9,7 +9,7 @@
 | Lager direkt nach dem Elevator ($150, Level 1), Miner früh | `BuildSteps.luau` | TESTING_REQUIRED |
 | Minen-Anzeige und Meldungen unter den Balken verschoben | `ElevatorController.luau`, `NotificationController.luau` | TESTING_REQUIRED |
 
-Nur Rojo-Build, nicht im Spiel getestet. Belohnungsbeträge sind ein Vorschlag (TODO_BALANCE).
+Nur Rojo-Build, von Claude nicht im Spiel getestet. Felix 2026-12-05: „jo passt“ (Belohnungen bestätigt, kein Einklappen); Status bleibt TESTING_REQUIRED, bis Felix den Ablauf im Spiel bestätigt.
 
 ## Version 0.83.1 (2026-12-03) – Kein „Slow down“ beim schnellen Klicken (D-146)
 
