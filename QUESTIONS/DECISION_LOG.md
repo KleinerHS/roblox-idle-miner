@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-151 – „YOUR PLOT“ über dem eigenen Plot
+
+**Source:** Felix, 2026-12-06 („über seinem eigenen Plot muss auch ganz groß ‚your plot‘ stehen, damit man es immer wieder findet“)
+**Decision:** Nach dem Claim schwebt 34 Studs über den Hallenwänden ein großes goldenes „YOUR PLOT“ mit Pfeil ▼. Nur der Besitzer sieht es (clientseitig), auch durch Wände und aus jeder Entfernung; aus der Ferne bleibt es durch eine Mindestgröße lesbar. In der Mine ist es ausgeblendet.
+**Status:** TESTING_REQUIRED
+
 ## D-150 – Schmelzer später in den Aufgaben
 
 **Source:** Felix, 2026-12-06 („der Smelter soll erst etwas später in den Aufgaben kommen“)

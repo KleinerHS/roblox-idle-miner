@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.84.4 (2026-12-06) – „YOUR PLOT“ über dem eigenen Plot (D-151)
+
+| System | Dateien | Status |
+|---|---|---|
+| Großes goldenes „YOUR PLOT ▼“ hoch über der eigenen Halle, nur für den Besitzer, durch Wände sichtbar, in der Mine aus | `PlotMarkerController.luau` (neu), `Bootstrap.client.luau`, `Strings.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, von Claude nicht im Spiel getestet.
+
 ## Version 0.84.3 (2026-12-06) – Schmelzer später in den Aufgaben (D-150)
 
 | System | Dateien | Status |
