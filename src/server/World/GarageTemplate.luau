@@ -531,13 +531,14 @@ local function lane(model: Model, o: CFrame)
 	-- Bodenfläche, Farbe folgt dem Zustand (setBayState), große Schrift, Schild an der Einfahrt
 	local box = o * CFrame.new(cfg.Chute.X, 0.04, cfg.Chute.Y)
 	for _, s in { -1, 1 } do
-		flat(part(folder, `LoadBoxSide{s}`, Vector3.new(14.8, 0.08, 0.8), box * CFrame.new(0, 0, s * 7), YELLOW, Enum.Material.Neon))
-		flat(part(folder, `LoadBoxEnd{s}`, Vector3.new(0.8, 0.08, 14.8), box * CFrame.new(s * 7, 0, 0), YELLOW, Enum.Material.Neon))
+		-- D-149: Feld passt zur Toleranz im LoadingService (längs ±6, quer ±5 um die Ladeflächenmitte)
+		flat(part(folder, `LoadBoxSide{s}`, Vector3.new(24.8, 0.08, 0.8), box * CFrame.new(0, 0, s * 9), YELLOW, Enum.Material.Neon))
+		flat(part(folder, `LoadBoxEnd{s}`, Vector3.new(0.8, 0.08, 18.8), box * CFrame.new(s * 12, 0, 0), YELLOW, Enum.Material.Neon))
 	end
-	local plate = part(folder, "LoadBoxPlate", Vector3.new(13.2, 0.04, 13.2), box * CFrame.new(0, -0.01, 0), YELLOW, Enum.Material.Neon)
+	local plate = part(folder, "LoadBoxPlate", Vector3.new(23.2, 0.04, 17.2), box * CFrame.new(0, -0.01, 0), YELLOW, Enum.Material.Neon)
 	plate.Transparency = 0.8
 	flat(plate)
-	floorText(folder, "LoadBoxText", "LOAD HERE", Vector2.new(12, 3.2), box * CFrame.new(4.4, 0.05, 0) * CFrame.Angles(0, math.rad(-90), 0), WHITE)
+	floorText(folder, "LoadBoxText", "LOAD HERE", Vector2.new(14, 3.6), box * CFrame.new(9, 0.05, 0) * CFrame.Angles(0, math.rad(-90), 0), WHITE)
 	floorText(folder, "LaneText", "LOADING LANE", Vector2.new(16, 3), o * CFrame.new(hallLeft - 22, 0.07, laneCfg.Z) * CFrame.Angles(0, math.rad(-90), 0), YELLOW)
 	-- Schild über der Seitenöffnung, von außen lesbar
 	FloatingText.create(folder, "LaneEntrySign", o * CFrame.new(hallLeft + 2, 16, laneCfg.Z), 16, {

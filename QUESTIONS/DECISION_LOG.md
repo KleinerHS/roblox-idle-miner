@@ -1,5 +1,13 @@
 # Decision Log
 
+## D-149 – Größerer Ladebereich, schnellerer Rüssel
+
+**Source:** Felix, 2026-12-06 („mach den Bereich, in dem automatisch beladen wird, auch größer, und der Rüssel soll schneller reagieren, wenn man drunter fährt“)
+**Decision:**
+- Ladeflächenmitte darf längs ±6 und quer ±5 Studs vom Rüssel abweichen (vorher 2,5 / 2). Das leuchtende Ladefeld ist entsprechend 24 × 18 Studs groß (vorher 14 × 14).
+- Beladung prüft alle 0,2 s (vorher 0,5 s). Ein Fahrzeug gilt unter 4 Studs/s als stehend (vorher 2). Der Rüssel fährt in 0,35 s aus und ein (vorher 0,8 s). Die Laderate pro Sekunde bleibt gleich.
+**Status:** TESTING_REQUIRED
+
 ## D-148 – Verladestelle deutlicher
 
 **Source:** Felix, 2026-12-06 („wir müssen es deutlicher machen, wo man das Auto beladen kann“)

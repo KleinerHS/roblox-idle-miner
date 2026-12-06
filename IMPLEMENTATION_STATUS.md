@@ -1,5 +1,14 @@
 # Implementation Status
 
+## Version 0.84.2 (2026-12-06) – Größerer Ladebereich, Rüssel reagiert schneller (D-149)
+
+| System | Dateien | Status |
+|---|---|---|
+| Ladebereich größer: Toleranz längs ±6 (vorher 2,5), quer ±5 (vorher 2) Studs; leuchtendes Feld 24 × 18 (vorher 14 × 14) | `LoadingService.luau`, `GarageTemplate.luau` | TESTING_REQUIRED |
+| Schnellere Reaktion: Takt 0,2 s (vorher 0,5), „steht“ unter 4 Studs/s (vorher 2), Rüssel fährt in 0,35 s aus (vorher 0,8) | `LoadingService.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, von Claude nicht im Spiel getestet.
+
 ## Version 0.84.1 (2026-12-06) – Verladestelle deutlicher (D-148)
 
 | System | Dateien | Status |

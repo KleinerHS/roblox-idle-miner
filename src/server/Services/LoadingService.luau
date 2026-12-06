@@ -30,14 +30,17 @@ local BuildingService = require(script.Parent.BuildingService)
 local VehicleService = require(script.Parent.VehicleService)
 local RemoteService = require(script.Parent.RemoteService)
 
-local TICK_SECONDS = 0.5
+-- Felix 2026-12-06 (D-149): schneller reagieren, größerer Bereich
+local TICK_SECONDS = 0.2
 -- Ladefläche muss so genau unter dem Rüssel stehen (studs, längs / quer), sonst Hinweis
-local ALIGN_ALONG = 2.5
-local ALIGN_SIDE = 2
+local ALIGN_ALONG = 6
+local ALIGN_SIDE = 5
 -- Rüssel endet so weit über der Ladung bzw. der leeren Ladefläche
 local SPOUT_CLEARANCE = 0.6
 -- Fahrzeug gilt als "steht", wenn es langsamer ist als das (studs/s)
-local STANDSTILL_SPEED = 2
+local STANDSTILL_SPEED = 4
+-- Ein- und Ausfahren des Rüssels (Sekunden)
+local CHUTE_TWEEN = 0.35
 
 local LoadingService = {}
 
@@ -133,7 +136,7 @@ end
 
 local function setChute(garage: Model, bay: number, bottomY: number?)
 	for part, goal in GarageTemplate.chuteGoals(garage, bay, bottomY) do
-		TweenService:Create(part, TweenInfo.new(0.8, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), goal):Play()
+		TweenService:Create(part, TweenInfo.new(CHUTE_TWEEN, Enum.EasingStyle.Quad, Enum.EasingDirection.InOut), goal):Play()
 	end
 end
 
