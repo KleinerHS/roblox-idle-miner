@@ -545,6 +545,12 @@ local BalanceConfig = {
 			q_hire_6 = 200,
 			q_garage = 300,
 			q_drill = 500,
+			-- D-150, Vorschlag: TODO_BALANCE
+			q_mine_004 = 150,
+			q_backpack_prospector = 200,
+			q_pickaxe_gold = 400,
+			q_hire_8 = 400,
+			q_backpack_bronze = 500,
 			q_smelter = 5000,
 		},
 	},

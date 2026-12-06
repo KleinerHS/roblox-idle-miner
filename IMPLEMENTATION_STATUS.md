@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.84.3 (2026-12-06) – Schmelzer später in den Aufgaben (D-150)
+
+| System | Dateien | Status |
+|---|---|---|
+| Neue Aufgaben zwischen Drill und Schmelzer: Mine 04, Copper Prospector, Gold-Hacke, 8 Miner, Bronze Drill Pack | `Quests.luau`, `BalanceConfig.luau` | TESTING_REQUIRED |
+
+Belohnungen der neuen Aufgaben sind Vorschläge (TODO_BALANCE). Nur Rojo-Build, von Claude nicht im Spiel getestet.
+
 ## Version 0.84.2 (2026-12-06) – Größerer Ladebereich, Rüssel reagiert schneller (D-149)
 
 | System | Dateien | Status |

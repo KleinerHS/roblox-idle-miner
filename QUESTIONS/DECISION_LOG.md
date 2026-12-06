@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-150 – Schmelzer später in den Aufgaben
+
+**Source:** Felix, 2026-12-06 („der Smelter soll erst etwas später in den Aufgaben kommen“)
+**Decision:** Zwischen „erster Drill“ und „Schmelzer“ kommen fünf Aufgaben: Mine 04 freischalten → Copper Prospector (Rucksack) → Gold-Spitzhacke → 8 Miner → Bronze Drill Pack (Rucksack). Danach kommt der Schmelzer (Level 10), dann wie bisher die nächste Mine. Belohnungen (Vorschlag, TODO_BALANCE): $150 / $200 / $400 / $400 / $500. Wer etwas davon schon besitzt, bekommt die Aufgabe sofort als erledigt.
+**Status:** TESTING_REQUIRED
+
 ## D-149 – Größerer Ladebereich, schnellerer Rüssel
 
 **Source:** Felix, 2026-12-06 („mach den Bereich, in dem automatisch beladen wird, auch größer, und der Rüssel soll schneller reagieren, wenn man drunter fährt“)

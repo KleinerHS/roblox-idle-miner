@@ -47,6 +47,12 @@ local list: { QuestDefinition } = {
 	{ Id = "q_hire_6", Kind = "Hire", Count = 6 },
 	{ Id = "q_garage", Kind = "Build", Step = "build_garage" },
 	{ Id = "q_drill", Kind = "Drill" },
+	-- Felix 2026-12-06 (D-150): Schmelzer erst etwas später
+	{ Id = "q_mine_004", Kind = "UnlockMine", Item = "mine_004" },
+	{ Id = "q_backpack_prospector", Kind = "Backpack", Item = "backpack_copper_prospector" },
+	{ Id = "q_pickaxe_gold", Kind = "Pickaxe", Item = "pickaxe_gold" },
+	{ Id = "q_hire_8", Kind = "Hire", Count = 8 },
+	{ Id = "q_backpack_bronze", Kind = "Backpack", Item = "backpack_bronze_drill" },
 	{ Id = "q_smelter", Kind = "Build", Step = "build_smelter" },
 }
 
