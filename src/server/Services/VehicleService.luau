@@ -889,6 +889,15 @@ function VehicleService.SpawnFromShop(player: Player, vehicleId: string, floorCF
 	DataService.RequestSave(player)
 	local model = VehicleService.SpawnPurchased(player, vehicleId, floorCF)
 	VehicleService.VehiclesChanged:Fire(player)
+	-- Felix 2026-12-06 (D-154): nach dem Spawnen direkt am Steuer sitzen
+	if model then
+		task.spawn(function()
+			waitReady(player, model)
+			if model.Parent then
+				seatPlayer(player, model)
+			end
+		end)
+	end
 	return model
 end
 

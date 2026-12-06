@@ -249,6 +249,11 @@ local function act(remote: string, itemId: string)
 	busy = true
 	local result = if remote == "BuyMachine" or remote == "BuyVehicle" or remote == "SpawnVehicle" then Net.invoke(remote, itemId) else Net.invoke(remote, currentTab, itemId)
 	busy = false
+	-- Gespawntes Fahrzeug: man sitzt gleich drin (D-154), Laden schließen
+	if result.success and remote == "SpawnVehicle" then
+		close()
+		return
+	end
 	if not result.success then
 		local def: any = if currentTab == "pickaxe" then Pickaxes.Get(itemId) elseif currentTab == "drill" then Drills.Get(itemId) elseif currentTab == "conveyor" then Conveyors.Get(itemId) elseif currentTab == "vehicle" or currentTab == "truck" then Vehicles.Get(itemId) else Backpacks.Get(itemId)
 		local level = if currentTab == "drill" then BalanceConfig.DrillShopLevel else def and def.RequiredLevel

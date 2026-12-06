@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-154 – Nach „Spawn“ im Laden direkt im Auto
+
+**Source:** Felix, 2026-12-06 („wenn man im Shop ein Auto spawnt, soll man direkt drinnen sitzen“)
+**Decision:** Nach „Spawn“ im Autohaus oder LKW-Laden sitzt der Spieler direkt am Steuer, wie beim Ausparken in der Garage (erst nachdem das Fahrzeug beim Spieler geladen ist). Das Ladenfenster schließt sich dabei.
+**Status:** TESTING_REQUIRED
+
 ## D-153 – „Best company in town“ über der Mitte
 
 **Source:** Felix, 2026-12-06 („in der Mitte muss auch in der Luft der Kopf und die Schultern des besten Spielers fliegen, darunter steht dann der Name der Company … best company in town“)

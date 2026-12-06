@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.85.1 (2026-12-06) – Nach „Spawn“ im Laden direkt im Auto (D-154)
+
+| System | Dateien | Status |
+|---|---|---|
+| „Spawn“ im Autohaus/LKW-Laden setzt den Spieler ans Steuer und schließt den Laden | `VehicleService.luau`, `ShopController.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, von Claude nicht im Spiel getestet.
+
 ## Version 0.85.0 (2026-12-06) – „Best company in town“ über der Mitte (D-153)
 
 | System | Dateien | Status |
