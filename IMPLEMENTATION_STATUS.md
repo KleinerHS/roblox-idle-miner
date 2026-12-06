@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.84.5 (2026-12-06) – „SELL“ über der Mitte (D-152)
+
+| System | Dateien | Status |
+|---|---|---|
+| Großes grünes „SELL ▼“ 110 Studs über der Map-Mitte, nur oben, verschwindet näher als 320 Studs zur Mitte | `PlotMarkerController.luau`, `Strings.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, von Claude nicht im Spiel getestet.
+
 ## Version 0.84.4 (2026-12-06) – „YOUR PLOT“ über dem eigenen Plot (D-151)
 
 | System | Dateien | Status |

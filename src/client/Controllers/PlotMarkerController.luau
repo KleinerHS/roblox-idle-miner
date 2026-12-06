@@ -1,8 +1,12 @@
 --!strict
--- Großes „YOUR PLOT“ über dem eigenen Plot (Felix 2026-12-06, D-151), damit man ihn immer
--- wiederfindet. Nur lokal beim Besitzer, nicht im Plot-Modell (StreamingEnabled): eigener Anker im
--- Workspace, Position aus der Plot-Formel. Sichtbar durch Wände (AlwaysOnTop), in der Mine aus.
+-- Große Orientierungs-Schriften, nur lokal (Felix 2026-12-06):
+--   * „YOUR PLOT ▼“ über dem eigenen Plot (D-151), damit man ihn immer wiederfindet
+--   * „SELL ▼“ über der Map-Mitte (D-152), vom Plot aus sichtbar; verschwindet, sobald man der
+--     Mitte näher als SELL_HIDE_DISTANCE kommt
+-- Eigene Anker im Workspace (nicht im Plot-Modell, StreamingEnabled), durch Wände sichtbar
+-- (AlwaysOnTop), in der Mine ausgeblendet.
 
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -15,12 +19,19 @@ local ElevatorController = require(script.Parent.ElevatorController)
 local SURFACE = "surface"
 -- Höhe über dem Hallenboden (Wände sind HallWallHeight hoch)
 local HEIGHT_ABOVE_WALLS = 34
+-- SELL schwebt so hoch über der Mitte und verschwindet innerhalb dieses Abstands (Studs, waagerecht)
+local SELL_HEIGHT = 110
+local SELL_HIDE_DISTANCE = 320
 local GOLD = Color3.fromRGB(255, 205, 60)
+local GREEN = Color3.fromRGB(90, 230, 110)
 local STROKE = Color3.fromRGB(30, 34, 42)
+
+local player = Players.LocalPlayer
 
 local PlotMarkerController = {}
 
-local anchor: Part? = nil
+local plotAnchor: Part? = nil
+local sellAnchor: Part? = nil
 
 local function plotCFrame(id: number): CFrame?
 	local angleDeg = LayoutConfig.PlotAngles[id]
@@ -34,16 +45,30 @@ local function plotCFrame(id: number): CFrame?
 	return CFrame.lookAt(position, Vector3.new(center.X, LayoutConfig.GroundY, center.Z))
 end
 
-local function build()
+local function label(parent: Instance, name: string, text: string, y: number, h: number, color: Color3)
+	local l = Instance.new("TextLabel")
+	l.Name = name
+	l.Position = UDim2.fromScale(0, y)
+	l.Size = UDim2.fromScale(1, h)
+	l.BackgroundTransparency = 1
+	l.Font = Enum.Font.FredokaOne
+	l.TextScaled = true
+	l.TextColor3 = color
+	l.TextStrokeColor3 = STROKE
+	l.TextStrokeTransparency = 0.2
+	l.Text = text
+	l.Parent = parent
+end
+
+local function makeSign(name: string, text: string, color: Color3): Part
 	local p = Instance.new("Part")
-	p.Name = "YourPlotMarker"
+	p.Name = name
 	p.Anchored = true
 	p.CanCollide = false
 	p.CanQuery = false
 	p.CanTouch = false
 	p.Transparency = 1
 	p.Size = Vector3.new(0.2, 0.2, 0.2)
-	anchor = p
 
 	local g = Instance.new("BillboardGui")
 	g.Name = "Display"
@@ -55,53 +80,52 @@ local function build()
 	g.ResetOnSpawn = false
 	g.Adornee = p
 	g.Parent = p
-
-	local title = Instance.new("TextLabel")
-	title.Name = "Title"
-	title.Size = UDim2.fromScale(1, 0.72)
-	title.BackgroundTransparency = 1
-	title.Font = Enum.Font.FredokaOne
-	title.TextScaled = true
-	title.TextColor3 = GOLD
-	title.TextStrokeColor3 = STROKE
-	title.TextStrokeTransparency = 0.2
-	title.Text = Strings.PlotMarker.Title
-	title.Parent = g
-
-	local arrow = Instance.new("TextLabel")
-	arrow.Name = "Arrow"
-	arrow.Position = UDim2.fromScale(0, 0.68)
-	arrow.Size = UDim2.fromScale(1, 0.32)
-	arrow.BackgroundTransparency = 1
-	arrow.Font = Enum.Font.FredokaOne
-	arrow.TextScaled = true
-	arrow.TextColor3 = GOLD
-	arrow.TextStrokeColor3 = STROKE
-	arrow.TextStrokeTransparency = 0.2
-	arrow.Text = "▼"
-	arrow.Parent = g
+	label(g, "Title", text, 0, 0.72, color)
+	label(g, "Arrow", "▼", 0.68, 0.32, color)
+	return p
 end
 
-local function update()
-	local p = anchor
+local function show(p: Part?, cf: CFrame?)
 	if not p then
 		return
 	end
-	local id = PlotController.GetPlotId()
-	local cf = id and plotCFrame(id)
-	if not cf or ElevatorController.GetLocation() ~= SURFACE then
+	if not cf then
 		p.Parent = nil
 		return
 	end
-	local y = LayoutConfig.HallFloorTop + LayoutConfig.HallWallHeight + HEIGHT_ABOVE_WALLS
-	p.CFrame = cf * CFrame.new(LayoutConfig.HallOffset.X, y, LayoutConfig.HallOffset.Y)
+	p.CFrame = cf
 	if p.Parent ~= workspace then
 		p.Parent = workspace
 	end
 end
 
+local function update()
+	local surface = ElevatorController.GetLocation() == SURFACE
+	local id = PlotController.GetPlotId()
+	-- eigener Plot
+	local cf: CFrame? = nil
+	if surface and id then
+		cf = plotCFrame(id)
+	end
+	if cf then
+		local y = LayoutConfig.HallFloorTop + LayoutConfig.HallWallHeight + HEIGHT_ABOVE_WALLS
+		cf = cf * CFrame.new(LayoutConfig.HallOffset.X, y, LayoutConfig.HallOffset.Y)
+	end
+	show(plotAnchor, cf)
+	-- SELL über der Mitte, nah dran aus
+	local center = LayoutConfig.MapCenter
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local far = false
+	if root and root:IsA("BasePart") then
+		far = (Vector3.new(root.Position.X - center.X, 0, root.Position.Z - center.Z)).Magnitude > SELL_HIDE_DISTANCE
+	end
+	show(sellAnchor, if surface and id and far then CFrame.new(center.X, LayoutConfig.GroundY + SELL_HEIGHT, center.Z) else nil)
+end
+
 function PlotMarkerController.Init()
-	build()
+	plotAnchor = makeSign("YourPlotMarker", Strings.PlotMarker.Title, GOLD)
+	sellAnchor = makeSign("SellMarker", Strings.PlotMarker.Sell, GREEN)
 end
 
 function PlotMarkerController.Start()
@@ -109,7 +133,7 @@ function PlotMarkerController.Start()
 	update()
 	task.spawn(function()
 		while true do
-			task.wait(0.5)
+			task.wait(0.25)
 			update()
 		end
 	end)

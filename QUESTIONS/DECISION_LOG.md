@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-152 – „SELL“ über der Mitte
+
+**Source:** Felix, 2026-12-06 („außerdem muss über der Mitte auch noch mal zusätzlich ‚sell‘ stehen, damit man es vom Plot aus sieht; wenn man näher in die Mitte kommt, soll es verschwinden“)
+**Decision:** Großes grünes „SELL ▼“ 110 Studs über der Map-Mitte (Verkaufskreis), gleiche Machart wie „YOUR PLOT“: lokal, durch Wände sichtbar, Mindestgröße aus der Ferne. Es erscheint erst nach dem Claim, ist in der Mine aus und verschwindet, sobald man waagerecht näher als 320 Studs an der Mitte ist (der Platz hat 280 Studs Radius).
+**Status:** TESTING_REQUIRED
+
 ## D-151 – „YOUR PLOT“ über dem eigenen Plot
 
 **Source:** Felix, 2026-12-06 („über seinem eigenen Plot muss auch ganz groß ‚your plot‘ stehen, damit man es immer wieder findet“)

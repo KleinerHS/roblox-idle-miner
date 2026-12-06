@@ -446,6 +446,7 @@ Strings.Quest = table.freeze({
 -- Teleporter (D-139)
 Strings.PlotMarker = table.freeze({
 	Title = "YOUR PLOT",
+	Sell = "SELL",
 })
 
 Strings.Teleporter = table.freeze({
