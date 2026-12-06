@@ -1,5 +1,15 @@
 # Decision Log
 
+## D-148 – Verladestelle deutlicher
+
+**Source:** Felix, 2026-12-06 („wir müssen es deutlicher machen, wo man das Auto beladen kann“)
+**Decision:**
+- Das Ladefeld unter dem Rüssel hat einen breiten, leuchtenden Rahmen und eine leicht leuchtende Bodenfläche. Gelb = frei; sonst die Zustandsfarbe der Statuslampe (gelb ausrichten, grün lädt, blau voll, orange Lager leer). Bodenschrift „LOAD HERE“.
+- Über der Seitenöffnung der Halle (Einfahrt der Verladestraße) schwebt „Vehicle loading · Drive in here ▼“, sichtbar bis 260 Studs.
+- Die Anzeige vor dem Rüssel sagt ohne Fahrzeug „Drive under the chute & stop“.
+- Wer im eigenen Fahrzeug mit freier Ladefläche sitzt (oben, Garage gebaut), bekommt statt des Aufgabenziels die Punktspur und den Pfeil: von außen erst zur Einfahrt, in der Halle zum Ladefeld. Volle Fahrzeuge und Aussteigen → wieder das normale Aufgabenziel.
+**Status:** TESTING_REQUIRED
+
 ## D-147 – Aufgabenbalken, Lager früher, Miner früh
 
 **Source:** Felix, 2026-12-05 („wir müssen den Spielern einen Aufgabenbalken geben, damit sie erst mal verstehen, was sie brauchen und wie viel Geld sie farmen müssen … oben in die Mitte … von Anfang an erklären, wo man hin muss und was als Nächstes kommt, z. B. farme … Geld um … upzugraden; außerdem muss man sehr früh Miner kaufen können“; auf Rückfrage: „1. ja 2. ja, ein wenig Geld 3. ja“)

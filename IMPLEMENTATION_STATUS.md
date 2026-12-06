@@ -1,5 +1,16 @@
 # Implementation Status
 
+## Version 0.84.1 (2026-12-06) – Verladestelle deutlicher (D-148)
+
+| System | Dateien | Status |
+|---|---|---|
+| Ladefeld unter dem Rüssel leuchtet (Rahmen und Fläche), Farbe je Zustand, Schrift „LOAD HERE“ | `GarageTemplate.luau` | TESTING_REQUIRED |
+| Schild „Vehicle loading · Drive in here ▼“ über der Einfahrt der Verladestraße | `GarageTemplate.luau` | TESTING_REQUIRED |
+| Anzeige im Leerlauf „Drive under the chute & stop“ statt „Ready“ | `LoadingService.luau` | TESTING_REQUIRED |
+| Wegweiser beim Fahren mit freier Ladefläche: zur Einfahrt, dann zum Ladefeld | `QuestController.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, von Claude nicht im Spiel getestet.
+
 ## Version 0.84.0 (2026-12-05) – Aufgabenbalken, Lager früher (D-147)
 
 | System | Dateien | Status |

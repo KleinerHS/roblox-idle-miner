@@ -234,7 +234,7 @@ local function tickPlayer(player: Player)
 		local def = record and Vehicles.Get(record.Type)
 		-- freundliche, schwebende Schrift (Felix 2026-10-13): normale Groß-/Kleinschreibung
 		local title = if def then `Loading · {def.DisplayName}` else "Loading"
-		local value = "Ready"
+		local value = "Drive under the chute & stop"
 		if record and def then
 			local fill = `{NumberFormat.withSeparators(sum(record.Cargo))} / {NumberFormat.withSeparators(def.Capacity)}`
 			value = if new.state == "Full" then `Full · {fill}`

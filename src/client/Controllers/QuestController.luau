@@ -412,10 +412,48 @@ end
 
 local currentTarget: Vector3? = nil
 
+-- Felix 2026-12-06: Wer im eigenen Fahrzeug mit freier Ladefläche sitzt, wird zum Ladefeld unter
+-- dem Rüssel geführt; von außen erst zur Einfahrt der Verladestraße (Seitenöffnung der Halle).
+local function loadTarget(from: Vector3): Vector3?
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local seat = humanoid and humanoid.SeatPart
+	if not seat or ElevatorController.GetLocation() ~= SURFACE then
+		return nil
+	end
+	local vehicle: Instance? = seat
+	while vehicle and not vehicle:GetAttribute("VehicleId") do
+		vehicle = vehicle.Parent
+	end
+	if not vehicle or vehicle:GetAttribute("OwnerUserId") ~= player.UserId then
+		return nil
+	end
+	local capacity = vehicle:GetAttribute("Capacity")
+	local cargo = vehicle:GetAttribute("Cargo") or 0
+	if typeof(capacity) ~= "number" or typeof(cargo) ~= "number" or cargo >= capacity then
+		return nil
+	end
+	local plot = PlotController.GetPlotModel()
+	local cf = plotCFrame()
+	if not partIn(plot, "LoadBoxPlate") or not cf then
+		return nil
+	end
+	local garage = LayoutConfig.Garage
+	local hallLeft = LayoutConfig.HallOffset.X + LayoutConfig.HallSize.X / 2
+	local localFrom = cf:PointToObjectSpace(from)
+	if localFrom.X > hallLeft - 2 then
+		return plotPoint(Vector2.new(hallLeft + 14, garage.Lane.Z))
+	end
+	return plotPoint(garage.Chute)
+end
+
 local function updateGuide()
 	local from = rootPosition()
 	local target = attr("QuestTarget")
-	local goal = if from and typeof(target) == "string" then resolveTarget(target, from) else nil
+	local goal = if from then loadTarget(from) else nil
+	if from and not goal and typeof(target) == "string" then
+		goal = resolveTarget(target, from)
+	end
 	currentTarget = goal
 	if not from or not goal then
 		hideDots(1)

@@ -527,14 +527,23 @@ local function lane(model: Model, o: CFrame)
 		local shaft = part(folder, `ArrowShaft{k}`, Vector3.new(6, 0.06, 0.6), o * CFrame.new(ax + 1.4, 0.035, laneCfg.Z), WHITE, Enum.Material.SmoothPlastic)
 		flat(shaft)
 	end
-	-- Ladefeld unter dem Rüssel (weißer Rahmen) mit Schrift
+	-- Ladefeld unter dem Rüssel (Felix 2026-12-06: „deutlicher machen“): leuchtender Rahmen und
+	-- Bodenfläche, Farbe folgt dem Zustand (setBayState), große Schrift, Schild an der Einfahrt
 	local box = o * CFrame.new(cfg.Chute.X, 0.04, cfg.Chute.Y)
 	for _, s in { -1, 1 } do
-		flat(part(folder, `LoadBoxSide{s}`, Vector3.new(14, 0.06, 0.4), box * CFrame.new(0, 0, s * 7), WHITE, Enum.Material.SmoothPlastic))
-		flat(part(folder, `LoadBoxEnd{s}`, Vector3.new(0.4, 0.06, 14), box * CFrame.new(s * 7, 0, 0), WHITE, Enum.Material.SmoothPlastic))
+		flat(part(folder, `LoadBoxSide{s}`, Vector3.new(14.8, 0.08, 0.8), box * CFrame.new(0, 0, s * 7), YELLOW, Enum.Material.Neon))
+		flat(part(folder, `LoadBoxEnd{s}`, Vector3.new(0.8, 0.08, 14.8), box * CFrame.new(s * 7, 0, 0), YELLOW, Enum.Material.Neon))
 	end
-	floorText(folder, "LoadBoxText", "LOAD", Vector2.new(8, 2.6), box * CFrame.new(5, 0.03, 0) * CFrame.Angles(0, math.rad(-90), 0), WHITE)
+	local plate = part(folder, "LoadBoxPlate", Vector3.new(13.2, 0.04, 13.2), box * CFrame.new(0, -0.01, 0), YELLOW, Enum.Material.Neon)
+	plate.Transparency = 0.8
+	flat(plate)
+	floorText(folder, "LoadBoxText", "LOAD HERE", Vector2.new(12, 3.2), box * CFrame.new(4.4, 0.05, 0) * CFrame.Angles(0, math.rad(-90), 0), WHITE)
 	floorText(folder, "LaneText", "LOADING LANE", Vector2.new(16, 3), o * CFrame.new(hallLeft - 22, 0.07, laneCfg.Z) * CFrame.Angles(0, math.rad(-90), 0), YELLOW)
+	-- Schild über der Seitenöffnung, von außen lesbar
+	FloatingText.create(folder, "LaneEntrySign", o * CFrame.new(hallLeft + 2, 16, laneCfg.Z), 16, {
+		{ Name = "Title", Text = "Vehicle loading", Size = 2.4, Color = YELLOW },
+		{ Name = "Value", Text = "Drive in here ▼", Size = 2 },
+	}, 260)
 end
 
 -- Zustand eines Stellplatzes am Turm (LoadingService): Lampe, Anzeige, Schurrenlänge
@@ -555,6 +564,17 @@ function GarageTemplate.setBayState(model: Model, bay: number, state: string, ti
 		if glow and glow:IsA("PointLight") then
 			glow.Color = color
 			glow.Enabled = state ~= "Idle"
+		end
+	end
+	-- Ladefeld am Boden: gelb = frei, sonst Zustandsfarbe
+	local lane = model:FindFirstChild("LoadingLane")
+	if lane and bay == 1 then
+		local boxColor = if state == "Idle" then YELLOW else color
+		for _, name in { "LoadBoxSide-1", "LoadBoxSide1", "LoadBoxEnd-1", "LoadBoxEnd1", "LoadBoxPlate" } do
+			local p = lane:FindFirstChild(name)
+			if p and p:IsA("BasePart") then
+				p.Color = boxColor
+			end
 		end
 	end
 	local display = model:FindFirstChild(`BayDisplay{bay}`, true)
