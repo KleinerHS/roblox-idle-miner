@@ -1,5 +1,14 @@
 # Implementation Status
 
+## Version 0.85.0 (2026-12-06) – „Best company in town“ über der Mitte (D-153)
+
+| System | Dateien | Status |
+|---|---|---|
+| Büste (Kopf und Schultern) des besten Spielers auf dem Server schwebt 72 Studs über der Mitte, 9-fach groß, dreht sich langsam | `TopPlayerService.luau` (neu), `PlotMarkerController.luau`, `Bootstrap.server.luau` | TESTING_REQUIRED |
+| Darunter Firmenname und „Best company in town“ | `TopPlayerService.luau` | TESTING_REQUIRED |
+
+Bester = Prestige, dann Mining-Level, dann Geld; nur Spieler mit Firma; Prüfung alle 10 s. Nur Rojo-Build, von Claude nicht im Spiel getestet.
+
 ## Version 0.84.5 (2026-12-06) – „SELL“ über der Mitte (D-152)
 
 | System | Dateien | Status |

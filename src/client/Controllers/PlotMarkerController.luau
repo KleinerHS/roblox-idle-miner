@@ -3,11 +3,13 @@
 --   * „YOUR PLOT ▼“ über dem eigenen Plot (D-151), damit man ihn immer wiederfindet
 --   * „SELL ▼“ über der Map-Mitte (D-152), vom Plot aus sichtbar; verschwindet, sobald man der
 --     Mitte näher als SELL_HIDE_DISTANCE kommt
+--   * dreht die Büste des besten Spielers über der Mitte langsam (D-153, TopPlayerService)
 -- Eigene Anker im Workspace (nicht im Plot-Modell, StreamingEnabled), durch Wände sichtbar
 -- (AlwaysOnTop), in der Mine ausgeblendet.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local LayoutConfig = require(Shared.Config.LayoutConfig)
@@ -22,6 +24,9 @@ local HEIGHT_ABOVE_WALLS = 34
 -- SELL schwebt so hoch über der Mitte und verschwindet innerhalb dieses Abstands (Studs, waagerecht)
 local SELL_HEIGHT = 110
 local SELL_HIDE_DISTANCE = 320
+-- Büste: Umdrehungen pro Sekunde und Schweben (Studs)
+local BUST_SPIN = 0.08
+local BUST_BOB = 1.5
 local GOLD = Color3.fromRGB(255, 205, 60)
 local GREEN = Color3.fromRGB(90, 230, 110)
 local STROKE = Color3.fromRGB(30, 34, 42)
@@ -128,7 +133,25 @@ function PlotMarkerController.Init()
 	sellAnchor = makeSign("SellMarker", Strings.PlotMarker.Sell, GREEN)
 end
 
+-- Büste des besten Spielers: Ausgangslage merken, lokal drehen und schweben lassen
+local bustBase: { [Model]: CFrame } = {}
+local function spinBust()
+	local display = workspace:FindFirstChild("TopPlayerDisplay")
+	local bust = display and display:FindFirstChild("Bust")
+	if not bust or not bust:IsA("Model") then
+		return
+	end
+	local base = bustBase[bust]
+	if not base then
+		base = bust:GetPivot()
+		bustBase = { [bust] = base }
+	end
+	local t = os.clock()
+	bust:PivotTo(base * CFrame.new(0, math.sin(t * 1.2) * BUST_BOB, 0) * CFrame.Angles(0, t * BUST_SPIN * math.pi * 2, 0))
+end
+
 function PlotMarkerController.Start()
+	RunService.RenderStepped:Connect(spinBust)
 	PlotController.Assigned:Connect(update)
 	update()
 	task.spawn(function()

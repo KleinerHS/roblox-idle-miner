@@ -1,5 +1,14 @@
 # Decision Log
 
+## D-153 – „Best company in town“ über der Mitte
+
+**Source:** Felix, 2026-12-06 („in der Mitte muss auch in der Luft der Kopf und die Schultern des besten Spielers fliegen, darunter steht dann der Name der Company … best company in town“)
+**Decision:**
+- Über der Map-Mitte schwebt eine große Büste (Kopf, Oberkörper, Oberarme, passende Accessoires) des besten Spielers auf diesem Server. Sie ist 9-fach groß, 72 Studs hoch, dreht sich langsam und wippt leicht. Darunter (50 Studs hoch) stehen der Firmenname und in Gold „Best company in town“.
+- „Bester“ (Annahme, von Felix nicht festgelegt): höchste Prestige-Zahl, dann höchstes Mining-Level, dann meistes Geld. Es zählen nur Spieler mit eingerichteter Firma. Geprüft wird alle 10 s und beim Verlassen des Besten.
+- Die Büste kommt vom aktuellen Avatar im Spiel. Ohne Spieler mit Firma bleibt der Platz leer.
+**Status:** TESTING_REQUIRED
+
 ## D-152 – „SELL“ über der Mitte
 
 **Source:** Felix, 2026-12-06 („außerdem muss über der Mitte auch noch mal zusätzlich ‚sell‘ stehen, damit man es vom Plot aus sieht; wenn man näher in die Mitte kommt, soll es verschwinden“)
