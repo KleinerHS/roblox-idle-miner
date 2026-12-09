@@ -1,7 +1,7 @@
 --!strict
 -- Automatisches Beladen am Verladeturm (docs/07 §9–12, D-008, D-009, D-025).
 -- Seit Phase 18b (D-052) gibt es einen Verladerüssel über der Durchfahr-Verladestraße.
--- Steht ein eigenes Fahrzeug still unter dem Rüssel, speist der Turm direkt aus dem
+-- Ist ein eigenes Fahrzeug unter dem Rüssel (auch in Fahrt, D-157), speist der Turm direkt aus dem
 -- Firmenlager in die Ladefläche: alles Verkaufbare, wertvollstes Material zuerst, bis das
 -- Fahrzeug voll ist. Keine Bedienung nötig (D-025: manuelles Beladen entfällt).
 -- D-030 (Felix): Geladen wird nur, wenn der Spieler im Fahrzeug sitzt (ein nur geparktes
@@ -37,11 +37,6 @@ local ALIGN_ALONG = 6
 local ALIGN_SIDE = 5
 -- Rüssel endet so weit über der Ladung bzw. der leeren Ladefläche
 local SPOUT_CLEARANCE = 0.6
--- Fahrzeug gilt als "steht", wenn es langsamer ist als das (studs/s)
--- D-156 (Felix 2026-12-09: „lädt auch, wenn man sich bewegt“): wieder 2 wie vor D-149 (dort 4) und
--- zusätzlich so lange ununterbrochen stehen, bevor geladen wird
-local STANDSTILL_SPEED = 2
-local STANDSTILL_SECONDS = 0.3
 -- Ein- und Ausfahren des Rüssels (Sekunden)
 local CHUTE_TWEEN = 0.35
 
@@ -110,30 +105,14 @@ local function alongTolerance(bed: BasePart): number
 	return math.max(ALIGN_ALONG, bed.Size.Z / 2 - 4)
 end
 
--- Eigenes Fahrzeug, das still unter dem Rüssel steht; dazu die Ladefläche darunter und ihre
+-- Eigenes Fahrzeug unter dem Rüssel (auch in Fahrt, D-157); dazu die Ladefläche darunter und ihre
 -- Nummer (Lastzug: Anhänger in Fahrtrichtung) und Anzahl
--- [Fahrzeugmodell] = os.clock(), seit dem es ununterbrochen steht
-local stillSince: { [Model]: number } = setmetatable({}, { __mode = "k" }) :: any
-
-local function isStill(model: Model, chassis: BasePart): boolean
-	local now = os.clock()
-	if chassis.AssemblyLinearVelocity.Magnitude >= STANDSTILL_SPEED then
-		stillSince[model] = nil
-		return false
-	end
-	local since = stillSince[model]
-	if not since then
-		stillSince[model] = now
-		return false
-	end
-	return now - since >= STANDSTILL_SECONDS
-end
-
 local function vehicleUnder(player: Player, data: Types.PlayerData, point: BasePart): (string?, Model?, BasePart?, number, number)
 	for id in data.Vehicles.Owned do
 		local model = VehicleService.GetModel(player, id)
 		local chassis = model and model.PrimaryPart
-		if model and chassis and isStill(model, chassis) then
+		-- D-157 (Felix 2026-12-09): auch während der Fahrt beladen, Stehenbleiben nicht nötig
+		if model and chassis then
 			local fills = VehicleService.GetCargoFills(player, id)
 			local best, bestIndex, bestDist = nil, 0, math.huge
 			for k, bed in fills do
@@ -257,7 +236,7 @@ local function tickPlayer(player: Player)
 		local def = record and Vehicles.Get(record.Type)
 		-- freundliche, schwebende Schrift (Felix 2026-10-13): normale Groß-/Kleinschreibung
 		local title = if def then `Loading · {def.DisplayName}` else "Loading"
-		local value = "Drive under the chute & stop"
+		local value = "Drive under the chute"
 		if record and def then
 			local fill = `{NumberFormat.withSeparators(sum(record.Cargo))} / {NumberFormat.withSeparators(def.Capacity)}`
 			value = if new.state == "Full" then `Full · {fill}`

@@ -1,11 +1,17 @@
 # Decision Log
 
+## D-157 – Beladen auch während der Fahrt
+
+**Source:** Felix, 2026-12-09 (zu D-156: „nein, er soll auch bei der Fahrt beladen, man soll nicht stehen bleiben müssen“)
+**Decision:** Der Verladeturm lädt ohne Stillstand, sobald die Ladefläche im Feld unter dem Rüssel ist (Toleranz aus D-149). Die Geschwindigkeitsprüfung entfällt ganz; D-156 ist damit zurückgenommen. Die Anzeige vor dem Rüssel lautet „Drive under the chute“. Weiterhin gilt: nur mit Fahrer am Steuer.
+**Status:** TESTING_REQUIRED
+
 ## D-156 – Fix: Verladeturm lädt beim Fahren
 
 **Source:** Felix, 2026-12-09 („Beladeturm lädt auch, wenn man sich bewegt“)
 **Ursache:** Mit D-149 galt ein Fahrzeug schon unter 4 Studs/s als stehend, bei einer Prüfung alle 0,2 s. Langsames Rollen durch das (größere) Ladefeld zählte damit als Stehen.
 **Decision:** Stehend = unter 2 Studs/s (wie vor D-149), und das 0,3 s ohne Unterbrechung. Bewegt sich das Fahrzeug wieder, stoppt das Laden beim nächsten Takt (0,2 s). Größeres Ladefeld und schneller Rüssel aus D-149 bleiben.
-**Status:** TESTING_REQUIRED
+**Status:** Ersetzt durch D-157 (Missverständnis: Felix wollte Laden während der Fahrt)
 
 ## D-155 – Elevator: viele kleine, bezahlbare Stufen
 
