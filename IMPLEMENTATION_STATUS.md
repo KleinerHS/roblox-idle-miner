@@ -1,5 +1,14 @@
 # Implementation Status
 
+## Version 0.85.5 (2026-12-09) – Stärkere Bremsen für alle Fahrzeuge (D-158)
+
+| System | Dateien | Status |
+|---|---|---|
+| Bremskraft aller 20 A-Chassis-Tunes verdoppelt, Bremse greift schneller (BrakeAccel mind. 0,3) | Place: `ServerStorage.Vendor.AChassis.Tunes` (Backup `assets/AChassis.rbxm`) | TESTING_REQUIRED |
+| Anhängerbremse der Lastzüge doppelt so stark | `TrailerBuilder.luau` | TESTING_REQUIRED |
+
+Place in Studio geändert, muss von Felix gespeichert/veröffentlicht werden. Nicht im Spiel getestet.
+
 ## Version 0.85.4 (2026-12-09) – Beladen auch während der Fahrt (D-157, ersetzt D-156)
 
 | System | Dateien | Status |

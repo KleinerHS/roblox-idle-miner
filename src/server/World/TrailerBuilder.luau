@@ -208,7 +208,7 @@ end
 
 -- Anhängerbremse (Felix 2026-10-21: „die Bremsen reagieren gefühlt gar nicht“): 0 = frei,
 -- 1 = Räder voll gebremst. Ohne Bremse schieben die Anhänger die Zugmaschine.
-local BRAKE_TORQUE = 3e4
+local BRAKE_TORQUE = 6e4 -- D-158: doppelt (vorher 3e4)
 function TrailerBuilder.setBrake(trailers: { Model }, strength: number)
 	local torque = BRAKE_TORQUE * math.clamp(strength, 0, 1)
 	for _, m in trailers do

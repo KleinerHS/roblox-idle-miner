@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-158 – Stärkere Bremsen
+
+**Source:** Felix, 2026-12-09 („alle Bremsen stärker machen“)
+**Decision:** Alle Fahrzeuge bremsen doppelt so stark. Die BrakeForce jeder A-Chassis-Abstimmung ist verdoppelt (Autos 4.000–5.400, Lastzüge 24.000 kgf). Die Bremse baut sich schneller auf (BrakeAccel 0,1 → 0,3; Lastzüge bleiben bei 0,4). Die Anhängerräder der Lastzüge bremsen ebenfalls doppelt so stark. Handbremse und Motorbremse sind unverändert.
+**Status:** TESTING_REQUIRED
+
 ## D-157 – Beladen auch während der Fahrt
 
 **Source:** Felix, 2026-12-09 (zu D-156: „nein, er soll auch bei der Fahrt beladen, man soll nicht stehen bleiben müssen“)
