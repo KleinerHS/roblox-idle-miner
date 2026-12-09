@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.85.6 (2026-12-09) – Seen entfernt (D-159)
+
+| System | Dateien | Status |
+|---|---|---|
+| Die drei Seen zwischen den Plots entfernt, dort stehen jetzt Bäume/Wiese | `LayoutConfig.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, von Claude nicht im Spiel getestet.
+
 ## Version 0.85.5 (2026-12-09) – Stärkere Bremsen für alle Fahrzeuge (D-158)
 
 | System | Dateien | Status |

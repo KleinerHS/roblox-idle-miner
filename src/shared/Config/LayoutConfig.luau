@@ -240,7 +240,8 @@ local LayoutConfig = {
 		GroundTile = 2040,
 		GroundTiles = 2,
 		-- Seen in den Lücken zwischen den Plots (Winkel wie PlotAngles)
-		LakeAngles = { 0, 120, 240 },
+		-- D-159 (Felix 2026-12-09: „See auf der Map entfernen“): keine Seen mehr (vorher { 0, 120, 240 })
+		LakeAngles = {} :: { number },
 		LakeRadius = 860,
 		LakeSize = 80,
 		-- Bergkette als Ring um die Map

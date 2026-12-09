@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-159 – Seen entfernt
+
+**Source:** Felix, 2026-12-09 („See auf der Map entfernen“)
+**Decision:** Die drei Seen in den Lücken zwischen den Plots (Winkel 0°, 120°, 240°) sind entfernt (`Environment.LakeAngles` leer). Die Flächen bleiben Wiese, Bäume dürfen dort wachsen. Der kleine Teich im Park in der Mitte bleibt.
+**Status:** TESTING_REQUIRED
+
 ## D-158 – Stärkere Bremsen
 
 **Source:** Felix, 2026-12-09 („alle Bremsen stärker machen“)
