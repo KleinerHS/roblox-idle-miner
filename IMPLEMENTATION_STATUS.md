@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.86.0 (2026-12-09) – Gabelstapler fahrbar (D-161)
+
+| System | Dateien | Status |
+|---|---|---|
+| Alle Gabelstapler auf den Plots (Halle und gekaufte Deko) fahrbar: F zum Einsteigen, WASD, nur Plot-Besitzer, keine Spielfunktion | `ForkliftService.luau` (neu), `ForkliftBuilder.luau` (Tag), `Bootstrap.server.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, von Claude nicht im Spiel getestet.
+
 ## Version 0.85.7 (2026-12-09) – Lagerliste scrollbar (D-160)
 
 | System | Dateien | Status |

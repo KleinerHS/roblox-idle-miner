@@ -1,5 +1,14 @@
 # Decision Log
 
+## D-161 – Gabelstapler fahrbar
+
+**Source:** Felix, 2026-12-09 („man soll den Gabelstapler fahren können, er soll nichts machen müssen, aber man soll ihn fahren können“)
+**Decision:**
+- Jeder Gabelstapler auf einem Plot (zwei in der Halle, der Deko-Stapler vor der Halle) ist fahrbar. Einsteigen mit F über „Drive · Forklift“ am Sitz, wie bei den Autos. Nur der Besitzer des Plots kann einsteigen.
+- Fahren mit WASD bzw. Pfeiltasten: vorwärts bis 16 Studs/s, rückwärts 8. Gelenkt wird nur in Fahrt. Ohne Fahrer bremst er von selbst und bleibt stehen.
+- Keine Spielfunktion (Gabeln heben nicht, kein Transport). Technik: einfache Physik mit unsichtbarer, reibungsfreier Bodenplatte und Constraints, kein A-Chassis. Er bleibt immer aufrecht. Die Bodenplatte stößt an Wände; die Aufbauten gehen durch.
+**Status:** TESTING_REQUIRED
+
 ## D-160 – Lagerliste scrollbar
 
 **Source:** Felix, 2026-12-09 („mach das Inventar vom Lager zum Runterscrollen, momentan zoomt man nur den Charakter raus“)
