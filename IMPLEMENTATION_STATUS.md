@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.85.3 (2026-12-09) – Fix: Verladeturm lädt beim Fahren (D-156)
+
+| System | Dateien | Status |
+|---|---|---|
+| Beladen nur, wenn das Fahrzeug 0,3 s ununterbrochen langsamer als 2 Studs/s ist (D-149 hatte 4 Studs/s ohne Wartezeit) | `LoadingService.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, von Claude nicht im Spiel getestet.
+
 ## Version 0.85.2 (2026-12-09) – Elevator: viele kleine, bezahlbare Stufen (D-155)
 
 | System | Dateien | Status |

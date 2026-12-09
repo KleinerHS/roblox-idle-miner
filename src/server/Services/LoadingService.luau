@@ -38,7 +38,10 @@ local ALIGN_SIDE = 5
 -- Rüssel endet so weit über der Ladung bzw. der leeren Ladefläche
 local SPOUT_CLEARANCE = 0.6
 -- Fahrzeug gilt als "steht", wenn es langsamer ist als das (studs/s)
-local STANDSTILL_SPEED = 4
+-- D-156 (Felix 2026-12-09: „lädt auch, wenn man sich bewegt“): wieder 2 wie vor D-149 (dort 4) und
+-- zusätzlich so lange ununterbrochen stehen, bevor geladen wird
+local STANDSTILL_SPEED = 2
+local STANDSTILL_SECONDS = 0.3
 -- Ein- und Ausfahren des Rüssels (Sekunden)
 local CHUTE_TWEEN = 0.35
 
@@ -109,11 +112,28 @@ end
 
 -- Eigenes Fahrzeug, das still unter dem Rüssel steht; dazu die Ladefläche darunter und ihre
 -- Nummer (Lastzug: Anhänger in Fahrtrichtung) und Anzahl
+-- [Fahrzeugmodell] = os.clock(), seit dem es ununterbrochen steht
+local stillSince: { [Model]: number } = setmetatable({}, { __mode = "k" }) :: any
+
+local function isStill(model: Model, chassis: BasePart): boolean
+	local now = os.clock()
+	if chassis.AssemblyLinearVelocity.Magnitude >= STANDSTILL_SPEED then
+		stillSince[model] = nil
+		return false
+	end
+	local since = stillSince[model]
+	if not since then
+		stillSince[model] = now
+		return false
+	end
+	return now - since >= STANDSTILL_SECONDS
+end
+
 local function vehicleUnder(player: Player, data: Types.PlayerData, point: BasePart): (string?, Model?, BasePart?, number, number)
 	for id in data.Vehicles.Owned do
 		local model = VehicleService.GetModel(player, id)
 		local chassis = model and model.PrimaryPart
-		if model and chassis and chassis.AssemblyLinearVelocity.Magnitude < STANDSTILL_SPEED then
+		if model and chassis and isStill(model, chassis) then
 			local fills = VehicleService.GetCargoFills(player, id)
 			local best, bestIndex, bestDist = nil, 0, math.huge
 			for k, bed in fills do

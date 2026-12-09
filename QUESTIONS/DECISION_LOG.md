@@ -1,5 +1,12 @@
 # Decision Log
 
+## D-156 – Fix: Verladeturm lädt beim Fahren
+
+**Source:** Felix, 2026-12-09 („Beladeturm lädt auch, wenn man sich bewegt“)
+**Ursache:** Mit D-149 galt ein Fahrzeug schon unter 4 Studs/s als stehend, bei einer Prüfung alle 0,2 s. Langsames Rollen durch das (größere) Ladefeld zählte damit als Stehen.
+**Decision:** Stehend = unter 2 Studs/s (wie vor D-149), und das 0,3 s ohne Unterbrechung. Bewegt sich das Fahrzeug wieder, stoppt das Laden beim nächsten Takt (0,2 s). Größeres Ladefeld und schneller Rüssel aus D-149 bleiben.
+**Status:** TESTING_REQUIRED
+
 ## D-155 – Elevator: viele kleine, bezahlbare Stufen
 
 **Source:** Felix, 2026-12-09 („Fahrstuhl billiger machen, 130 Mio ist zu viel, und die Kapazität passt nicht zu dem Ertrag; lös es bitte mit mehr kleinen Upgrades, die man sich aber gut leisten kann“)
