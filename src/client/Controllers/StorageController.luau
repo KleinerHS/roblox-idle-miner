@@ -31,7 +31,9 @@ local player = Players.LocalPlayer
 local gui: ScreenGui
 local capacityLabel: TextLabel
 local capacityFill: Frame
-local list: Frame
+-- maximale Höhe der Lagerliste in Pixeln, darüber wird gescrollt
+local LIST_MAX_HEIGHT = 330
+local list: ScrollingFrame
 local emptyLabel: TextLabel
 local depositButton: Button.Button
 local openedAt: Vector3? = nil
@@ -228,13 +230,25 @@ local function build()
 		Create("UICorner", { CornerRadius = UDim.new(1, 0) }),
 	})
 
-	list = Create("Frame", {
+	-- Scrollbare Liste (D-160, Felix 2026-12-09): wächst bis LIST_MAX_HEIGHT, danach Mausrad/Wischen
+	-- scrollt die Liste statt die Kamera zu zoomen
+	list = Create("ScrollingFrame", {
 		Size = UDim2.new(1, 0, 0, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
+		CanvasSize = UDim2.new(0, 0, 0, 0),
+		AutomaticCanvasSize = Enum.AutomaticSize.Y,
+		ScrollingDirection = Enum.ScrollingDirection.Y,
+		ScrollBarThickness = 6,
+		ScrollBarImageColor3 = UITheme.Colors.TextSecondary,
+		VerticalScrollBarInset = Enum.ScrollBarInset.ScrollBar,
+		BorderSizePixel = 0,
 		BackgroundTransparency = 1,
 		LayoutOrder = 3,
 		Parent = panel,
-	}, { Create("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 6) }) })
+	}, {
+		Create("UIListLayout", { SortOrder = Enum.SortOrder.LayoutOrder, Padding = UDim.new(0, 6) }),
+		Create("UISizeConstraint", { MaxSize = Vector2.new(math.huge, LIST_MAX_HEIGHT) }),
+	})
 	emptyLabel = Create("TextLabel", {
 		Size = UDim2.new(1, 0, 0, 28),
 		BackgroundTransparency = 1,

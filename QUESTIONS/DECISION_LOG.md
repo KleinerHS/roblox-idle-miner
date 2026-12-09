@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-160 – Lagerliste scrollbar
+
+**Source:** Felix, 2026-12-09 („mach das Inventar vom Lager zum Runterscrollen, momentan zoomt man nur den Charakter raus“)
+**Decision:** Die Materialliste im Lagerfenster ist eine Scroll-Liste. Sie wächst bis 330 Pixel Höhe, danach erscheint ein Scrollbalken. Mausrad bzw. Wischen über der Liste scrollt sie, statt die Kamera zu zoomen. Kapazitätsbalken und „Deposit“-Knopf bleiben immer sichtbar.
+**Status:** TESTING_REQUIRED
+
 ## D-159 – Seen entfernt
 
 **Source:** Felix, 2026-12-09 („See auf der Map entfernen“)

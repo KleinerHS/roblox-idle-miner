@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.85.7 (2026-12-09) – Lagerliste scrollbar (D-160)
+
+| System | Dateien | Status |
+|---|---|---|
+| Lagerfenster: Materialliste wird bis 330 px hoch, danach scrollt sie (Mausrad/Wischen, Scrollbalken) statt die Kamera zu zoomen | `StorageController.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, von Claude nicht im Spiel getestet.
+
 ## Version 0.85.6 (2026-12-09) – Seen entfernt (D-159)
 
 | System | Dateien | Status |
