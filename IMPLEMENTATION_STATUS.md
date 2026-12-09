@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.85.2 (2026-12-09) – Elevator: viele kleine, bezahlbare Stufen (D-155)
+
+| System | Dateien | Status |
+|---|---|---|
+| Elevator-Kapazität in 29 statt 10 Stufen: $90 … $32 Mio. (vorher bis $130 Mio.), Endkapazität 2.400 statt 2.200 Erz/Fahrt | `BalanceConfig.luau` | TESTING_REQUIRED |
+
+Werte sind Vorschläge (TODO_BALANCE). Bereits gekaufte Kapazität bleibt; die nächste Stufe ist die erste mit mehr Kapazität. Nur Rojo-Build, von Claude nicht im Spiel getestet.
+
 ## Version 0.85.1 (2026-12-06) – Nach „Spawn“ im Laden direkt im Auto (D-154)
 
 | System | Dateien | Status |

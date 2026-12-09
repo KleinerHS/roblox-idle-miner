@@ -1,5 +1,15 @@
 # Decision Log
 
+## D-155 – Elevator: viele kleine, bezahlbare Stufen
+
+**Source:** Felix, 2026-12-09 („Fahrstuhl billiger machen, 130 Mio ist zu viel, und die Kapazität passt nicht zu dem Ertrag; lös es bitte mit mehr kleinen Upgrades, die man sich aber gut leisten kann“)
+**Decision:**
+- 29 statt 10 Kapazitätsstufen, ungefähr eine alle 3 Level (Orientierung, keine Level-Sperre seit D-111).
+- Kapazität folgt der bisherigen Kurve, aber in kleinen Schritten (+8 bis +17 % je Stufe). Die letzte Stufe hat 2.400 statt 2.200 Erz pro Fahrt, damit auch die letzten Stufen spürbar mehr bringen.
+- Preis je Stufe: ca. 0,3 Minuten Bruttoeinkommen am Anfang bis 3 Minuten am Ende, gemessen am Einkommen auf dem jeweiligen Level (Rechenmodell tools/balancing_20261109). Ergebnis: $90 → $32 Mio. statt $200 → $130 Mio.; alle Stufen zusammen ca. $105 Mio. statt ca. $163 Mio.
+- Gekaufte Kapazität bleibt erhalten; als nächste Stufe gilt die erste mit mehr Kapazität.
+**Status:** TESTING_REQUIRED (Werte TODO_BALANCE)
+
 ## D-154 – Nach „Spawn“ im Laden direkt im Auto
 
 **Source:** Felix, 2026-12-06 („wenn man im Shop ein Auto spawnt, soll man direkt drinnen sitzen“)

@@ -447,19 +447,40 @@ local BalanceConfig = {
 	Elevator = {
 		StartCapacity = 60, -- D-087 Erz pro Fahrt (vorher 100)
 		CycleSeconds = 10, -- Felix (D-021) eine Fahrt alle n Sekunden
-		-- Kapazitätsstufen über die Elevator-App im Laptop (D-087). Seit D-111 ohne Level-Sperre (nur Geld);
-		-- RequiredLevel steht nur noch zur Orientierung hier.
+		-- Kapazitätsstufen über die Elevator-App im Laptop. Seit D-111 ohne Level-Sperre (nur Geld);
+		-- RequiredLevel steht nur zur Orientierung hier. D-155 (Felix 2026-12-09: „130 Mio zu viel, mehr kleine
+		-- Upgrades, die man sich gut leisten kann“): 29 statt 10 Stufen, je ca. 0,3–3 Minuten Bruttoeinkommen
+		-- auf diesem Level (Modell tools/balancing_20261109), Kapazität +8–17 % je Stufe. TODO_BALANCE
 		Upgrades = {
-		{ Capacity = 100, Cost = 200, RequiredLevel = 5 },
-		{ Capacity = 160, Cost = 540, RequiredLevel = 10 },
-		{ Capacity = 240, Cost = 1600, RequiredLevel = 18 },
-		{ Capacity = 350, Cost = 12000, RequiredLevel = 26 },
-		{ Capacity = 500, Cost = 77000, RequiredLevel = 35 },
-		{ Capacity = 700, Cost = 260000, RequiredLevel = 45 },
-		{ Capacity = 900, Cost = 1100000, RequiredLevel = 55 },
-		{ Capacity = 1200, Cost = 6000000, RequiredLevel = 65 },
-		{ Capacity = 1600, Cost = 25000000, RequiredLevel = 75 },
-		{ Capacity = 2200, Cost = 130000000, RequiredLevel = 85 },
+		{ Capacity = 75, Cost = 90, RequiredLevel = 3 },
+		{ Capacity = 110, Cost = 260, RequiredLevel = 6 },
+		{ Capacity = 145, Cost = 590, RequiredLevel = 9 },
+		{ Capacity = 175, Cost = 1000, RequiredLevel = 12 },
+		{ Capacity = 210, Cost = 1900, RequiredLevel = 15 },
+		{ Capacity = 240, Cost = 3400, RequiredLevel = 18 },
+		{ Capacity = 280, Cost = 5800, RequiredLevel = 21 },
+		{ Capacity = 320, Cost = 9500, RequiredLevel = 24 },
+		{ Capacity = 360, Cost = 11000, RequiredLevel = 27 },
+		{ Capacity = 410, Cost = 18000, RequiredLevel = 30 },
+		{ Capacity = 460, Cost = 29000, RequiredLevel = 33 },
+		{ Capacity = 525, Cost = 38000, RequiredLevel = 36 },
+		{ Capacity = 575, Cost = 51000, RequiredLevel = 39 },
+		{ Capacity = 625, Cost = 90000, RequiredLevel = 42 },
+		{ Capacity = 700, Cost = 120000, RequiredLevel = 45 },
+		{ Capacity = 750, Cost = 160000, RequiredLevel = 48 },
+		{ Capacity = 825, Cost = 230000, RequiredLevel = 51 },
+		{ Capacity = 875, Cost = 350000, RequiredLevel = 54 },
+		{ Capacity = 950, Cost = 650000, RequiredLevel = 57 },
+		{ Capacity = 1050, Cost = 830000, RequiredLevel = 60 },
+		{ Capacity = 1150, Cost = 1400000, RequiredLevel = 63 },
+		{ Capacity = 1250, Cost = 1900000, RequiredLevel = 66 },
+		{ Capacity = 1350, Cost = 3500000, RequiredLevel = 69 },
+		{ Capacity = 1450, Cost = 4400000, RequiredLevel = 72 },
+		{ Capacity = 1600, Cost = 8900000, RequiredLevel = 75 },
+		{ Capacity = 1750, Cost = 14000000, RequiredLevel = 78 },
+		{ Capacity = 1950, Cost = 15000000, RequiredLevel = 81 },
+		{ Capacity = 2150, Cost = 21000000, RequiredLevel = 84 },
+		{ Capacity = 2400, Cost = 32000000, RequiredLevel = 87 },
 		},
 	},
 
