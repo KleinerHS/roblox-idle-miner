@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.86.4 (2026-12-10) – Fix: Kopf der Bestenbüste über die Map gezogen (D-165)
+
+| System | Dateien | Status |
+|---|---|---|
+| Büste: nur Oberkörper verankert, Kopf/Arme/Accessoires bleiben an ihren Gelenken | `TopPlayerService.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, von Claude nicht im Spiel getestet.
+
 ## Version 0.86.3 (2026-12-10) – Gabelstapler etwas schneller (D-164)
 
 | System | Dateien | Status |

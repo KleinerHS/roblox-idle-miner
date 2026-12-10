@@ -173,18 +173,25 @@ local function buildBust(player: Player): Model?
 			child:Destroy()
 		end
 	end
+	-- Nur der Oberkörper ist verankert; Kopf, Arme und Accessoires hängen weiter an ihren Gelenken
+	-- (Neck, Shoulder, AccessoryWeld). D-165: Vorher war alles verankert – das frisch erzeugte Modell
+	-- hat außerhalb des Workspace aber noch keine aufgelösten Positionen, der Kopf blieb so tausende
+	-- Studs entfernt stehen und seine Gesichtsoberfläche zog sich als Strich über die Map.
+	local torso = bust:FindFirstChild("UpperTorso") or bust:FindFirstChild("Torso")
+	if not (torso and torso:IsA("BasePart")) then
+		bust:Destroy()
+		return nil
+	end
+	bust.PrimaryPart = torso
 	for _, d in bust:GetDescendants() do
 		if d:IsA("BasePart") then
-			d.Anchored = true
+			d.Anchored = d == torso
+			d.Massless = d ~= torso
 			d.CanCollide = false
 			d.CanQuery = false
 			d.CanTouch = false
 			d.CastShadow = false
 		end
-	end
-	local torso = bust:FindFirstChild("UpperTorso") or bust:FindFirstChild("Torso")
-	if torso and torso:IsA("BasePart") then
-		bust.PrimaryPart = torso
 	end
 	bust:ScaleTo(BUST_SCALE)
 	bust:PivotTo(CFrame.new(center() + Vector3.new(0, BUST_HEIGHT, 0)))

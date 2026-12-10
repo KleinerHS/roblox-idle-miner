@@ -1,5 +1,12 @@
 # Decision Log
 
+## D-165 – Fix: Kopf der Bestenbüste über die Map gezogen
+
+**Source:** Felix, 2026-12-10 (Screenshot: „der Kopf ist über die ganze Map gezogen“)
+**Ursache:** Beim Bauen der Büste (D-153) wurden alle Teile sofort verankert. Das frisch erzeugte Avatar-Modell hat außerhalb des Workspace aber noch keine aufgelösten Gelenkpositionen. In Felix' Play-Sitzung stand der Kopf deshalb bei ca. (-3603, 71, -5338) statt über der Mitte. Seine Gesichtsoberfläche hängt am Hals des Oberkörpers und zog sich als langer Strich dorthin.
+**Decision:** Verankert ist nur noch der Oberkörper. Kopf, Oberarme und Accessoires hängen an ihren Gelenken (Neck, Shoulder, AccessoryWeld) und sitzen dadurch automatisch richtig, auch beim Drehen.
+**Status:** TESTING_REQUIRED
+
 ## D-164 – Gabelstapler etwas schneller
 
 **Source:** Felix, 2026-12-10 („mach den Gabelstapler minimal schneller“)
