@@ -1,5 +1,18 @@
 # Decision Log
 
+## D-168 – Einfache eigene Fahrphysik statt A-Chassis (Schritt a: Autos und LKW)
+
+**Source:** Felix, 2026-12-10 („Fahrphysik viel zu unclean und kompliziert … die Autos brauchen keine besonderen Kleinheiten, sie müssen nur gut funktionieren“; danach „eigenes, ok, ohne Tacho“)
+**Decision:**
+- Fertige Alternativen wurden geprüft und verworfen: StarryDrive kostet Geld und deckt keine Anhänger ab, MotorVehicle ist wieder echte Rad-Physik.
+- Eigenes Skript: Jedes Fahrzeug ist ein unsichtbarer Kollisionsblock. 4 Bodenfühler halten die Höhe und neigen ihn mit der Fahrbahn. Gas, Bremse und Lenkung setzen direkt Geschwindigkeit und Richtung, gerechnet auf dem Client des Fahrers.
+- Räder sind nur Optik. Keine Federung, keine Gänge, kein Tacho.
+- Geparkt ist das Fahrzeug verankert; beim Aussteigen bleibt es sofort stehen.
+- Umschalter `DrivingConfig.SimpleDrive` (false = A-Chassis wie bis 0.86.6).
+- Lastzüge folgen in Schritt b. A-Chassis-Reste werden erst nach erfolgreichem Test entfernt (Schritt c).
+- Fahrwerte (Accel 24, Brake 80, Coast 10, Lenkung 38°→13°) sind TODO_BALANCE.
+**Status:** TESTING_REQUIRED
+
 ## D-167 – Lastzüge im LKW-Laden kaufbar
 
 **Source:** Felix, 2026-12-10 („warum kann man die zwei anderen LKW im LKW-Shop nicht kaufen, wenn sie funktionieren; mach sie bitte rein“)

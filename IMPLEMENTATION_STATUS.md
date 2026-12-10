@@ -1,5 +1,16 @@
 # Implementation Status
 
+## Version 0.87.0 (2026-12-10) – Einfache Fahrphysik für Autos und LKW, Schritt a (D-168)
+
+| System | Dateien | Status |
+|---|---|---|
+| Neue einfache Fahrphysik: unsichtbarer Block, 4 Bodenfühler, direkte Geschwindigkeit und Lenkung; Werte in DrivingConfig, Umschalter `SimpleDrive` | `DrivingConfig.luau` (neu), `SimpleDriveController.luau` (neu), `VehicleModelBuilder.luau` (buildSimple), `VehicleService.luau` | TESTING_REQUIRED |
+| Geparkt verankert, beim Einsteigen Physik an den Fahrer; sitzender Fahrer kollidiert mit nichts | `VehicleService.luau` | TESTING_REQUIRED |
+| Radoptik dreht und lenkt (alle Fahrzeuge mit neuer Physik); kein Tacho | `SimpleDriveController.luau`, `DrivingController.luau` | TESTING_REQUIRED |
+| Lastzüge fahren vorerst weiter mit A-Chassis (Schritt b) | – | offen |
+
+Sicherung vorher: Git-Tag `backup/vor-fahrphysik-2026-12-10`, Place-Version 469 („Backup vor neuer Fahrphysik“). Nur Rojo-Build plus Bau-Probe in Studio (Edit), von Claude nicht im Spiel getestet.
+
 ## Version 0.86.6 (2026-12-10) – Lastzüge im LKW-Laden kaufbar (D-167)
 
 | System | Dateien | Status |

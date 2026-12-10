@@ -45,6 +45,7 @@ local CONTROLLER_ORDER = {
 	"QuestController",
 	"PlotMarkerController",
 	"ForkliftController",
+	"SimpleDriveController",
 	"HiddenDriverController",
 	"TradeController",
 	"OfflineController",

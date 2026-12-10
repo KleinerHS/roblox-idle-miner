@@ -705,6 +705,183 @@ function VehicleModelBuilder.buildAChassis(def: Vehicles.VehicleDefinition, cf: 
 	return car
 end
 
+-- Fahrbares Fahrzeug mit einfacher Physik (D-168, DrivingConfig): unsichtbarer Block "Chassis"
+-- (einziges kollidierendes Teil, Unterkante über den Rädern, damit Bordsteine kein Hindernis
+-- sind), Karosserie und Fahrersitz fest angeschweißt, Radoptik an Motor6D (dreht/lenkt nur auf
+-- den Clients, SimpleDriveController). Steuerung über LinearVelocity "Drive" und
+-- AlignOrientation "Align" am Chassis. Geparkt ist der Block verankert (VehicleService).
+-- Nur mit Karosserie-Vorlage (alle Fahrzeuge haben eine); sonst nil.
+function VehicleModelBuilder.buildSimple(def: Vehicles.VehicleDefinition, cf: CFrame): Model?
+	local template = bodyTemplate(def.Id)
+	if not template then
+		return nil
+	end
+	local spec = templateSpec(template)
+	local origin = template:GetPivot()
+	local bbCF, bbSize = template:GetBoundingBox()
+	local bbCenter = origin:PointToObjectSpace(bbCF.Position)
+
+	local car = Instance.new("Model")
+	car.Name = def.Id
+	car:SetAttribute("VehicleType", def.Id)
+	car:SetAttribute("SimpleDrive", true)
+	car.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
+
+	-- Kollisionsblock: knapp unter der Karosserie-Breite/-Länge, Unterkante über der Radmitte
+	local clearance = math.max(0.8, spec.r * 0.8)
+	local height = math.max(1.6, bbSize.Y * 0.55 - clearance)
+	local rideHeight = clearance + height / 2
+	local centerZ = bbCenter.Z
+	local chassis = Instance.new("Part")
+	chassis.Name = "Chassis"
+	chassis.Size = Vector3.new(math.max(2 * spec.track, bbSize.X * 0.85), height, bbSize.Z * 0.92)
+	chassis.CFrame = cf * CFrame.new(0, rideHeight, centerZ)
+	chassis.Transparency = 1
+	chassis.CanCollide = true
+	chassis.CanTouch = false
+	chassis.CanQuery = false
+	chassis.Anchored = true
+	chassis.CustomPhysicalProperties = PhysicalProperties.new(1, 0, 0, 100, 100)
+	chassis:SetAttribute("RideHeight", rideHeight)
+	chassis:SetAttribute("Track", spec.track)
+	-- Achsen relativ zur Blockmitte (−Z = vorne)
+	chassis:SetAttribute("FrontZ", spec.front - centerZ)
+	chassis:SetAttribute("RearZ", spec.rear - centerZ)
+	chassis:SetAttribute("WheelBase", math.max(4, spec.rear - spec.front))
+	chassis:SetAttribute("MaxSpeed", def.MaxSpeed)
+	chassis:SetAttribute("Acceleration", def.Acceleration)
+	chassis.Parent = car
+
+	local function weldTo(p: BasePart)
+		p.Anchored = false
+		p.Massless = true
+		p.CanCollide = false
+		p.CanTouch = false
+		p.CanQuery = false
+		local w = Instance.new("WeldConstraint")
+		w.Part0 = chassis
+		w.Part1 = p
+		w.Parent = p
+	end
+	local function partsOf(inst: Instance): { BasePart }
+		local list: { BasePart } = {}
+		if inst:IsA("BasePart") then
+			table.insert(list, inst)
+		end
+		for _, d in inst:GetDescendants() do
+			if d:IsA("BasePart") then
+				table.insert(list, d)
+			end
+		end
+		return list
+	end
+
+	-- Karosserie
+	local body = Instance.new("Model")
+	body.Name = "Body"
+	body.Parent = car
+	local tBody = template:FindFirstChild("Body")
+	if tBody then
+		for _, child in tBody:GetChildren() do
+			local placed = placeFromTemplate(template, child, cf, body, true)
+			for _, p in partsOf(placed) do
+				weldTo(p)
+			end
+		end
+	end
+	local fill = template:FindFirstChild("CargoFill")
+	if fill then
+		local c = placeFromTemplate(template, fill, cf, body, true) :: BasePart
+		c.Transparency = 1
+		weldTo(c)
+	end
+
+	-- Radoptik: je Rad eine unsichtbare Nabe in der Radmitte (Achse = lokal X) an einem Motor6D
+	local wheels = Instance.new("Model")
+	wheels.Name = "Wheels"
+	wheels.Parent = car
+	for _, visual in template:GetChildren() do
+		if not (visual:IsA("Model") and visual.Name:match("^Wheel") and #visual:GetChildren() > 0) then
+			continue
+		end
+		local center = origin:PointToObjectSpace(visual:GetBoundingBox().Position)
+		local hubCF = cf * CFrame.new(center)
+		local hub = Instance.new("Part")
+		hub.Name = `{visual.Name}Hub`
+		hub.Size = Vector3.new(0.4, 0.4, 0.4)
+		hub.Transparency = 1
+		hub.CFrame = hubCF
+		hub.Anchored = false
+		hub.Massless = true
+		hub.CanCollide = false
+		hub.CanTouch = false
+		hub.CanQuery = false
+		hub.Parent = wheels
+		local placed = placeFromTemplate(template, visual, cf, wheels, true)
+		for _, p in partsOf(placed) do
+			p.Anchored = false
+			p.Massless = true
+			p.CanCollide = false
+			p.CanQuery = false
+			local w = Instance.new("WeldConstraint")
+			w.Part0 = hub
+			w.Part1 = p
+			w.Parent = p
+		end
+		local radius = visual:GetAttribute("Radius")
+		local motor = Instance.new("Motor6D")
+		motor.Name = visual.Name
+		motor.Part0 = chassis
+		motor.Part1 = hub
+		motor.C0 = chassis.CFrame:ToObjectSpace(hubCF)
+		motor.C1 = CFrame.identity
+		motor:SetAttribute("Radius", if typeof(radius) == "number" then radius else spec.r)
+		-- vorne (−Z) lenkt mit; mittlere Achsen hinter der Mitte nicht
+		motor:SetAttribute("Steers", center.Z < (spec.front + spec.rear) / 2 - 1)
+		motor.Parent = chassis
+	end
+
+	-- Fahrersitz an der Vorlage-Position (Blickrichtung = Fahrtrichtung), unsichtbar
+	local marker = template:FindFirstChild("SeatMarker")
+	local seatCF = if marker and marker:IsA("BasePart") then cf * origin:ToObjectSpace(marker.CFrame) else cf * CFrame.new(-1.5, spec.r + 1.5, -2)
+	local seat = Instance.new("VehicleSeat")
+	seat.Name = "DriveSeat"
+	seat.Size = Vector3.new(2, 0.4, 2)
+	seat.CFrame = seatCF
+	seat.Transparency = 1
+	seat.HeadsUpDisplay = false
+	seat.MaxSpeed = 0
+	seat.Torque = 0
+	seat.Parent = car
+	weldTo(seat)
+
+	-- Antrieb und Ausrichtung (Werte setzt der Client des Fahrers)
+	local attach = Instance.new("Attachment")
+	attach.Name = "DriveAttachment"
+	attach.Parent = chassis
+	local drive = Instance.new("LinearVelocity")
+	drive.Name = "Drive"
+	drive.Attachment0 = attach
+	drive.RelativeTo = Enum.ActuatorRelativeTo.World
+	drive.VelocityConstraintMode = Enum.VelocityConstraintMode.Vector
+	drive.VectorVelocity = Vector3.zero
+	drive.MaxForce = math.huge
+	drive.Parent = chassis
+	local align = Instance.new("AlignOrientation")
+	align.Name = "Align"
+	align.Mode = Enum.OrientationAlignmentMode.OneAttachment
+	align.Attachment0 = attach
+	align.CFrame = chassis.CFrame.Rotation
+	align.RigidityEnabled = false
+	align.Responsiveness = 30
+	align.MaxTorque = math.huge
+	align.MaxAngularVelocity = math.huge
+	align.Parent = chassis
+
+	car.PrimaryPart = chassis
+	return car
+end
+
 -- Zusatzachsen der Lastzug-Zugmaschinen (Felix 2026-10-21: „nur die vordersten und hintersten
 -- Reifen bewegen sich“). A-Chassis kennt nur vier Räder; die Radoptik der mittleren Achsen liegt in
 -- der Vorlage als Models "WheelExtra{i}" (Attribut Radius). Nach dem Start von A-Chassis bekommt

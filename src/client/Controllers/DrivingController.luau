@@ -167,7 +167,9 @@ local function onCharacter(character: Model)
 				model = model.Parent :: Model
 			end
 			if model and model:GetAttribute("OwnerUserId") == player.UserId then
-				if model:FindFirstChild("A-Chassis Tune") then
+				-- A-Chassis bzw. einfache Fahrphysik (D-168, SimpleDriveController) fahren selbst:
+				-- hier nur Ladung und RESET, ohne Tacho (Felix 2026-12-10)
+				if model:FindFirstChild("A-Chassis Tune") or model:GetAttribute("SimpleDrive") then
 					startHudOnly(model)
 				else
 					start(model)

@@ -18,6 +18,7 @@ local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local LayoutConfig = require(Shared.Config.LayoutConfig)
+local DrivingConfig = require(Shared.Config.DrivingConfig)
 local Vehicles = require(Shared.Definitions.Vehicles)
 local CompanyIdentity = require(Shared.Definitions.CompanyIdentity)
 local Types = require(Shared.Types)
@@ -36,6 +37,10 @@ local RemoteService = require(script.Parent.RemoteService)
 local TAG = "VehicleService"
 local GARAGE_STEP = "build_garage"
 local GROUP_VEHICLES = "Vehicles"
+-- Fahrer im Fahrzeug mit einfacher Physik (D-168): kollidiert mit nichts, sonst schleifen die
+-- Beine des sitzenden Charakters über den Boden
+local GROUP_SEATED = "SeatedDrivers"
+local GROUP_PLAYERS = "Players"
 -- Abstand zum Ring für Auswahl-Aktionen (Schutz gegen Remote-Aufrufe von woanders)
 local RING_DISTANCE = 16
 -- Torautomatik: Abstände zur Tormitte, Prüfintervall, Offenhaltezeit
@@ -241,6 +246,68 @@ local function waitReady(player: Player, model: Model)
 	task.wait(0.3)
 end
 
+-- Einfache Fahrphysik (D-168): geparkt ist der Block verankert. Setzt sich der Besitzer ans
+-- Steuer, wird er gelöst und die Physik gehört dem Fahrer (sein Client rechnet, siehe
+-- SimpleDriveController). Steigt er aus, bleibt das Fahrzeug sofort stehen (wieder verankert).
+local seatedParts: { [BasePart]: { group: string, massless: boolean } } = setmetatable({}, { __mode = "k" }) :: any
+
+local function setSeatedCollision(character: Model?, seated: boolean)
+	if not character then
+		return
+	end
+	for _, d in character:GetDescendants() do
+		if d:IsA("BasePart") then
+			if seated then
+				if not seatedParts[d] then
+					seatedParts[d] = { group = d.CollisionGroup, massless = d.Massless }
+				end
+				d.CollisionGroup = GROUP_SEATED
+				d.Massless = true
+			else
+				local old = seatedParts[d]
+				seatedParts[d] = nil
+				d.CollisionGroup = if old then old.group else GROUP_PLAYERS
+				d.Massless = if old then old.massless else false
+			end
+		end
+	end
+end
+
+local function bindSimpleDrive(owner: Player, model: Model)
+	local seat = seatOf(model)
+	local chassis = model.PrimaryPart
+	if not (seat and chassis) then
+		return
+	end
+	local current: Model? = nil
+	seat:GetPropertyChangedSignal("Occupant"):Connect(function()
+		local humanoid = seat.Occupant
+		local character = humanoid and humanoid.Parent
+		local driver = character and Players:GetPlayerFromCharacter(character)
+		if current and current ~= character then
+			setSeatedCollision(current, false)
+			current = nil
+		end
+		if driver == owner and character and character:IsA("Model") then
+			current = character
+			setSeatedCollision(character, true)
+			chassis.Anchored = false
+			pcall(function()
+				chassis:SetNetworkOwner(owner)
+			end)
+		elseif not humanoid then
+			chassis.Anchored = true
+			chassis.AssemblyLinearVelocity = Vector3.zero
+			chassis.AssemblyAngularVelocity = Vector3.zero
+		end
+	end)
+	model.Destroying:Connect(function()
+		if current and current.Parent then
+			setSeatedCollision(current, false)
+		end
+	end)
+end
+
 -- Einsteigen mit F (Felix 2026-10-20), weiter unten definiert
 local addEnterPrompt: (player: Player, model: Model, displayName: string) -> ()
 
@@ -273,10 +340,17 @@ local function spawnAtBay(player: Player, record: Types.VehicleRecord, override:
 		floorCF = bayPart.CFrame * CFrame.new(0, -bayPart.Size.Y / 2, 0)
 	end
 	despawn(player, record.Id)
-	-- Fahrphysik von A-Chassis (D-026); ohne Kit im Place eigener Fallback
+	-- Einfache Fahrphysik (D-168, Umschalter DrivingConfig.SimpleDrive); Lastzüge vorerst weiter
+	-- mit A-Chassis. Sonst Fahrphysik von A-Chassis (D-026); ohne Kit im Place eigener Fallback
+	local model: Model? = nil
+	if DrivingConfig.SimpleDrive and not withTrailers then
+		model = VehicleModelBuilder.buildSimple(def, floorCF + Vector3.new(0, 0.15, 0))
+	end
 	local vendor = ServerStorage:FindFirstChild("Vendor")
 	local kit = vendor and vendor:FindFirstChild("AChassis")
-	local model = if kit then VehicleModelBuilder.buildAChassis(def, floorCF + Vector3.new(0, 0.15, 0), kit) else nil
+	if not model and kit then
+		model = VehicleModelBuilder.buildAChassis(def, floorCF + Vector3.new(0, 0.15, 0), kit)
+	end
 	if not model then
 		warn("[Server][VehicleService] A-Chassis-Kit fehlt (ServerStorage.Vendor.AChassis) – eigener Fallback")
 		model = VehicleModelBuilder.build(def, floorCF + Vector3.new(0, 0.15, 0), true)
@@ -298,8 +372,10 @@ local function spawnAtBay(player: Player, record: Types.VehicleRecord, override:
 	guardSeat(model, player)
 	addEnterPrompt(player, model, def.DisplayName)
 	model.Parent = folder()
-	-- Eigener Fallback: Physik gehört dem Fahrer. A-Chassis setzt den Besitzer selbst.
-	if not model:FindFirstChild("A-Chassis Tune") then
+	if model:GetAttribute("SimpleDrive") then
+		bindSimpleDrive(player, model)
+	elseif not model:FindFirstChild("A-Chassis Tune") then
+		-- Eigener Fallback: Physik gehört dem Fahrer. A-Chassis setzt den Besitzer selbst.
 		local chassis = model.PrimaryPart
 		if chassis then
 			pcall(function()
@@ -681,6 +757,11 @@ function VehicleService.Init()
 	PhysicsService:CollisionGroupSetCollidable(GROUP_VEHICLES, GROUP_VEHICLES, false)
 	PhysicsService:CollisionGroupSetCollidable(GROUP_VEHICLES, "Players", false)
 	PhysicsService:CollisionGroupSetCollidable(GROUP_VEHICLES, "Workers", false)
+	-- Sitzende Fahrer (D-168) kollidieren mit gar nichts (auch mit später angelegten Gruppen,
+	-- siehe Start)
+	pcall(function()
+		PhysicsService:RegisterCollisionGroup(GROUP_SEATED)
+	end)
 
 	RemoteService.OnInvoke("DriveVehicle", drive)
 	RemoteService.OnInvoke("StoreVehicle", store)
@@ -688,6 +769,9 @@ function VehicleService.Init()
 end
 
 function VehicleService.Start()
+	for _, g in PhysicsService:GetRegisteredCollisionGroups() do
+		PhysicsService:CollisionGroupSetCollidable(GROUP_SEATED, g.name, false)
+	end
 	-- Leuchtring: Betreten öffnet die Auswahl (nur eigener Ring)
 	BuildingService.ModelBuilt:Connect(function(player, stepId, model)
 		if stepId == "build_walls" then
