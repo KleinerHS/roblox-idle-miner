@@ -316,7 +316,7 @@ local list: { VehicleDefinition } = {
 		DisplayName = "Tipper Road Train",
 		Dealer = "truck",
 		Tier = 5,
-		Available = false, -- im Autohaus erst nach Fahrtest freigeben (PLANS/ROAD_TRAINS.md); per DevTool GiveVehicle testbar
+		Available = true, -- Felix 2026-12-10 (D-167): im LKW-Laden freigegeben (vorher false bis zum Fahrtest)
 		Style = "Hauler",
 		RequiredLevel = 65, -- Balancing 2026-11-11 (D-087)
 		Price = 20000000, -- Balancing 2026-11-11 (D-087)
@@ -339,7 +339,7 @@ local list: { VehicleDefinition } = {
 		Acceleration = 0.4, -- Balancing 2026-11-11 (D-087)
 		PaintColor = Color3.fromRGB(230, 230, 230),
 		PersistenceClass = "Permanent",
-		Available = false, -- im Autohaus erst nach Fahrtest freigeben (PLANS/ROAD_TRAINS.md); per DevTool GiveVehicle testbar
+		Available = true, -- Felix 2026-12-10 (D-167): im LKW-Laden freigegeben (vorher false bis zum Fahrtest)
 	},
 }
 

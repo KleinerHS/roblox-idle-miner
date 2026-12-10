@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.86.6 (2026-12-10) – Lastzüge im LKW-Laden kaufbar (D-167)
+
+| System | Dateien | Status |
+|---|---|---|
+| Tipper Road Train (Level 65, $20 Mio.) und Grain Road Train (Level 80, $190 Mio.) im LKW-Laden freigegeben | `Vehicles.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, von Claude nicht im Spiel getestet.
+
 ## Version 0.86.5 (2026-12-10) – Fahrer im Auto unsichtbar (D-166)
 
 | System | Dateien | Status |

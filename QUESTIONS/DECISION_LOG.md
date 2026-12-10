@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-167 – Lastzüge im LKW-Laden kaufbar
+
+**Source:** Felix, 2026-12-10 („warum kann man die zwei anderen LKW im LKW-Shop nicht kaufen, wenn sie funktionieren; mach sie bitte rein“)
+**Decision:** Tipper Road Train und Grain Road Train sind im LKW-Laden kaufbar (`Available = true`). Level und Preis bleiben wie bisher: 65 / $20 Mio. und 80 / $190 Mio. Damit ist die offene Freigabe aus PLANS/ROAD_TRAINS.md erledigt.
+**Status:** TESTING_REQUIRED
+
 ## D-166 – Fahrer im Auto unsichtbar
 
 **Source:** Felix, 2026-12-10 (Screenshot, Avatar ragt aus dem Hypercar: „das ist bei vielen Autos; am besten sieht man den Spieler einfach gar nicht, da man ja eh in alle Autos nicht reinschauen kann“)
