@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.86.1 (2026-12-10) – Fix: Gabelstapler nicht fahrbar (D-162)
+
+| System | Dateien | Status |
+|---|---|---|
+| Fahrbar ist nur der eine Gabelstapler in der Lagerhalle; Erkennung über Name + Sitz im Lagergebäude, damit auch der Stapler aus dem Studio-Layout (HallLayout) erkannt wird | `ForkliftService.luau`, `ForkliftBuilder.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, von Claude nicht im Spiel getestet.
+
 ## Version 0.86.0 (2026-12-09) – Gabelstapler fahrbar (D-161)
 
 | System | Dateien | Status |

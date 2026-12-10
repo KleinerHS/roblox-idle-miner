@@ -1,6 +1,8 @@
 --!strict
 -- Fahrbare Gabelstapler (Felix 2026-12-09, D-161: „man soll den Gabelstapler fahren können, er soll
--- nichts machen müssen“). Jeder Gabelstapler mit Tag "Forklift" auf einem Plot wird beim Erscheinen
+-- nichts machen müssen“). D-162: nur der eine Gabelstapler in der Lagerhalle (Gebäude mit
+-- BuildStepId "build_storage", Modell aus HallLayout oder HallTemplates – deshalb Erkennung über
+-- Name + SeatBase statt über einen Tag aus dem ForkliftBuilder). Er wird beim Erscheinen
 -- zu einem einfachen Fahrzeug umgebaut: alle Teile an das Fahrgestell geschweißt, eine unsichtbare,
 -- reibungsfreie Bodenplatte trägt ihn, ein VehicleSeat auf dem Fahrersitz. Gefahren wird über
 -- Constraints (LinearVelocity waagerecht, AngularVelocity um die Hochachse, AlignOrientation hält ihn
@@ -204,18 +206,38 @@ end
 
 function ForkliftService.Init() end
 
--- Gabelstapler kann erst im Deko-Lager (ServerStorage) liegen und später in den Workspace kommen
+-- Der (erste) Gabelstapler im Lagergebäude eines Plots
+local function isHallForklift(inst: Instance): boolean
+	if not (inst:IsA("Model") and string.match(inst.Name, "^Forklift") and inst:FindFirstChild("SeatBase", true)) then
+		return false
+	end
+	local building: Instance? = inst.Parent
+	while building and building ~= workspace and building:GetAttribute("BuildStepId") == nil do
+		building = building.Parent
+	end
+	if not building or building == workspace or building:GetAttribute("BuildStepId") ~= "build_storage" then
+		return false
+	end
+	for _, other in CollectionService:GetTagged(TAG) do
+		if other ~= inst and other:IsDescendantOf(building) then
+			return false
+		end
+	end
+	return true
+end
+
+local function consider(inst: Instance)
+	if not CollectionService:HasTag(inst, TAG) and isHallForklift(inst) then
+		CollectionService:AddTag(inst, TAG)
+	end
+end
+
 local function watch(inst: Instance)
 	if not inst:IsA("Model") then
 		return
 	end
 	local model = inst :: Model
 	task.defer(rig, model)
-	model.AncestryChanged:Connect(function()
-		if not rigs[model] and model:IsDescendantOf(workspace) then
-			task.defer(rig, model)
-		end
-	end)
 end
 
 function ForkliftService.Start()
@@ -227,6 +249,17 @@ function ForkliftService.Start()
 	end)
 	for _, inst in CollectionService:GetTagged(TAG) do
 		watch(inst)
+	end
+	-- Gebäude werden geklont/gebaut und danach in den Plot gesetzt
+	workspace.DescendantAdded:Connect(function(inst)
+		if inst:IsA("Model") and string.match(inst.Name, "^Forklift") then
+			task.defer(consider, inst)
+		end
+	end)
+	for _, inst in workspace:GetDescendants() do
+		if inst:IsA("Model") and string.match(inst.Name, "^Forklift") then
+			consider(inst)
+		end
 	end
 	RunService.Heartbeat:Connect(step)
 end

@@ -8,8 +8,6 @@
 -- build(parent, name, cf, withLoad?): cf = Mitte unter dem Fahrzeug auf Bodenhöhe, Gabeln
 -- zeigen nach -Z. PrimaryPart = "Chassis".
 
-local CollectionService = game:GetService("CollectionService")
-
 local WoodCrate = require(script.Parent.WoodCrate)
 
 local ForkliftBuilder = {}
@@ -176,8 +174,6 @@ function ForkliftBuilder.build(parent: Instance, name: string, cf: CFrame, withL
 	end
 
 	m.PrimaryPart = chassis
-	-- fahrbar machen übernimmt der ForkliftService (D-161)
-	CollectionService:AddTag(m, "Forklift")
 	m.Parent = parent
 	return m
 end

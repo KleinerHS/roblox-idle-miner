@@ -1,5 +1,12 @@
 # Decision Log
 
+## D-162 – Fix: Gabelstapler nicht fahrbar, nur einer
+
+**Source:** Felix, 2026-12-10 („es soll nur den einen Gabelstapler in der Halle geben, und wenn ich zum Gabelstapler laufe, wird nichts angezeigt, und F drücken bringt auch nichts“)
+**Ursache:** D-161 hat nur Stapler erkannt, die der ForkliftBuilder beim Bauen markiert (Tag). Die Lagerhalle kommt aber aus dem von Hand angepassten Studio-Layout (ServerStorage.HallLayout). Dessen Stapler sind Kopien ohne Markierung und wurden nie fahrbar gemacht.
+**Decision:** Fahrbar ist nur noch der eine Gabelstapler im Lagergebäude (BuildStepId build_storage), erkannt über den Namen „Forklift…“ und den Sitz, egal ob aus dem Layout oder dem Code-Bau. Der Deko-Stapler vor der Halle bleibt reine Deko. Der ForkliftBuilder markiert nichts mehr.
+**Status:** TESTING_REQUIRED
+
 ## D-161 – Gabelstapler fahrbar
 
 **Source:** Felix, 2026-12-09 („man soll den Gabelstapler fahren können, er soll nichts machen müssen, aber man soll ihn fahren können“)
