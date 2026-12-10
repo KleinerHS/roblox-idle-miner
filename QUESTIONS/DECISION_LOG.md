@@ -1,5 +1,18 @@
 # Decision Log
 
+## D-169 – Lastzüge: einfache Physik, Anhänger folgen rechnerisch (D-168 Schritt b)
+
+**Source:** Felix, 2026-12-10 („fühlt sich schon viel besser an … beim Road Train sind die Anhänger leicht versetzt, außerdem rutscht der LKW gerne weg und bricht aus, wenn man zu schnell in eine Kurve fährt; er soll mehr am Boden kleben“)
+**Ursachen:**
+- Versatz: Die Königszapfen in den Anhänger-Vorlagen sitzen bis 0,75 Studs neben der Mitte, und die Kugelgelenke hatten Spiel.
+- Ausbrechen: Die Zugmaschine fuhr noch mit A-Chassis (echte Reifenhaftung) und wurde von den schweren Anhängern geschoben.
+**Decision:**
+- Die Zugmaschine fährt mit der einfachen Physik; es gibt kein seitliches Rutschen.
+- Anhänger sind Blöcke ohne Kollision. Der Client des Fahrers setzt sie jeden Schritt: Zapfen genau auf die Kupplung (auf der Mittellinie), Achse nachgezogen wie bei einem echten Anhänger, Höhe über einen Bodenfühler. Der Knickwinkel ist höchstens 75°.
+- Geparkt ist alles verankert.
+- Rückfall: `DrivingConfig.SimpleDrive = false`.
+**Status:** TESTING_REQUIRED
+
 ## D-168 – Einfache eigene Fahrphysik statt A-Chassis (Schritt a: Autos und LKW)
 
 **Source:** Felix, 2026-12-10 („Fahrphysik viel zu unclean und kompliziert … die Autos brauchen keine besonderen Kleinheiten, sie müssen nur gut funktionieren“; danach „eigenes, ok, ohne Tacho“)

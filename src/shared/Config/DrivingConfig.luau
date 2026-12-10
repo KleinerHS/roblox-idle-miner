@@ -11,7 +11,7 @@
 
 local DrivingConfig = {
 	-- Umschalter: true = neue einfache Physik, false = wieder A-Chassis wie bis 0.86.6.
-	-- Lastzüge (mit Anhängern) fahren vorerst weiter mit A-Chassis (Schritt b, D-168).
+	-- Gilt seit D-169 auch für Lastzüge (Anhänger folgen rechnerisch, SimpleDriveController).
 	SimpleDrive = true,
 
 	-- Beschleunigung in Studs/s² bei Vehicles.Acceleration = 1

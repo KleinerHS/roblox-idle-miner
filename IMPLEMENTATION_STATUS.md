@@ -1,5 +1,14 @@
 # Implementation Status
 
+## Version 0.87.1 (2026-12-10) – Lastzüge auf einfacher Fahrphysik, Anhänger folgen rechnerisch (D-169)
+
+| System | Dateien | Status |
+|---|---|---|
+| Zugmaschinen der Lastzüge mit der einfachen Physik (kein Wegrutschen/Ausbrechen mehr) | `VehicleService.luau`, `VehicleModelBuilder.luau` | TESTING_REQUIRED |
+| Anhänger ohne Gelenk-/Radphysik: Zapfen exakt auf der Kupplung (Mitte), Achse wird nachgezogen, Höhe aus Bodenfühler, Knickwinkel max. 75°; ohne Kollision | `TrailerBuilder.luau` (buildSimple), `SimpleDriveController.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build plus Bau-Probe in Studio (Edit), von Claude nicht im Spiel getestet.
+
 ## Version 0.87.0 (2026-12-10) – Einfache Fahrphysik für Autos und LKW, Schritt a (D-168)
 
 | System | Dateien | Status |

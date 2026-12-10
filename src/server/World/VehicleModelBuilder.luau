@@ -748,6 +748,8 @@ function VehicleModelBuilder.buildSimple(def: Vehicles.VehicleDefinition, cf: CF
 	chassis:SetAttribute("FrontZ", spec.front - centerZ)
 	chassis:SetAttribute("RearZ", spec.rear - centerZ)
 	chassis:SetAttribute("WheelBase", math.max(4, spec.rear - spec.front))
+	-- Chassis → Vorlagen-Rahmen (Boden unter der Achsmitte); daran hängen die Anhänger-Kupplungen
+	chassis:SetAttribute("ToFrame", CFrame.new(0, -rideHeight, -centerZ))
 	chassis:SetAttribute("MaxSpeed", def.MaxSpeed)
 	chassis:SetAttribute("Acceleration", def.Acceleration)
 	chassis.Parent = car

@@ -273,11 +273,31 @@ local function setSeatedCollision(character: Model?, seated: boolean)
 	end
 end
 
-local function bindSimpleDrive(owner: Player, model: Model)
+local function bindSimpleDrive(owner: Player, model: Model, trailerList: { Model })
 	local seat = seatOf(model)
 	local chassis = model.PrimaryPart
 	if not (seat and chassis) then
 		return
+	end
+	-- Zugmaschine und Anhänger zusammen lösen bzw. verankern
+	local function setParked(parked: boolean)
+		local roots = { chassis }
+		for _, t in trailerList do
+			if t.PrimaryPart then
+				table.insert(roots, t.PrimaryPart)
+			end
+		end
+		for _, root in roots do
+			root.Anchored = parked
+			if parked then
+				root.AssemblyLinearVelocity = Vector3.zero
+				root.AssemblyAngularVelocity = Vector3.zero
+			else
+				pcall(function()
+					root:SetNetworkOwner(owner)
+				end)
+			end
+		end
 	end
 	local current: Model? = nil
 	seat:GetPropertyChangedSignal("Occupant"):Connect(function()
@@ -291,14 +311,9 @@ local function bindSimpleDrive(owner: Player, model: Model)
 		if driver == owner and character and character:IsA("Model") then
 			current = character
 			setSeatedCollision(character, true)
-			chassis.Anchored = false
-			pcall(function()
-				chassis:SetNetworkOwner(owner)
-			end)
+			setParked(false)
 		elseif not humanoid then
-			chassis.Anchored = true
-			chassis.AssemblyLinearVelocity = Vector3.zero
-			chassis.AssemblyAngularVelocity = Vector3.zero
+			setParked(true)
 		end
 	end)
 	model.Destroying:Connect(function()
@@ -340,10 +355,10 @@ local function spawnAtBay(player: Player, record: Types.VehicleRecord, override:
 		floorCF = bayPart.CFrame * CFrame.new(0, -bayPart.Size.Y / 2, 0)
 	end
 	despawn(player, record.Id)
-	-- Einfache Fahrphysik (D-168, Umschalter DrivingConfig.SimpleDrive); Lastzüge vorerst weiter
-	-- mit A-Chassis. Sonst Fahrphysik von A-Chassis (D-026); ohne Kit im Place eigener Fallback
+	-- Einfache Fahrphysik (D-168, Umschalter DrivingConfig.SimpleDrive), auch für Lastzüge.
+	-- Sonst Fahrphysik von A-Chassis (D-026); ohne Kit im Place eigener Fallback
 	local model: Model? = nil
-	if DrivingConfig.SimpleDrive and not withTrailers then
+	if DrivingConfig.SimpleDrive then
 		model = VehicleModelBuilder.buildSimple(def, floorCF + Vector3.new(0, 0.15, 0))
 	end
 	local vendor = ServerStorage:FindFirstChild("Vendor")
@@ -372,8 +387,12 @@ local function spawnAtBay(player: Player, record: Types.VehicleRecord, override:
 	guardSeat(model, player)
 	addEnterPrompt(player, model, def.DisplayName)
 	model.Parent = folder()
-	if model:GetAttribute("SimpleDrive") then
-		bindSimpleDrive(player, model)
+	local simple = model:GetAttribute("SimpleDrive") == true
+	if simple then
+		-- Anbinden weiter unten (Lastzug: zusammen mit den Anhängern)
+		if not withTrailers then
+			bindSimpleDrive(player, model, {})
+		end
 	elseif not model:FindFirstChild("A-Chassis Tune") then
 		-- Eigener Fallback: Physik gehört dem Fahrer. A-Chassis setzt den Besitzer selbst.
 		local chassis = model.PrimaryPart
@@ -385,8 +404,12 @@ local function spawnAtBay(player: Player, record: Types.VehicleRecord, override:
 	end
 	spawned[player] = spawned[player] or {}
 	spawned[player][record.Id] = model
-	-- Zusatzachsen (mittlere Räder der Lastzug-Zugmaschinen) nach dem Start von A-Chassis
+	-- Zusatzachsen (mittlere Räder der Lastzug-Zugmaschinen) nach dem Start von A-Chassis; die
+	-- einfache Physik hat ihre Radoptik schon (VehicleModelBuilder.buildSimple)
 	task.spawn(function()
+		if simple then
+			return
+		end
 		local body = model:FindFirstChild("Body")
 		local t0 = os.clock()
 		while model.Parent and body and not body:FindFirstChild("#Weight") and os.clock() - t0 < 5 do
@@ -396,7 +419,18 @@ local function spawnAtBay(player: Player, record: Types.VehicleRecord, override:
 			VehicleModelBuilder.attachExtraWheels(model)
 		end
 	end)
-	if withTrailers then
+	if withTrailers and simple then
+		-- Anhänger folgen rechnerisch der Kupplung (D-168 Schritt b)
+		local list = TrailerBuilder.buildSimple(def.Id, floorCF + Vector3.new(0, 0.15, 0), folder(), model.Name)
+		for _, t in list do
+			t:SetAttribute("VehicleId", record.Id)
+			t:SetAttribute("OwnerUserId", player.UserId)
+			setGroup(t)
+		end
+		trailers[player] = trailers[player] or {}
+		trailers[player][record.Id] = list
+		bindSimpleDrive(player, model, list)
+	elseif withTrailers then
 		local root = seatOf(model) or model.PrimaryPart
 		if root then
 			local rootAtBuild = root.CFrame

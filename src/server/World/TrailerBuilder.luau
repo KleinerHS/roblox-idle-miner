@@ -185,6 +185,160 @@ function TrailerBuilder.build(defId: string, cf: CFrame, tractorRoot: BasePart, 
 	return built
 end
 
+-- Anhänger für die einfache Fahrphysik (D-168 Schritt b, Felix 2026-12-10: „die Anhänger sind
+-- leicht versetzt … der LKW bricht in Kurven aus“). Keine Gelenk- und Radphysik mehr: jeder
+-- Anhänger ist ein Block ohne Kollision, den der Client des Fahrers jeden Schritt rechnerisch
+-- hinter die Kupplung des vorderen Fahrzeugs setzt (AlignPosition/AlignOrientation "Follow").
+-- Der Königszapfen sitzt dabei immer genau auf der Fahrzeugmitte (vorher in den Vorlagen bis
+-- 0,75 Studs seitlich versetzt). Geparkt verankert (VehicleService).
+-- Attribute am "Chassis" (Vorlagen-Rahmen = Boden unter der Zugmaschine beim Bau):
+--   ToFrame (CFrame: Chassis → Vorlagen-Rahmen), KingpinT/AxleT (Vector3 im Vorlagen-Rahmen),
+--   CoupleTo (Index des vorderen Fahrzeugs, 0 = Zugmaschine)
+function TrailerBuilder.buildSimple(defId: string, cf: CFrame, parent: Instance, namePrefix: string): { Model }
+	local folder = templates(defId)
+	if not folder then
+		return {}
+	end
+	local list = folder:GetChildren()
+	table.sort(list, function(a, b)
+		return (tonumber(a.Name) or 0) < (tonumber(b.Name) or 0)
+	end)
+	local built: { Model } = {}
+	for _, t in list do
+		local chassisT = t:FindFirstChild("Chassis")
+		local king = t:FindFirstChild("Kingpin")
+		if not (t:IsA("Model") and chassisT and chassisT:IsA("BasePart") and king and king:IsA("BasePart")) then
+			continue
+		end
+		local index = tonumber(t.Name) or (#built + 1)
+		local origin = t:GetPivot()
+		local model = Instance.new("Model")
+		model.Name = `{namePrefix}_Trailer{index}`
+		model:SetAttribute("TrailerIndex", index)
+		model:SetAttribute("SimpleDrive", true)
+		model.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
+
+		local function place(inst: Instance): Instance
+			local c = inst:Clone()
+			if c:IsA("BasePart") then
+				c.CFrame = cf * origin:ToObjectSpace(c.CFrame)
+			end
+			for _, d in c:GetDescendants() do
+				if d:IsA("BasePart") then
+					d.CFrame = cf * origin:ToObjectSpace(d.CFrame)
+				end
+			end
+			c.Parent = model
+			return c
+		end
+		local chassis = place(chassisT) :: BasePart
+		chassis.Name = "Chassis"
+		chassis.Anchored = true
+		chassis.Transparency = 1
+		chassis.CanCollide = false
+		chassis.CanTouch = false
+		chassis.CanQuery = false
+		chassis.Massless = false
+		chassis.CustomPhysicalProperties = PhysicalProperties.new(CHASSIS_DENSITY, 0, 0)
+		model.PrimaryPart = chassis
+
+		local function attach(p: BasePart, to: BasePart)
+			p.Anchored = false
+			p.Massless = true
+			p.CanCollide = false
+			p.CanTouch = false
+			p.CanQuery = false
+			weld(to, p)
+		end
+		local body = t:FindFirstChild("Body")
+		if body then
+			local b = place(body)
+			for _, d in b:GetDescendants() do
+				if d:IsA("BasePart") then
+					attach(d, chassis)
+				end
+			end
+		end
+		local fill = t:FindFirstChild("CargoFill")
+		if fill and fill:IsA("BasePart") then
+			local f = place(fill) :: BasePart
+			f.Transparency = 1
+			attach(f, chassis)
+		end
+
+		-- Radoptik an Naben (Motor6D, dreht auf den Clients); Mitte der Achsen für die Führung
+		local axleSum, axleCount = Vector3.zero, 0
+		local count = t:GetAttribute("TireCount")
+		for i = 1, (if typeof(count) == "number" then count else 0) do
+			local tireT = t:FindFirstChild(`Tire{i}`)
+			if not (tireT and tireT:IsA("BasePart")) then
+				continue
+			end
+			local local_ = origin:PointToObjectSpace(tireT.Position)
+			axleSum += local_
+			axleCount += 1
+			local hubCF = cf * CFrame.new(local_)
+			local hub = Instance.new("Part")
+			hub.Name = `Wheel{i}Hub`
+			hub.Size = Vector3.new(0.4, 0.4, 0.4)
+			hub.Transparency = 1
+			hub.CFrame = hubCF
+			hub.Massless = true
+			hub.CanCollide = false
+			hub.CanTouch = false
+			hub.CanQuery = false
+			hub.Parent = model
+			local visual = t:FindFirstChild(`Wheel{i}`)
+			if visual then
+				local v = place(visual)
+				for _, d in v:GetDescendants() do
+					if d:IsA("BasePart") then
+						attach(d, hub)
+					end
+				end
+			end
+			local motor = Instance.new("Motor6D")
+			motor.Name = `Wheel{i}`
+			motor.Part0 = chassis
+			motor.Part1 = hub
+			motor.C0 = chassis.CFrame:ToObjectSpace(hubCF)
+			motor:SetAttribute("Radius", tireT.Size.Y / 2)
+			motor:SetAttribute("Steers", false)
+			motor.Parent = chassis
+		end
+
+		local kingT = origin:PointToObjectSpace(king.Position)
+		local axleT = if axleCount > 0 then axleSum / axleCount else Vector3.new(0, 0, kingT.Z + 10)
+		local coupleTo = king:GetAttribute("CoupleTo")
+		chassis:SetAttribute("ToFrame", chassis.CFrame:ToObjectSpace(cf))
+		chassis:SetAttribute("KingpinT", Vector3.new(0, kingT.Y, kingT.Z))
+		chassis:SetAttribute("AxleT", Vector3.new(0, 0, axleT.Z))
+		chassis:SetAttribute("CoupleTo", if typeof(coupleTo) == "number" then coupleTo else index - 1)
+
+		local a = Instance.new("Attachment")
+		a.Name = "FollowAttachment"
+		a.Parent = chassis
+		local pos = Instance.new("AlignPosition")
+		pos.Name = "FollowPosition"
+		pos.Mode = Enum.PositionAlignmentMode.OneAttachment
+		pos.Attachment0 = a
+		pos.Position = chassis.Position
+		pos.RigidityEnabled = true
+		pos.Parent = chassis
+		local ori = Instance.new("AlignOrientation")
+		ori.Name = "FollowOrientation"
+		ori.Mode = Enum.OrientationAlignmentMode.OneAttachment
+		ori.Attachment0 = a
+		ori.CFrame = chassis.CFrame.Rotation
+		ori.RigidityEnabled = true
+		ori.Parent = chassis
+
+		model.Parent = parent
+		table.insert(built, model)
+	end
+	return built
+end
+
 -- Anhänger mit der Zugmaschine mitführen und freigeben. Die Zugmaschine (A-Chassis) richtet sich
 -- beim Start noch aus; deshalb werden die Anhänger um dieselbe Verschiebung nachgezogen, die der
 -- Kupplungspunkt seit dem Bau gemacht hat, und erst dann losgelassen.

@@ -12,6 +12,10 @@
 --          aus Radstand und Tempo (im Stand keine Drehung).
 --        * Aufprall: Geschwindigkeit wird jedes Mal aus der echten Bewegung übernommen, ein
 --          Fahrzeug an der Wand schiebt also nicht weiter.
+--   Lastzüge (Schritt b): jeder Anhänger wird rechnerisch hinter die Kupplung des vorderen
+--   Fahrzeugs gesetzt – Königszapfen genau auf der Kupplung, Achse wird nachgezogen (schneidet
+--   Kurven wie ein echter Anhänger), Höhe/Neigung aus einem Bodenfühler an der Achse. Knickwinkel
+--   höchstens MAX_ARTICULATION. Keine Gelenkphysik, kein Versatz, kein Wegrutschen.
 --   2. Optik für alle Fahrzeuge in der Nähe: Räder drehen sich passend zum Tempo, Vorderräder
 --      lenken ein (Motor6D.Transform, rein lokal).
 
@@ -27,8 +31,22 @@ local SimpleDriveController = {}
 local player = Players.LocalPlayer
 local VISUAL_RANGE = 400
 
+local MAX_ARTICULATION = math.rad(75)
+
+type Trailer = {
+	chassis: BasePart,
+	position: AlignPosition,
+	orientation: AlignOrientation,
+	toFrame: CFrame,
+	kingpin: Vector3,
+	axle: Vector3,
+	coupleTo: number,
+	axleWorld: Vector3?,
+}
+
 type Drive = {
 	model: Model,
+	trailers: { Trailer },
 	seat: VehicleSeat,
 	chassis: BasePart,
 	drive: LinearVelocity,
@@ -64,6 +82,51 @@ end
 local function steerAngle(speed: number, maxSpeed: number): number
 	local t = math.clamp(math.abs(speed) / math.max(1, maxSpeed), 0, 1)
 	return math.rad(Config.SteerSlow + (Config.SteerFast - Config.SteerSlow) * t)
+end
+
+local function frameOf(chassis: BasePart): CFrame
+	local toFrame = chassis:GetAttribute("ToFrame")
+	return chassis.CFrame * (if typeof(toFrame) == "CFrame" then toFrame else CFrame.identity)
+end
+
+local function updateTrailers(d: Drive)
+	local frames: { [number]: CFrame } = { [0] = frameOf(d.chassis) }
+	for index, t in d.trailers do
+		local front = frames[t.coupleTo]
+		if not front or t.chassis.Anchored then
+			frames[index] = t.chassis.CFrame * t.toFrame
+			continue
+		end
+		-- Kupplungspunkt am vorderen Fahrzeug (gleicher Punkt im gemeinsamen Vorlagen-Rahmen)
+		local hitch = front:PointToWorldSpace(t.kingpin)
+		local length = math.max(1, t.axle.Z - t.kingpin.Z)
+		local prevAxle = t.axleWorld or (t.chassis.CFrame * t.toFrame):PointToWorldSpace(t.axle)
+		local toHitch = Vector3.new(hitch.X - prevAxle.X, 0, hitch.Z - prevAxle.Z)
+		local frontLook = Vector3.new(front.LookVector.X, 0, front.LookVector.Z)
+		local dirYaw = if toHitch.Magnitude > 1e-3 then yawOf(toHitch.Unit) else yawOf(frontLook.Unit)
+		-- Knickwinkel begrenzen
+		local frontYaw = yawOf(frontLook.Unit)
+		local rel = (dirYaw - frontYaw + math.pi) % (2 * math.pi) - math.pi
+		dirYaw = frontYaw + math.clamp(rel, -MAX_ARTICULATION, MAX_ARTICULATION)
+		local dir = Vector3.new(-math.sin(dirYaw), 0, -math.cos(dirYaw))
+		-- Achse nachziehen, Bodenhöhe dort messen
+		local axleXZ = Vector3.new(hitch.X, 0, hitch.Z) - dir * length
+		local result = workspace:Raycast(Vector3.new(axleXZ.X, hitch.Y + 6, axleXZ.Z), Vector3.new(0, -30, 0), d.params)
+		local groundY = if result and result.Normal.Y >= Config.MinGroundUp then result.Position.Y else prevAxle.Y
+		local axleWorld = Vector3.new(axleXZ.X, groundY, axleXZ.Z)
+		t.axleWorld = axleWorld
+		-- Lage: Zapfen auf der Kupplung, Achse über dem Boden
+		local w = hitch - axleWorld
+		local flatLen = math.sqrt(w.X * w.X + w.Z * w.Z)
+		local v = t.kingpin - t.axle
+		local pitch = math.atan2(w.Y, flatLen) - math.atan2(v.Y, -v.Z)
+		local rotation = CFrame.Angles(0, dirYaw, 0) * CFrame.Angles(pitch, 0, 0)
+		local frame = CFrame.new(hitch) * rotation * CFrame.new(-t.kingpin)
+		local target = frame * t.toFrame:Inverse()
+		t.position.Position = target.Position
+		t.orientation.CFrame = target.Rotation
+		frames[index] = frame
+	end
 end
 
 local function step(dt: number)
@@ -180,6 +243,9 @@ local function step(dt: number)
 	d.drive.VectorVelocity = target
 	d.align.Responsiveness = Config.AlignResponsiveness
 	d.align.CFrame = CFrame.fromMatrix(Vector3.zero, right, d.up)
+	if #d.trailers > 0 then
+		updateTrailers(d)
+	end
 end
 
 local function stopDriving()
@@ -193,14 +259,47 @@ local function startDriving(model: Model, seat: VehicleSeat)
 	if not (chassis and chassis:IsA("BasePart") and drive and drive:IsA("LinearVelocity") and align and align:IsA("AlignOrientation")) then
 		return
 	end
+	-- Anhänger desselben Lastzugs (liegen neben dem Fahrzeugmodell), nach Index
+	local trailers: { Trailer } = {}
+	local exclude: { Instance } = { model }
+	if player.Character then
+		table.insert(exclude, player.Character)
+	end
+	local folder = model.Parent
+	for _, t in (folder and folder:GetChildren()) or {} do
+		local index = t:GetAttribute("TrailerIndex")
+		if t:IsA("Model") and typeof(index) == "number" and t:GetAttribute("VehicleId") == model:GetAttribute("VehicleId") and t:GetAttribute("OwnerUserId") == player.UserId then
+			local tc = t:FindFirstChild("Chassis")
+			local position = tc and tc:FindFirstChild("FollowPosition")
+			local orientation = tc and tc:FindFirstChild("FollowOrientation")
+			local toFrame = tc and tc:GetAttribute("ToFrame")
+			local kingpin = tc and tc:GetAttribute("KingpinT")
+			local axle = tc and tc:GetAttribute("AxleT")
+			if tc and tc:IsA("BasePart") and position and position:IsA("AlignPosition") and orientation and orientation:IsA("AlignOrientation") and typeof(toFrame) == "CFrame" and typeof(kingpin) == "Vector3" and typeof(axle) == "Vector3" then
+				local coupleTo = tc:GetAttribute("CoupleTo")
+				trailers[index] = {
+					chassis = tc,
+					position = position,
+					orientation = orientation,
+					toFrame = toFrame,
+					kingpin = kingpin,
+					axle = axle,
+					coupleTo = if typeof(coupleTo) == "number" then coupleTo else index - 1,
+					axleWorld = nil,
+				}
+				table.insert(exclude, t)
+			end
+		end
+	end
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = { model, player.Character :: Instance }
+	params.FilterDescendantsInstances = exclude
 	params.CollisionGroup = "Vehicles"
 	params.RespectCanCollide = true
 	params.IgnoreWater = true
 	active = {
 		model = model,
+		trailers = trailers,
 		seat = seat,
 		chassis = chassis,
 		drive = drive,
