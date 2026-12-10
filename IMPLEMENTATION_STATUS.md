@@ -1,5 +1,14 @@
 # Implementation Status
 
+## Version 0.86.2 (2026-12-10) – Gabelstapler: Hecklenkung, drehende Räder, Lenkrad (D-163)
+
+| System | Dateien | Status |
+|---|---|---|
+| Hinterräder lenken ein (bis 35°), alle Räder drehen passend zur Geschwindigkeit, Lenkrad dreht mit | `ForkliftController.luau` (neu), `ForkliftService.luau` (Motor6D), `Bootstrap.client.luau` | TESTING_REQUIRED |
+| Lenkrad sitzt senkrecht auf der Lenksäule, zum Fahrer geneigt (vorher nach vorne gekippt) | `ForkliftService.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, von Claude nicht im Spiel getestet.
+
 ## Version 0.86.1 (2026-12-10) – Fix: Gabelstapler nicht fahrbar (D-162)
 
 | System | Dateien | Status |

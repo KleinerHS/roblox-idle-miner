@@ -88,12 +88,60 @@ local function rig(model: Model)
 	end
 	base.Parent = model
 	seat.Parent = model
+
+	-- Lenkrad sitzt senkrecht auf der Lenksäule, zum Fahrer gekippt (D-163; vorher zeigte es nach vorne)
+	local column = model:FindFirstChild("SteeringColumn", true)
+	local steeringWheel = model:FindFirstChild("SteeringWheel", true)
+	if column and column:IsA("BasePart") and steeringWheel and steeringWheel:IsA("BasePart") then
+		local half = column.Size.Z / 2
+		local a, b = (column.CFrame * CFrame.new(0, 0, half)).Position, (column.CFrame * CFrame.new(0, 0, -half)).Position
+		local top, bottom = if a.Y > b.Y then a else b, if a.Y > b.Y then b else a
+		local axis = (top - bottom).Unit
+		local up = axis:Cross(base.CFrame.RightVector)
+		if up.Magnitude > 0.01 then
+			steeringWheel.CFrame = CFrame.fromMatrix(top + axis * 0.12, axis, up.Unit)
+		end
+	end
+
+	-- Räder (Reifen + Felge, Nabe, Muttern) und Lenkrad hängen an Motor6D, damit der Client sie drehen
+	-- und die Hinterräder einlenken kann (ForkliftController); alles andere fest an der Bodenplatte
+	local function wheelGroup(name: string): string?
+		return string.match(name, "^FrontWheel%-?1") or string.match(name, "^RearWheel%-?1")
+	end
+	local mains: { [string]: BasePart } = {}
+	for _, d in model:GetDescendants() do
+		if d:IsA("BasePart") then
+			local group = wheelGroup(d.Name)
+			if group and d.Name == group then
+				mains[group] = d
+			end
+		end
+	end
+	local function motor(part: BasePart, kind: string)
+		local m = Instance.new("Motor6D")
+		m.Name = `Motor_{part.Name}`
+		m.Part0 = base
+		m.Part1 = part
+		m.C0 = base.CFrame:ToObjectSpace(part.CFrame)
+		m.C1 = CFrame.identity
+		m:SetAttribute("Kind", kind)
+		m:SetAttribute("Radius", part.Size.Y / 2)
+		m.Parent = base
+	end
 	for _, d in model:GetDescendants() do
 		if d:IsA("BasePart") and d ~= base then
-			local weld = Instance.new("WeldConstraint")
-			weld.Part0 = base
-			weld.Part1 = d
-			weld.Parent = base
+			local group = wheelGroup(d.Name)
+			local main = group and mains[group]
+			if main == d then
+				motor(d, if string.sub(d.Name, 1, 4) == "Rear" then "RearWheel" else "FrontWheel")
+			elseif d == steeringWheel then
+				motor(d, "SteeringWheel")
+			else
+				local weld = Instance.new("WeldConstraint")
+				weld.Part0 = main or base
+				weld.Part1 = d
+				weld.Parent = base
+			end
 		end
 	end
 

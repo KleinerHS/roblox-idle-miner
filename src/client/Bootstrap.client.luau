@@ -44,6 +44,7 @@ local CONTROLLER_ORDER = {
 	"ClaimGuideController",
 	"QuestController",
 	"PlotMarkerController",
+	"ForkliftController",
 	"TradeController",
 	"OfflineController",
 }

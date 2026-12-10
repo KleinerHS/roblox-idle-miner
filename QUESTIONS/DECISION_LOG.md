@@ -1,5 +1,15 @@
 # Decision Log
 
+## D-163 – Gabelstapler: Hecklenkung, drehende Räder, Lenkrad
+
+**Source:** Felix, 2026-12-10 („mach bitte, dass das hintere Rad einlenkt beim Lenken, und die Räder sollen sich auch drehen; außerdem steht das Lenkrad in einer komischen Position“)
+**Decision:**
+- Die Hinterräder lenken wie bei einem echten Stapler ein, bis 35°, gegenläufig zur Fahrtrichtung der Kurve (Hecklenkung). Beim Fahrer reagieren sie direkt auf die Lenkeingabe, auch im Stand.
+- Alle vier Räder drehen sich passend zur Geschwindigkeit, auch rückwärts. Das Lenkrad dreht beim Lenken mit (bis ca. 220°).
+- Das Lenkrad war nach vorne gekippt (Fläche zeigte weg vom Fahrer). Jetzt sitzt es senkrecht oben auf der Lenksäule und zeigt zum Fahrer.
+- Technik: Die Räder und das Lenkrad hängen an Motor6D-Gelenken. Die Bewegung ist nur Anzeige auf jedem Client, die Fahrphysik bleibt unverändert.
+**Status:** TESTING_REQUIRED
+
 ## D-162 – Fix: Gabelstapler nicht fahrbar, nur einer
 
 **Source:** Felix, 2026-12-10 („es soll nur den einen Gabelstapler in der Halle geben, und wenn ich zum Gabelstapler laufe, wird nichts angezeigt, und F drücken bringt auch nichts“)
