@@ -1,5 +1,13 @@
 # Implementation Status
 
+## Version 0.86.5 (2026-12-10) – Fahrer im Auto unsichtbar (D-166)
+
+| System | Dateien | Status |
+|---|---|---|
+| Spieler in einem Fahrzeug werden auf allen Clients ausgeblendet (Körper, Accessoires, Gesicht); Gabelstapler ausgenommen | `HiddenDriverController.luau` (neu), `Bootstrap.client.luau` | TESTING_REQUIRED |
+
+Nur Rojo-Build, von Claude nicht im Spiel getestet.
+
 ## Version 0.86.4 (2026-12-10) – Fix: Kopf der Bestenbüste über die Map gezogen (D-165)
 
 | System | Dateien | Status |

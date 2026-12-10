@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-166 – Fahrer im Auto unsichtbar
+
+**Source:** Felix, 2026-12-10 (Screenshot, Avatar ragt aus dem Hypercar: „das ist bei vielen Autos; am besten sieht man den Spieler einfach gar nicht, da man ja eh in alle Autos nicht reinschauen kann“)
+**Decision:** Wer in einem Fahrzeug sitzt (Modell mit VehicleId: Autos, LKW, Lastzüge), ist für alle Spieler unsichtbar, samt Accessoires und Gesicht. Beim Aussteigen ist er sofort wieder sichtbar. Der offene Gabelstapler ist ausgenommen. Rein optisch auf jedem Client, keine Änderung am Charakter auf dem Server.
+**Status:** TESTING_REQUIRED
+
 ## D-165 – Fix: Kopf der Bestenbüste über die Map gezogen
 
 **Source:** Felix, 2026-12-10 (Screenshot: „der Kopf ist über die ganze Map gezogen“)
