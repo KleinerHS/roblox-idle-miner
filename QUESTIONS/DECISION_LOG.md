@@ -1,5 +1,11 @@
 # Decision Log
 
+## D-164 – Gabelstapler etwas schneller
+
+**Source:** Felix, 2026-12-10 („mach den Gabelstapler minimal schneller“)
+**Decision:** Vorwärts 19 statt 16 Studs/s (+ ca. 20 %), rückwärts 10 statt 8. Beschleunigung und Lenkung unverändert.
+**Status:** TESTING_REQUIRED
+
 ## D-163 – Gabelstapler: Hecklenkung, drehende Räder, Lenkrad
 
 **Source:** Felix, 2026-12-10 („mach bitte, dass das hintere Rad einlenkt beim Lenken, und die Räder sollen sich auch drehen; außerdem steht das Lenkrad in einer komischen Position“)

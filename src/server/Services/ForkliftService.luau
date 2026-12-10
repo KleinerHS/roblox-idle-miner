@@ -16,8 +16,8 @@ local RunService = game:GetService("RunService")
 local ForkliftService = {}
 
 local TAG = "Forklift"
-local MAX_SPEED = 16 -- Studs/s vorwärts
-local REVERSE_SPEED = 8
+local MAX_SPEED = 19 -- Studs/s vorwärts (D-164: vorher 16)
+local REVERSE_SPEED = 10 -- D-164: vorher 8
 local TURN_RATE = 1.6 -- rad/s bei vollem Einschlag
 local ACCEL = 18 -- Studs/s² Annäherung an die Zielgeschwindigkeit
 
